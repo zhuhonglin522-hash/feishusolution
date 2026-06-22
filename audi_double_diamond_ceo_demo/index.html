@@ -1,0 +1,2148 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%2330438F'/%3E%3Crect x='8' y='10' width='12' height='44' fill='%23BFDA7C'/%3E%3Crect x='22' y='10' width='12' height='44' fill='%23EFB64F'/%3E%3Crect x='36' y='10' width='12' height='44' fill='%23E94F94'/%3E%3Crect x='50' y='10' width='6' height='44' fill='%234D98B7'/%3E%3C/svg%3E">
+  <title>奥迪双钻 VOC 深度洞察 CEO Demo</title>
+  <style>
+    :root {
+      --lime-pale: #e1eaba;
+      --lime: #bfda7c;
+      --green: #74b075;
+      --sand: #ead59d;
+      --gold: #efb64f;
+      --pink: #f488b8;
+      --rose: #e94f94;
+      --lake: #4d98b7;
+      --navy: #30438f;
+      --ink: #15204a;
+      --paper: #fff9ea;
+      --paper-2: #f6efd8;
+      --line: rgba(48, 67, 143, 0.18);
+      --muted: #5e6381;
+      --shadow: 0 18px 45px rgba(48, 67, 143, 0.14);
+      --radius: 6px;
+      --max: 1240px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        linear-gradient(90deg, rgba(225, 234, 186, 0.75) 0 9%, transparent 9% 10%),
+        linear-gradient(180deg, #fffaf0 0%, #f4edd8 46%, #edf3de 100%);
+      font-family: "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif;
+      font-size: 16px;
+      line-height: 1.65;
+      letter-spacing: 0;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .skip-link {
+      position: fixed;
+      left: 16px;
+      top: 12px;
+      z-index: 20;
+      transform: translateY(-140%);
+      padding: 10px 14px;
+      background: var(--navy);
+      color: white;
+      border-radius: var(--radius);
+    }
+
+    .skip-link:focus {
+      transform: translateY(0);
+      outline: 3px solid var(--gold);
+    }
+
+    .top-nav {
+      position: sticky;
+      top: 0;
+      z-index: 15;
+      border-bottom: 1px solid rgba(48, 67, 143, 0.16);
+      background: rgba(255, 249, 234, 0.93);
+      backdrop-filter: blur(16px);
+    }
+
+    .nav-inner {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 10px 24px;
+      display: grid;
+      grid-template-columns: minmax(180px, 0.7fr) 2fr;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .brand-mark {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--navy);
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .brand-bars {
+      width: 44px;
+      height: 18px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 3px;
+    }
+
+    .brand-bars span {
+      display: block;
+      border-radius: 2px;
+    }
+
+    .brand-bars span:nth-child(1) { background: var(--lime); }
+    .brand-bars span:nth-child(2) { background: var(--gold); }
+    .brand-bars span:nth-child(3) { background: var(--rose); }
+    .brand-bars span:nth-child(4) { background: var(--lake); }
+
+    .nav-links {
+      display: flex;
+      justify-content: flex-end;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: thin;
+    }
+
+    .nav-links a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 8px 11px;
+      border-radius: var(--radius);
+      color: #36406e;
+      font-size: 13px;
+      font-weight: 700;
+      transition: background 180ms ease, color 180ms ease;
+      white-space: nowrap;
+    }
+
+    .nav-links a:hover,
+    .nav-links a:focus-visible,
+    .nav-links a.active {
+      background: var(--navy);
+      color: white;
+      outline: none;
+    }
+
+    main {
+      overflow: hidden;
+    }
+
+    section {
+      position: relative;
+      padding: 78px 24px;
+    }
+
+    .wrap {
+      max-width: var(--max);
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero {
+      min-height: calc(100dvh - 65px);
+      display: grid;
+      align-items: center;
+      padding-top: 64px;
+      background:
+        linear-gradient(135deg, rgba(48, 67, 143, 0.98) 0 62%, transparent 62%),
+        linear-gradient(90deg, rgba(233, 79, 148, 0.16), transparent 48%),
+        var(--paper);
+    }
+
+    .hero::before,
+    .hero::after {
+      content: "";
+      position: absolute;
+      pointer-events: none;
+    }
+
+    .hero::before {
+      right: 0;
+      top: 0;
+      width: min(48vw, 680px);
+      height: 100%;
+      background:
+        linear-gradient(135deg, transparent 0 30%, var(--gold) 30% 45%, transparent 45%),
+        linear-gradient(45deg, transparent 0 12%, var(--lime) 12% 28%, transparent 28% 100%),
+        linear-gradient(115deg, transparent 0 52%, var(--lake) 52% 70%, transparent 70%);
+      opacity: 0.95;
+      clip-path: polygon(9% 0, 100% 0, 100% 100%, 0 100%, 23% 50%);
+    }
+
+    .hero::after {
+      right: 8%;
+      bottom: 10%;
+      width: 320px;
+      height: 220px;
+      background:
+        repeating-linear-gradient(90deg, rgba(255,255,255,0.52) 0 2px, transparent 2px 18px),
+        linear-gradient(135deg, var(--pink), var(--rose));
+      transform: skewX(-14deg);
+      border: 1px solid rgba(255,255,255,0.5);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.06fr) minmax(320px, 0.74fr);
+      align-items: end;
+      gap: 42px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin: 0 0 18px;
+      color: var(--rose);
+      font-size: 13px;
+      font-weight: 900;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 38px;
+      height: 5px;
+      background: currentColor;
+      border-radius: 2px;
+    }
+
+    h1,
+    h2,
+    h3 {
+      margin: 0;
+      line-height: 1.12;
+      color: var(--navy);
+      letter-spacing: 0;
+    }
+
+    h1 {
+      max-width: 850px;
+      color: white;
+      font-family: Georgia, "Songti SC", "SimSun", serif;
+      font-size: clamp(42px, 7vw, 84px);
+      font-weight: 800;
+      text-shadow: 0 10px 26px rgba(21, 32, 74, 0.42);
+    }
+
+    h2 {
+      max-width: 900px;
+      font-family: Georgia, "Songti SC", "SimSun", serif;
+      font-size: clamp(32px, 4vw, 54px);
+    }
+
+    h3 {
+      font-size: 24px;
+    }
+
+    .hero-copy {
+      color: rgba(255,255,255,0.86);
+      max-width: 780px;
+      margin-top: 24px;
+      font-size: 20px;
+      font-weight: 600;
+    }
+
+    .hero-panel {
+      background: rgba(255, 249, 234, 0.95);
+      border: 1px solid rgba(255,255,255,0.5);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 26px;
+    }
+
+    .hero-panel h2 {
+      font-size: 28px;
+      color: var(--navy);
+    }
+
+    .hero-panel p {
+      margin: 12px 0 0;
+      color: #333d68;
+    }
+
+    .metric-strip {
+      margin-top: 24px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .metric {
+      min-height: 104px;
+      padding: 14px;
+      border-left: 6px solid var(--navy);
+      background: white;
+      border-radius: var(--radius);
+    }
+
+    .metric strong {
+      display: block;
+      font-size: 28px;
+      line-height: 1;
+      color: var(--rose);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .metric span {
+      display: block;
+      margin-top: 8px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.35;
+    }
+
+    .chapter-kicker {
+      display: grid;
+      grid-template-columns: 96px 1fr;
+      gap: 26px;
+      align-items: start;
+      margin-bottom: 34px;
+    }
+
+    .chapter-no {
+      min-height: 96px;
+      display: grid;
+      place-items: center;
+      border-radius: var(--radius);
+      background: var(--navy);
+      color: white;
+      font-size: 30px;
+      font-family: Georgia, "Songti SC", "SimSun", serif;
+      font-weight: 900;
+      box-shadow: 10px 10px 0 var(--gold);
+    }
+
+    .lead {
+      max-width: 880px;
+      margin: 16px 0 0;
+      color: #38406b;
+      font-size: 19px;
+      font-weight: 600;
+    }
+
+    .band-lime {
+      background: linear-gradient(120deg, rgba(225,234,186,0.92), rgba(255,249,234,0.9));
+    }
+
+    .band-sand {
+      background: linear-gradient(120deg, rgba(234,213,157,0.66), rgba(255,249,234,0.94));
+    }
+
+    .band-blue {
+      background:
+        linear-gradient(110deg, rgba(77,152,183,0.14) 0 56%, rgba(48,67,143,0.14) 56% 100%),
+        var(--paper);
+    }
+
+    .band-pink {
+      background:
+        linear-gradient(130deg, rgba(244,136,184,0.2), rgba(255,249,234,0.95) 52%),
+        var(--paper);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .card,
+    .point-card,
+    .quote-card,
+    .table-wrap {
+      background: rgba(255, 249, 234, 0.92);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: 0 12px 30px rgba(48, 67, 143, 0.08);
+    }
+
+    .card,
+    .point-card,
+    .quote-card {
+      padding: 22px;
+    }
+
+    .point-card {
+      position: relative;
+      overflow: hidden;
+      min-height: 220px;
+    }
+
+    .point-card::before {
+      content: "";
+      position: absolute;
+      inset: 0 auto 0 0;
+      width: 8px;
+      background: var(--accent, var(--lake));
+    }
+
+    .point-card h3 {
+      margin-bottom: 14px;
+      color: var(--navy);
+      padding-left: 4px;
+    }
+
+    .point-card p,
+    .card p {
+      margin: 0;
+      color: #38406b;
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 18px 0 0;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      min-height: 32px;
+      padding: 5px 10px;
+      border-radius: var(--radius);
+      background: rgba(48, 67, 143, 0.08);
+      color: var(--navy);
+      font-size: 12px;
+      font-weight: 800;
+      border: 1px solid rgba(48, 67, 143, 0.12);
+    }
+
+    .tag.hot {
+      background: var(--rose);
+      color: white;
+      border-color: var(--rose);
+    }
+
+    .tag.gold {
+      background: var(--gold);
+      color: #47320a;
+      border-color: transparent;
+    }
+
+    .pull-quote {
+      margin: 16px 0 0;
+      padding: 14px 16px;
+      border-left: 5px solid var(--accent, var(--rose));
+      background: rgba(255,255,255,0.62);
+      color: #2e3562;
+      font-weight: 700;
+    }
+
+    .quote-source {
+      display: block;
+      margin-top: 8px;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .color-ribbon {
+      display: grid;
+      grid-template-columns: repeat(9, 1fr);
+      gap: 0;
+      height: 28px;
+      margin-top: 22px;
+      border: 1px solid rgba(48, 67, 143, 0.16);
+    }
+
+    .color-ribbon span:nth-child(1) { background: var(--lime-pale); }
+    .color-ribbon span:nth-child(2) { background: var(--lime); }
+    .color-ribbon span:nth-child(3) { background: var(--green); }
+    .color-ribbon span:nth-child(4) { background: var(--sand); }
+    .color-ribbon span:nth-child(5) { background: var(--gold); }
+    .color-ribbon span:nth-child(6) { background: var(--pink); }
+    .color-ribbon span:nth-child(7) { background: var(--rose); }
+    .color-ribbon span:nth-child(8) { background: var(--lake); }
+    .color-ribbon span:nth-child(9) { background: var(--navy); }
+
+    .stat-wall {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 18px;
+      align-items: stretch;
+    }
+
+    .big-number {
+      min-height: 220px;
+      background:
+        linear-gradient(120deg, var(--navy) 0 68%, var(--rose) 68% 78%, var(--gold) 78% 86%, var(--navy) 86% 100%);
+      color: white;
+      border-radius: var(--radius);
+      padding: 30px;
+      display: grid;
+      align-content: end;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .big-number::before {
+      content: none;
+    }
+
+    .big-number strong {
+      position: relative;
+      z-index: 1;
+      display: block;
+      font-size: 70px;
+      line-height: 0.95;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .big-number span {
+      position: relative;
+      z-index: 1;
+      display: block;
+      margin-top: 10px;
+      max-width: 520px;
+      color: rgba(255,255,255,0.86);
+      font-weight: 700;
+    }
+
+    .distribution {
+      padding: 24px;
+      background: rgba(255, 249, 234, 0.95);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+    }
+
+    .bar-item + .bar-item {
+      margin-top: 18px;
+    }
+
+    .bar-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 7px;
+      color: var(--navy);
+      font-weight: 800;
+      font-size: 14px;
+    }
+
+    .bar-track {
+      height: 20px;
+      background: rgba(48, 67, 143, 0.1);
+      border-radius: 3px;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      width: var(--w);
+      background: var(--c);
+    }
+
+    .table-wrap {
+      overflow: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 720px;
+      background: rgba(255, 249, 234, 0.95);
+    }
+
+    th,
+    td {
+      padding: 14px 16px;
+      text-align: left;
+      vertical-align: top;
+      border-bottom: 1px solid rgba(48, 67, 143, 0.14);
+    }
+
+    th {
+      color: white;
+      background: var(--navy);
+      font-size: 13px;
+      font-weight: 900;
+    }
+
+    td {
+      color: #303866;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    .aha-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 28px;
+    }
+
+    .aha-card {
+      min-height: 320px;
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      padding: 20px;
+      border-radius: var(--radius);
+      border: 1px solid var(--line);
+      background: var(--paper);
+      box-shadow: 0 12px 26px rgba(48, 67, 143, 0.08);
+    }
+
+    .aha-card:nth-child(1) { border-top: 10px solid var(--gold); }
+    .aha-card:nth-child(2) { border-top: 10px solid var(--rose); }
+    .aha-card:nth-child(3) { border-top: 10px solid var(--green); }
+    .aha-card:nth-child(4) { border-top: 10px solid var(--lake); }
+
+    .aha-card h3 {
+      font-size: 20px;
+    }
+
+    .aha-card p {
+      color: #404773;
+      margin: 12px 0;
+    }
+
+    .journey {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(170px, 1fr));
+      gap: 10px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+    }
+
+    .journey-step {
+      position: relative;
+      min-height: 150px;
+      padding: 18px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+    }
+
+    .journey-step::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      right: -10px;
+      width: 20px;
+      height: 3px;
+      background: var(--navy);
+    }
+
+    .journey-step:last-child::after {
+      display: none;
+    }
+
+    .journey-step strong {
+      display: block;
+      color: var(--navy);
+      font-size: 18px;
+      line-height: 1.2;
+    }
+
+    .journey-step span {
+      display: block;
+      margin-top: 10px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .tension-layout {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+
+    .tension-index {
+      position: sticky;
+      top: 84px;
+      display: grid;
+      gap: 10px;
+    }
+
+    .tension-index a {
+      min-height: 44px;
+      padding: 10px 12px;
+      border-left: 7px solid var(--accent);
+      background: rgba(255, 249, 234, 0.86);
+      border-radius: var(--radius);
+      color: var(--navy);
+      font-weight: 800;
+      border-top: 1px solid var(--line);
+      border-right: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .tension-list {
+      display: grid;
+      gap: 18px;
+    }
+
+    .tension-card {
+      background: rgba(255, 249, 234, 0.95);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: 0 12px 30px rgba(48, 67, 143, 0.08);
+    }
+
+    .tension-card header {
+      display: grid;
+      grid-template-columns: 88px 1fr;
+      background: var(--accent);
+      color: white;
+    }
+
+    .tension-code {
+      display: grid;
+      place-items: center;
+      min-height: 86px;
+      background: rgba(21,32,74,0.25);
+      font-size: 24px;
+      font-weight: 900;
+    }
+
+    .tension-title {
+      padding: 20px;
+    }
+
+    .tension-title h3 {
+      color: white;
+      font-size: 25px;
+    }
+
+    .tension-title p {
+      margin: 8px 0 0;
+      max-width: 820px;
+      color: rgba(255,255,255,0.88);
+      font-weight: 700;
+    }
+
+    .tension-body {
+      padding: 22px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+
+    .evidence-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 10px;
+    }
+
+    .evidence-list li {
+      padding: 12px 14px;
+      border-left: 5px solid var(--accent);
+      background: rgba(255,255,255,0.58);
+      color: #313a67;
+      font-weight: 700;
+    }
+
+    .clean-list {
+      margin: 14px 0 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 10px;
+    }
+
+    .clean-list li {
+      padding-left: 16px;
+      border-left: 5px solid var(--accent, var(--lake));
+      color: #38406b;
+      font-weight: 650;
+    }
+
+    .section-caption {
+      margin: 30px 0 14px;
+      color: var(--navy);
+      font-size: 18px;
+      font-weight: 900;
+    }
+
+    .headline-lock {
+      word-break: keep-all;
+      overflow-wrap: normal;
+      text-wrap: balance;
+    }
+
+    #c5-title {
+      max-width: none;
+      white-space: nowrap;
+      font-size: clamp(25px, 4.9vw, 50px);
+    }
+
+    .judgement-board {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(210px, 1fr));
+      gap: 14px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+    }
+
+    .judgement-card {
+      min-height: 300px;
+      padding: 20px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: rgba(255, 249, 234, 0.96);
+      box-shadow: 0 12px 30px rgba(48, 67, 143, 0.08);
+      display: grid;
+      grid-template-rows: auto auto 1fr auto;
+      gap: 12px;
+    }
+
+    .judgement-card .index {
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 900;
+    }
+
+    .judgement-card h3 {
+      font-size: 20px;
+      line-height: 1.22;
+    }
+
+    .data-viz {
+      display: grid;
+      gap: 7px;
+      align-content: start;
+    }
+
+    .data-row {
+      display: grid;
+      grid-template-columns: 74px 1fr;
+      gap: 8px;
+      align-items: center;
+      color: #3a4270;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .data-line {
+      height: 12px;
+      border-radius: 2px;
+      background: rgba(48, 67, 143, 0.12);
+      overflow: hidden;
+    }
+
+    .data-line span {
+      display: block;
+      width: var(--w);
+      height: 100%;
+      background: var(--accent);
+    }
+
+    .aha-hero {
+      display: grid;
+      grid-template-columns: 0.92fr 1.08fr;
+      gap: 18px;
+      align-items: stretch;
+      margin-bottom: 22px;
+    }
+
+    .aha-thesis {
+      padding: 30px;
+      border-radius: var(--radius);
+      background: var(--navy);
+      color: white;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .aha-thesis::after {
+      content: "";
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      width: 42%;
+      height: 100%;
+      background: linear-gradient(135deg, transparent 0 34%, var(--gold) 34% 48%, var(--rose) 48% 63%, transparent 63%);
+      opacity: 0.9;
+    }
+
+    .aha-thesis h3,
+    .aha-thesis p {
+      position: relative;
+      z-index: 1;
+    }
+
+    .aha-thesis h3 {
+      color: white;
+      font-size: clamp(28px, 4vw, 46px);
+      max-width: 760px;
+    }
+
+    .aha-thesis p {
+      margin: 18px 0 0;
+      max-width: 720px;
+      color: rgba(255,255,255,0.86);
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    .aha-equation {
+      display: grid;
+      gap: 10px;
+    }
+
+    .equation-row {
+      padding: 16px 18px;
+      border-left: 7px solid var(--accent);
+      border-radius: var(--radius);
+      background: rgba(255, 249, 234, 0.96);
+      border-top: 1px solid var(--line);
+      border-right: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      color: #303866;
+      font-weight: 800;
+    }
+
+    .aha-deep-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .aha-deep-card {
+      background: rgba(255, 249, 234, 0.96);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: 0 12px 30px rgba(48, 67, 143, 0.08);
+    }
+
+    .aha-deep-card header {
+      padding: 18px 20px;
+      background: var(--accent);
+      color: white;
+    }
+
+    .aha-deep-card header h3 {
+      color: white;
+      font-size: 22px;
+    }
+
+    .aha-deep-card .body {
+      padding: 20px;
+      display: grid;
+      gap: 14px;
+    }
+
+    .why-so {
+      display: grid;
+      grid-template-columns: 96px 1fr;
+      gap: 12px;
+      align-items: start;
+    }
+
+    .why-so strong {
+      color: var(--rose);
+      font-size: 13px;
+      text-transform: uppercase;
+    }
+
+    .why-so p {
+      margin: 0;
+      color: #343d6e;
+      font-weight: 650;
+    }
+
+    .loss-ladder {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(150px, 1fr));
+      gap: 10px;
+      margin-top: 18px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+    }
+
+    .loss-step {
+      padding: 16px;
+      min-height: 140px;
+      border-radius: var(--radius);
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-top: 8px solid var(--accent);
+    }
+
+    .loss-step strong {
+      display: block;
+      color: var(--navy);
+      font-size: 18px;
+      line-height: 1.2;
+    }
+
+    .loss-step span {
+      display: block;
+      margin-top: 8px;
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 13px;
+    }
+
+    .impact-model {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(220px, 1fr));
+      gap: 14px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+    }
+
+    .impact-card {
+      min-height: 330px;
+      padding: 20px;
+      border-radius: var(--radius);
+      border: 1px solid var(--line);
+      background: rgba(255,249,234,0.96);
+      box-shadow: 0 12px 30px rgba(48, 67, 143, 0.08);
+      display: grid;
+      gap: 12px;
+    }
+
+    .impact-card h3 {
+      font-size: 21px;
+    }
+
+    .impact-card dl {
+      margin: 0;
+      display: grid;
+      gap: 9px;
+    }
+
+    .impact-card dt {
+      color: var(--rose);
+      font-size: 12px;
+      font-weight: 900;
+    }
+
+    .impact-card dd {
+      margin: 0;
+      color: #37406f;
+      font-weight: 650;
+    }
+
+    .decision-deep-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+      margin-top: 18px;
+    }
+
+    .decision-deep {
+      border-radius: var(--radius);
+      border: 1px solid var(--line);
+      background: rgba(255,249,234,0.96);
+      overflow: hidden;
+    }
+
+    .decision-deep header {
+      padding: 18px 20px;
+      background: var(--accent);
+      color: white;
+    }
+
+    .decision-deep h3 {
+      color: white;
+      font-size: 22px;
+    }
+
+    .decision-deep .body {
+      padding: 20px;
+    }
+
+    .priority-grid {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 18px;
+      align-items: start;
+    }
+
+    .roadmap {
+      display: grid;
+      gap: 12px;
+    }
+
+    .roadmap-item {
+      display: grid;
+      grid-template-columns: 96px 1fr;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+
+    .roadmap-time {
+      display: grid;
+      place-items: center;
+      background: var(--accent);
+      color: white;
+      font-size: 20px;
+      font-weight: 900;
+    }
+
+    .roadmap-copy {
+      padding: 18px;
+    }
+
+    .roadmap-copy h3 {
+      font-size: 20px;
+    }
+
+    .roadmap-copy p {
+      margin: 8px 0 0;
+      color: #414875;
+    }
+
+    .formula-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .formula {
+      padding: 22px;
+      background: var(--navy);
+      color: white;
+      border-radius: var(--radius);
+    }
+
+    .formula h3 {
+      color: white;
+      font-size: 20px;
+    }
+
+    .formula code {
+      display: block;
+      margin-top: 14px;
+      padding: 14px;
+      border-radius: 4px;
+      background: rgba(255,255,255,0.12);
+      color: #fff3c4;
+      white-space: normal;
+      font-family: "SFMono-Regular", Consolas, monospace;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    .decision-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .decision {
+      min-height: 320px;
+      padding: 26px;
+      border-radius: var(--radius);
+      background: var(--navy);
+      color: white;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .decision::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto auto;
+      width: 150px;
+      height: 150px;
+      background: var(--accent);
+      clip-path: polygon(30% 0, 100% 0, 100% 70%);
+      opacity: 0.96;
+    }
+
+    .decision strong {
+      position: relative;
+      z-index: 1;
+      display: inline-grid;
+      place-items: center;
+      width: 46px;
+      height: 46px;
+      border: 2px solid rgba(255,255,255,0.72);
+      border-radius: 50%;
+      font-size: 20px;
+    }
+
+    .decision h3 {
+      position: relative;
+      z-index: 1;
+      margin-top: 24px;
+      color: white;
+      font-size: 24px;
+    }
+
+    .decision p {
+      position: relative;
+      z-index: 1;
+      margin: 14px 0 0;
+      color: rgba(255,255,255,0.86);
+      font-weight: 700;
+    }
+
+    .evidence-table td:first-child {
+      font-weight: 900;
+      color: var(--rose);
+      white-space: nowrap;
+    }
+
+    .footer {
+      padding: 32px 24px 48px;
+      background: var(--navy);
+      color: rgba(255,255,255,0.78);
+      font-size: 13px;
+    }
+
+    .footer .wrap {
+      display: flex;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 1060px) {
+      .hero-grid,
+      .stat-wall,
+      .priority-grid,
+      .tension-layout,
+      .aha-hero {
+        grid-template-columns: 1fr;
+      }
+
+      .hero::before,
+      .hero::after {
+        opacity: 0.32;
+      }
+
+      .hero {
+        min-height: auto;
+      }
+
+      .tension-index {
+        position: static;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .aha-grid,
+      .grid-4,
+      .aha-deep-grid,
+      .decision-deep-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 760px) {
+      section {
+        padding: 56px 16px;
+      }
+
+      .nav-inner {
+        grid-template-columns: 1fr;
+        padding: 8px 14px;
+      }
+
+      .nav-links {
+        justify-content: flex-start;
+      }
+
+      .hero-grid,
+      .grid-2,
+      .grid-3,
+      .grid-4,
+      .aha-grid,
+      .aha-deep-grid,
+      .formula-grid,
+      .decision-grid,
+      .decision-deep-grid,
+      .tension-body,
+      .metric-strip {
+        grid-template-columns: 1fr;
+      }
+
+      .chapter-kicker {
+        grid-template-columns: 1fr;
+      }
+
+      .chapter-no {
+        width: 88px;
+        min-height: 88px;
+      }
+
+      .tension-index {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-panel {
+        padding: 20px;
+      }
+
+      h1 {
+        font-size: 42px;
+      }
+
+      h2 {
+        font-size: 32px;
+      }
+
+      #c5-title {
+        font-size: clamp(23px, 5.8vw, 32px);
+      }
+
+      .why-so {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 480px) {
+      #c5-title {
+        white-space: normal;
+        text-wrap: balance;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    @media print {
+      .top-nav,
+      .skip-link {
+        display: none;
+      }
+
+      section {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+
+      body {
+        background: white;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到正文</a>
+  <nav class="top-nav" aria-label="章节导航">
+    <div class="nav-inner">
+      <a class="brand-mark" href="#hero" aria-label="返回封面">
+        <span class="brand-bars" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
+        <span>奥迪双钻 VOC</span>
+      </a>
+      <div class="nav-links">
+        <a href="#c1">开篇结论</a>
+        <a href="#c3">Aha Moment</a>
+        <a href="#c4">场景挖掘</a>
+        <a href="#c5">矛盾点</a>
+        <a href="#c6">研发决策</a>
+        <a href="#c7">测算框架</a>
+        <a href="#c8">决策请求</a>
+        <a href="#c9">证据索引</a>
+        <a href="#c2">证据边界</a>
+      </div>
+    </div>
+  </nav>
+
+  <main id="main">
+    <section id="hero" class="hero" aria-labelledby="hero-title">
+      <div class="wrap hero-grid">
+        <div>
+          <p class="eyebrow">CEO decision demo · 2026-06-22</p>
+          <h1 id="hero-title">超级飞侠不是缺热度，而是缺一套把热度转成复购的经营系统</h1>
+          <p class="hero-copy">这批 VOC 的核心价值不是证明“卖得好或不好”，而是识别三类经营漏损：定价解释权外流、正版/质量信任被局部体验消耗、社媒高意向线索被低价替代渠道承接。</p>
+        </div>
+        <aside class="hero-panel" aria-label="核心结论摘要">
+          <h2>CEO 需要看到的不是好评率，而是经营断点</h2>
+          <p>管理层要讨论的关键命题：是否把超级飞侠从“孩子喜欢的玩具”升级为“可解释、可复购、可升级、可承接的 IP 产品系统”。</p>
+          <div class="metric-strip" aria-label="样本指标">
+            <div class="metric"><strong>1081</strong><span>小红书+天猫官方旗舰店超级飞侠IP玩具用户评价</span></div>
+            <div class="metric"><strong>957</strong><span>去重后唯一可用样本</span></div>
+            <div class="metric"><strong>3</strong><span>CEO战略决策</span></div>
+          </div>
+          <div class="color-ribbon" aria-label="参考色卡"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="c1" class="band-lime" aria-labelledby="c1-title">
+      <div class="wrap">
+        <div class="chapter-kicker">
+          <div class="chapter-no">一</div>
+          <div>
+            <p class="eyebrow">Chapter 01</p>
+            <h2 id="c1-title">给 CEO 的开篇结论</h2>
+            <p class="lead">奥迪双钻不是缺“孩子喜欢”的证据，而是缺把孩子的 IP 兴奋转成家长持续复购、高阶 SKU 升级和官方渠道成交的经营系统。</p>
+          </div>
+        </div>
+
+        <div class="grid-3">
+          <article class="point-card" style="--accent: var(--rose)">
+            <h3>定价解释权正在被渠道和达人拿走</h3>
+            <p>负向/混合评论中，价格价值落差出现 36 条，占该组 37.9%。用户围绕 49、59、89、99、199、499 等价位反复讨论。</p>
+            <blockquote class="pull-quote" style="--accent: var(--rose)">“这个超级飞侠咋这么贵呀”<span class="quote-source">小红书评论 row 15</span></blockquote>
+          </article>
+          <article class="point-card" style="--accent: var(--green)">
+            <h3>正版/质量信任既是溢价资产，也是更高失望阈值</h3>
+            <p>质量安全信任在唯一可用样本中出现 227 条，占 23.7%；但质量耐久零件在负向/混合评论中出现 32 条。</p>
+            <blockquote class="pull-quote" style="--accent: var(--green)">“玩具质量超出预期，无异味、无毛刺，边缘光滑”<span class="quote-source">天猫 OCR row 31</span></blockquote>
+          </article>
+          <article class="point-card" style="--accent: var(--lake)">
+            <h3>社媒高意向线索正在被替代渠道承接</h3>
+            <p>小红书评论中大量出现“哪里买”“有链接吗”“多少钱”“哪个版本”，说明内容种草之后缺少官方购买路径和版本解释。</p>
+            <blockquote class="pull-quote" style="--accent: var(--lake)">“我儿子超级想要这是在哪里买的”<span class="quote-source">小红书评论，E0757</span></blockquote>
+          </article>
+        </div>
+
+        <div class="grid-2" style="margin-top:18px">
+          <article class="quote-card">
+            <p class="eyebrow">核心判断 1</p>
+            <h3>基本盘是“孩子被 IP 抓住，家长为持续快乐买单”</h3>
+            <p>“儿童使用与喜欢”出现 308 条，占 32.2%。这说明 IP 兴奋具备连续购买潜力，但不能直接外推为全市场儿童偏好。</p>
+            <blockquote class="pull-quote" style="--accent: var(--gold)">“小朋友超级喜欢，每天都要抱着睡觉。”<span class="quote-source">天猫 OCR，E0008</span></blockquote>
+          </article>
+          <article class="quote-card">
+            <p class="eyebrow">核心判断 2</p>
+            <h3>最大隐形流失不在孩子不喜欢，而在家长看不懂价值</h3>
+            <p>如果 SKU 梯度和价值解释不清，用户会把“贵”解释为品牌溢价不透明，低价渠道会持续重塑价格锚点。</p>
+            <blockquote class="pull-quote" style="--accent: var(--rose)">“还别说，之前都是正价买的，然后某天看到多多上的，买回来质量差不多，便宜好多。”<span class="quote-source">小红书评论，E0881</span></blockquote>
+          </article>
+        </div>
+
+        <h3 class="section-caption">本次最重要的 5 条判断：从“好不好评”升级为“哪里漏钱、哪里能涨”</h3>
+        <div class="judgement-board" aria-label="五条管理判断数据可视化">
+          <article class="judgement-card" style="--accent: var(--gold)">
+            <span class="index">增长点 1</span>
+            <h3>儿童喜欢不是结论，而是复购飞轮的燃料</h3>
+            <p>儿童使用与喜欢 308 条，占 32.2%。真正机会不是证明孩子喜欢，而是把“还要一个角色”设计成可理解的系列购买路径。</p>
+            <div class="data-viz">
+              <div class="data-row"><span>喜欢信号</span><div class="data-line"><span style="--w:32.2%"></span></div></div>
+              <div class="data-row"><span>代表原文</span><div>“买不完买不完根本买不完”</div></div>
+            </div>
+          </article>
+          <article class="judgement-card" style="--accent: var(--rose)">
+            <span class="index">漏损点 1</span>
+            <h3>最大流失不在孩子端，而在家长看不懂值不值</h3>
+            <p>价格价值落差 36 条，占负向/混合评论 37.9%。用户讨论 49、59、89、99、199、499，说明价格带已经被渠道评论重新解释。</p>
+            <div class="data-viz">
+              <div class="data-row"><span>价格落差</span><div class="data-line"><span style="--w:37.9%"></span></div></div>
+              <div class="data-row"><span>风险</span><div>高阶 SKU 升级被截断</div></div>
+            </div>
+          </article>
+          <article class="judgement-card" style="--accent: var(--green)">
+            <span class="index">漏损点 2</span>
+            <h3>质量好评越多，单点瑕疵越贵</h3>
+            <p>质量安全信任 227 条，占 23.7%；质量耐久零件在负向/混合中出现 32 条。品牌标准越高，掉件、花脸、毛边越容易外溢成信任成本。</p>
+            <div class="data-viz">
+              <div class="data-row"><span>信任资产</span><div class="data-line"><span style="--w:23.7%"></span></div></div>
+              <div class="data-row"><span>惩罚系数</span><div>品牌承诺失败感</div></div>
+            </div>
+          </article>
+          <article class="judgement-card" style="--accent: var(--lake)">
+            <span class="index">增长点 2</span>
+            <h3>小红书评论区不是口碑尾声，而是销售前台</h3>
+            <p>“哪里买、哪个版本、怕买假”不是普通互动，而是离成交最近的问题。官方不接，低价渠道和达人会接。</p>
+            <div class="data-viz">
+              <div class="data-row"><span>购买阶段</span><div class="data-line"><span style="--w:36.9%"></span></div></div>
+              <div class="data-row"><span>代表原文</span><div>“淘宝上都没这么多品类”</div></div>
+            </div>
+          </article>
+          <article class="judgement-card" style="--accent: var(--pink)">
+            <span class="index">漏损点 3</span>
+            <h3>送礼不是包装升级，而是履约信任测试</h3>
+            <p>生日、六一、新年场景已经存在；但“盒子坏的”会让用户从包装问题跳到商家信誉判断。礼盒机会必须和抗压、开箱完整、售后兜底一起设计。</p>
+            <div class="data-viz">
+              <div class="data-row"><span>履约售后</span><div class="data-line"><span style="--w:21.1%"></span></div></div>
+              <div class="data-row"><span>So what</span><div>送礼场景容错率低</div></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="c3" class="band-blue" aria-labelledby="c3-title">
+      <div class="wrap">
+        <div class="chapter-kicker">
+          <div class="chapter-no">二</div>
+          <div>
+            <p class="eyebrow">Chapter 02</p>
+            <h2 id="c3-title">Aha Moment：增长不缺热爱，缺的是把热爱变成高质量成交</h2>
+            <p class="lead">最反直觉的发现：超级飞侠的主要流失不是“孩子不喜欢”，而是孩子已经被点燃后，成人决策链路没有把这份热爱顺利转成官方成交、系列复购和高阶 SKU 升级。</p>
+          </div>
+        </div>
+
+        <div class="aha-hero">
+          <article class="aha-thesis">
+            <h3>总裁层面的 Aha：奥迪双钻的下一轮增长，不是再证明 IP 热，而是重建成人购买决策的秩序。</h3>
+            <p>孩子负责制造“想要”，但家长负责决定“买哪款、在哪里买、值不值、会不会继续买”。当前漏损正发生在后半段。</p>
+          </article>
+          <div class="aha-equation" aria-label="Aha 经营公式">
+            <div class="equation-row" style="--accent: var(--gold)">IP 热爱 × 清晰版本梯度 = 可持续角色收集</div>
+            <div class="equation-row" style="--accent: var(--rose)">IP 热爱 × 价格解释缺口 = 低价渠道重新定价</div>
+            <div class="equation-row" style="--accent: var(--green)">品牌质量信任 × 局部缺陷 = 高倍信任惩罚</div>
+            <div class="equation-row" style="--accent: var(--lake)">社媒种草 × 官方承接缺位 = 高意向线索外流</div>
+          </div>
+        </div>
+
+        <div class="aha-deep-grid">
+          <article class="aha-deep-card" style="--accent: var(--gold)">
+            <header><h3>Aha 1：超级飞侠的复购潜力，藏在“买不完”的焦虑里</h3></header>
+            <div class="body">
+              <div class="why-so"><strong>Why</strong><p>“买了乐迪又要买小爱”“买不完”说明用户不是只买一个玩具，而是在进入角色收集心智。</p></div>
+              <div class="why-so"><strong>So what</strong><p>如果品牌不给清晰的角色层级、组合路径和升级理由，连续购买会变成随机购买，甚至被低价渠道承接。</p></div>
+              <div class="why-so"><strong>Now what</strong><p>把超级飞侠从单品货架改造成“角色收集地图”：入门款、核心角色、场景装备、礼盒套装各自承担不同复购任务。</p></div>
+              <blockquote class="pull-quote" style="--accent: var(--gold)">“一样一样，买了乐迪又要买小爱，买了小爱又要买多多”<span class="quote-source">小红书，E0931</span></blockquote>
+            </div>
+          </article>
+
+          <article class="aha-deep-card" style="--accent: var(--rose)">
+            <header><h3>Aha 2：价格不是贵不贵，而是谁在替品牌解释“为什么贵”</h3></header>
+            <div class="body">
+              <div class="why-so"><strong>Why</strong><p>用户同时讨论 59、89、99、199、499，说明她们已经进入价值比较，但没有稳定的官方解释框架。</p></div>
+              <div class="why-so"><strong>So what</strong><p>解释权一旦外流，渠道会用“差不多但便宜”重设价格锚点，高阶 SKU 会越来越难卖出合理溢价。</p></div>
+              <div class="why-so"><strong>Now what</strong><p>建立一页式价格价值地图：尺寸、配件、变形复杂度、适龄、耐久、正品渠道、适合场景必须一起解释。</p></div>
+              <blockquote class="pull-quote" style="--accent: var(--rose)">“还别说，之前都是正价买的，然后某天看到多多上的，买回来质量差不多，便宜好多。”<span class="quote-source">小红书，E0881</span></blockquote>
+            </div>
+          </article>
+
+          <article class="aha-deep-card" style="--accent: var(--green)">
+            <header><h3>Aha 3：质量好评是资产，局部缺陷是资产折损</h3></header>
+            <div class="body">
+              <div class="why-so"><strong>Why</strong><p>用户愿意说“正版、无毛刺、做工精细”，说明奥迪双钻有质量心智；但掉件、花脸、毛边会被按品牌标准惩罚。</p></div>
+              <div class="why-so"><strong>So what</strong><p>质量问题不能只按差评数量排序。对儿童玩具来说，毛边、关节、涂装、包装会同时影响安全感、送礼体面和复购信任。</p></div>
+              <div class="why-so"><strong>Now what</strong><p>把 VOC 负向样本接入研发/质检周会，用角色、SKU、批次、部件、渠道做闭环，而不是停留在客服个案。</p></div>
+              <blockquote class="pull-quote" style="--accent: var(--green)">“没有一个小时就花脸了！大的乐迪的脸就不会花！”<span class="quote-source">天猫 OCR，E0153</span></blockquote>
+            </div>
+          </article>
+
+          <article class="aha-deep-card" style="--accent: var(--lake)">
+            <header><h3>Aha 4：小红书不是声量终点，而是官方销售漏斗的入口</h3></header>
+            <div class="body">
+              <div class="why-so"><strong>Why</strong><p>“在哪里买”“哪个版本”“怕买假”都是临门一脚的问题，用户已经在替品牌寻找购买路径。</p></div>
+              <div class="why-so"><strong>So what</strong><p>官方不承接，用户会进入多多、山姆、名创优品、二手和达人推荐的路径，成交与定价解释同时外流。</p></div>
+              <div class="why-so"><strong>Now what</strong><p>建立官方内容承接页和评论区回复 SOP，用点击、加购、咨询转化评估社媒线索价值。</p></div>
+              <blockquote class="pull-quote" style="--accent: var(--lake)">“我儿子超级想要这是在哪里买的”<span class="quote-source">小红书，E0757</span></blockquote>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="c4" class="band-pink" aria-labelledby="c4-title">
+      <div class="wrap">
+        <div class="chapter-kicker">
+          <div class="chapter-no">三</div>
+          <div>
+            <p class="eyebrow">Chapter 03</p>
+            <h2 id="c4-title">场景挖掘：用户真实在什么场景里评价奥迪双钻</h2>
+            <p class="lead">用户旅程不是断点，而是一条链：IP 触发、价格版本询问、渠道比较、开箱体验、复购/送礼或退货/低价替代。</p>
+          </div>
+        </div>
+
+        <div class="journey" aria-label="用户旅程链条">
+          <div class="journey-step"><strong>孩子被 IP 触发</strong><span>儿童即时喜欢决定第一单是否值</span></div>
+          <div class="journey-step"><strong>家长开始比较</strong><span>价格、版本、渠道、正品真假</span></div>
+          <div class="journey-step"><strong>开箱后判断兑现</strong><span>尺寸、配件、做工、包装、关节</span></div>
+          <div class="journey-step"><strong>满意进入复购</strong><span>角色收集、成套购买、送礼</span></div>
+          <div class="journey-step"><strong>不满转向替代</strong><span>退货、差评、低价渠道、沉默流失</span></div>
+        </div>
+
+        <div class="grid-4" style="margin-top:22px">
+          <article class="point-card" style="--accent: var(--gold)">
+            <h3>场景 1：家长给孩子买</h3>
+            <p>家长给孩子购买出现 241 条，儿童使用与喜欢出现 308 条。详情页和社媒内容要解释孩子为什么持续玩、家长为什么放心买。</p>
+            <blockquote class="pull-quote" style="--accent: var(--gold)">“家里娃四岁，最近看电视，超级喜欢超级飞侠，买回来的玩具都要放床上一起睡。”<span class="quote-source">天猫 OCR row 119</span></blockquote>
+          </article>
+          <article class="point-card" style="--accent: var(--lake)">
+            <h3>场景 2：社媒种草后的决策断点</h3>
+            <p>用户进入“哪里买、多少钱、哪个版本”的判断阶段。官方内容如果不承接，价格锚点会被多平台和达人评论重塑。</p>
+            <blockquote class="pull-quote" style="--accent: var(--lake)">“59哪里买”<span class="quote-source">小红书，E0729</span></blockquote>
+          </article>
+          <article class="point-card" style="--accent: var(--pink)">
+            <h3>场景 3：送礼和节日</h3>
+            <p>生日、六一、新年礼物场景已出现。送礼不是简单换包装，而是包装完整、版本体面、价格清楚、售后可兜底。</p>
+            <blockquote class="pull-quote" style="--accent: var(--pink)">“送给小朋友的生日礼物，小朋友超级喜欢，每天拿出来玩得特别开心”<span class="quote-source">天猫 OCR row 347</span></blockquote>
+          </article>
+          <article class="point-card" style="--accent: var(--green)">
+            <h3>场景 4：IP 热爱如何变成复购，或流向低价替代</h3>
+            <p>孩子说“还想要”只是增长起点。家长下一步会问：买哪一款、贵在哪里、是不是正品、会不会坏。四个问题只要有一个答不上来，IP 兴奋就会从复购飞轮变成流失漏斗。</p>
+            <blockquote class="pull-quote" style="--accent: var(--green)">“买不完买不完根本买不完”<span class="quote-source">小红书，E0890</span></blockquote>
+          </article>
+        </div>
+
+        <div class="loss-ladder" aria-label="场景四增长飞轮和流失漏斗">
+          <div class="loss-step" style="--accent: var(--gold)"><strong>孩子触发</strong><span>看到 IP 走不动路，提出角色需求</span></div>
+          <div class="loss-step" style="--accent: var(--rose)"><strong>家长审价</strong><span>不理解价差，就转向低价渠道解释</span></div>
+          <div class="loss-step" style="--accent: var(--green)"><strong>体验兑现</strong><span>关节、涂装、包装决定是否信任下一单</span></div>
+          <div class="loss-step" style="--accent: var(--lake)"><strong>官方承接</strong><span>承接成功进入系列复购，承接失败进入替代渠道</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="c5" class="band-lime" aria-labelledby="c5-title">
+      <div class="wrap">
+        <div class="chapter-kicker">
+          <div class="chapter-no">四</div>
+          <div>
+            <p class="eyebrow">Chapter 04</p>
+            <h2 id="c5-title">矛盾点分析：哪些地方在制造隐形流失</h2>
+            <p class="lead">高频好评是基本盘，真正该管的是会让用户不升级、不复购、转向低价渠道的隐性流失点。</p>
+          </div>
+        </div>
+
+        <div class="tension-layout">
+          <aside class="tension-index" aria-label="矛盾点索引">
+            <a href="#t1" style="--accent: var(--rose)">01 价值解释</a>
+            <a href="#t2" style="--accent: var(--green)">02 质量信任</a>
+            <a href="#t3" style="--accent: var(--gold)">03 SKU 困惑</a>
+            <a href="#t4" style="--accent: var(--lake)">04 社媒承接</a>
+            <a href="#t5" style="--accent: var(--pink)">05 售后包装</a>
+          </aside>
+
+          <div class="tension-list">
+            <article id="t1" class="tension-card" style="--accent: var(--rose)">
+              <header>
+                <div class="tension-code">01</div>
+                <div class="tension-title">
+                  <h3>孩子喜欢，但家长不一定觉得“值”</h3>
+                  <p>孩子即时喜欢出现 234 条；价格价值落差在负向/混合评论中出现 36 条，占 37.9%。</p>
+                </div>
+              </header>
+              <div class="tension-body">
+                <div>
+                  <h3>管理含义</h3>
+                  <p>价格问题不能简单理解为降价。更关键的是建立清楚的价值梯度，让家长一眼明白基础款、变形款、声光款、机库款、礼盒款贵在哪里。</p>
+                </div>
+                <ul class="evidence-list">
+                  <li>“太小了，完全不值这个价，有些失望！”<span class="quote-source">天猫 OCR，E0232</span></li>
+                  <li>“不值这个价钱，太小了，比实体店还贵”<span class="quote-source">天猫 OCR，E0178</span></li>
+                  <li>“一只变形的超级飞侠就39.9，普通不能变形19.9”<span class="quote-source">小红书 row 143</span></li>
+                </ul>
+              </div>
+            </article>
+
+            <article id="t2" class="tension-card" style="--accent: var(--green)">
+              <header>
+                <div class="tension-code">02</div>
+                <div class="tension-title">
+                  <h3>质量信任是优势，但局部缺陷会被品牌标准放大</h3>
+                  <p>质量安全信任出现 227 条，占 23.7%；负向/混合评论中质量耐久零件出现 32 条，占 33.7%。</p>
+                </div>
+              </header>
+              <div class="tension-body">
+                <div>
+                  <h3>管理含义</h3>
+                  <p>质量问题优先级不能只按发生频次排，还要按是否破坏品牌承诺排。毛边锋利这类低频信号应按儿童安全和品牌风险处理。</p>
+                </div>
+                <ul class="evidence-list">
+                  <li>“玩具非常好 价格合适 但是手臂太过于活动了小朋友一拉就掉”<span class="quote-source">天猫 OCR，E0142</span></li>
+                  <li>“没有一个小时就花脸了！大的乐迪的脸就不会花！”<span class="quote-source">天猫 OCR，E0153</span></li>
+                  <li>“这个价格买到这样的品质真的是差，做工粗糙，小孩子玩的玩具毛边锋利”<span class="quote-source">天猫 OCR，E0251</span></li>
+                </ul>
+              </div>
+            </article>
+
+            <article id="t3" class="tension-card" style="--accent: var(--gold)">
+              <header>
+                <div class="tension-code">03</div>
+                <div class="tension-title">
+                  <h3>IP 拉动连续购买，但 SKU 系统可能让用户越买越困惑</h3>
+                  <p>IP 角色拉动出现 83 条，其中小红书 51 条；连续购买语言已经出现。</p>
+                </div>
+              </header>
+              <div class="tension-body">
+                <div>
+                  <h3>管理含义</h3>
+                  <p>超级飞侠可以从单品交易升级为角色收集系统，前提是 SKU 命名、版本差异、配件权益、适龄和价格带可理解。</p>
+                </div>
+                <ul class="evidence-list">
+                  <li>“一样一样，买了乐迪又要买小爱，买了小爱又要买多多”<span class="quote-source">小红书 row 263，E0931</span></li>
+                  <li>“买了六个集齐了，就是没送餐盘可惜了哈哈哈”<span class="quote-source">天猫 OCR row 7</span></li>
+                  <li>“大团圆套装竟然连酷飞都没有，属实是无语了”<span class="quote-source">天猫 OCR</span></li>
+                </ul>
+              </div>
+            </article>
+
+            <article id="t4" class="tension-card" style="--accent: var(--lake)">
+              <header>
+                <div class="tension-code">04</div>
+                <div class="tension-title">
+                  <h3>社媒内容有种草力，但官方承接不足会让线索流向低价替代</h3>
+                  <p>下单/购买阶段标签出现 199 条，比较/询价出现 61 条。</p>
+                </div>
+              </header>
+              <div class="tension-body">
+                <div>
+                  <h3>管理含义</h3>
+                  <p>社媒团队不应只追曝光和互动，也要承接“在哪里买、哪个版本、为什么贵、怎么辨真”的决策问题。</p>
+                </div>
+                <ul class="evidence-list">
+                  <li>“网上怕买到假的”<span class="quote-source">小红书，E0954</span></li>
+                  <li>“拼多多怕买到假的”<span class="quote-source">小红书，E1055</span></li>
+                  <li>“真的有盗版，我之前买到过，在一个小母婴店。”<span class="quote-source">小红书 row 8</span></li>
+                </ul>
+              </div>
+            </article>
+
+            <article id="t5" class="tension-card" style="--accent: var(--pink)">
+              <header>
+                <div class="tension-code">05</div>
+                <div class="tension-title">
+                  <h3>售后和包装不是后台问题，而是“信任成本”的前台问题</h3>
+                  <p>负向/混合评论中包装履约售后出现 20 条，占该组 21.1%。</p>
+                </div>
+              </header>
+              <div class="tension-body">
+                <div>
+                  <h3>管理含义</h3>
+                  <p>包装破损、坏件和整套退换的处理规则，需要进入质检、供应链和客服共同复盘，送礼 SKU 要单设包装抗压与开箱完整性标准。</p>
+                </div>
+                <ul class="evidence-list">
+                  <li>“包装不好，我要送人的，结果盒子坏的”<span class="quote-source">天猫 OCR，E0443</span></li>
+                  <li>“商家信誉值得商榷。”<span class="quote-source">天猫 OCR，E0206</span></li>
+                  <li>“根本不是小概率事件，没有任何的防撞措施”<span class="quote-source">天猫 OCR，E0314</span></li>
+                </ul>
+              </div>
+            </article>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <section id="c6" class="band-blue" aria-labelledby="c6-title">
+      <div class="wrap">
+        <div class="chapter-kicker">
+          <div class="chapter-no">五</div>
+          <div>
+            <p class="eyebrow">Chapter 05</p>
+            <h2 id="c6-title">研发决策与行动优先级</h2>
+            <p class="lead">先把用户语言翻译成研发、质检、产品和渠道共同负责的决策清单：哪些问题立即修，哪些机会快速验证，哪些结构性 SKU 问题需要总裁授权。</p>
+          </div>
+        </div>
+
+        <div class="priority-grid">
+          <div class="roadmap">
+            <article class="roadmap-item" style="--accent: var(--rose)">
+              <div class="roadmap-time">P0</div>
+              <div class="roadmap-copy">
+                <h3>统一超级飞侠版本/价位/适龄/配件/尺寸/正品渠道解释</h3>
+                <p>负责人：产品 + 电商 + 内容。验证周期：2-3 周。成功指标：询价/版本疑问下降，收藏/加购/咨询转化提升。</p>
+              </div>
+            </article>
+            <article class="roadmap-item" style="--accent: var(--green)">
+              <div class="roadmap-time">P0</div>
+              <div class="roadmap-copy">
+                <h3>对脸部涂装、关节、卡扣、翅膀/手臂、包装破损做 SKU/批次回溯</h3>
+                <p>负责人：质检 + 研发 + 客服。验证周期：2-4 周。成功指标：识别 Top 问题 SKU 与批次，形成整改清单。</p>
+              </div>
+            </article>
+            <article class="roadmap-item" style="--accent: var(--lake)">
+              <div class="roadmap-time">P1</div>
+              <div class="roadmap-copy">
+                <h3>小红书/抖音官方购买路径 + 版本选择指南 + 正品辨别试点</h3>
+                <p>负责人：市场 + 电商。验证周期：4-6 周。成功指标：评论区求链接被官方承接，站内搜索/点击/加购提升。</p>
+              </div>
+            </article>
+            <article class="roadmap-item" style="--accent: var(--pink)">
+              <div class="roadmap-time">P1</div>
+              <div class="roadmap-copy">
+                <h3>节日礼盒小试：包装抗压、角色组合、价格锚点、售后兜底一起设计</h3>
+                <p>负责人：产品 + 供应链 + 渠道。验证周期：4-8 周。成功指标：节日转化、礼盒好评、包装差评改善。</p>
+              </div>
+            </article>
+            <article class="roadmap-item" style="--accent: var(--gold)">
+              <div class="roadmap-time">P2</div>
+              <div class="roadmap-copy">
+                <h3>重梳超级飞侠 SKU 梯度和跨渠道价格带/命名体系</h3>
+                <p>负责人：CEO 授权，产品牵头。验证周期：6-10 周。成功指标：SKU 命名和价格带清晰，渠道话术统一。</p>
+              </div>
+            </article>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>研发 / 质检回流类型</th><th>代表原文</th><th>管理含义</th><th>待回溯字段</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>脸部涂装 / 表面工艺</td><td>“没有一个小时就花脸了！大的乐迪的脸就不会花！”</td><td>低频但高伤害，直接挑战正版做工心智</td><td>角色、SKU、批次、涂装工艺、渠道</td></tr>
+                <tr><td>关节 / 手臂 / 翅膀 / 腿部耐久</td><td>“手臂太过于活动了小朋友一拉就掉”；“小爱的翅膀容易掉”</td><td>影响长期玩耍和复购，不能只按售后个案处理</td><td>部件、模具、批次、年龄段、使用强度</td></tr>
+                <tr><td>毛边 / 安全感</td><td>“小孩子玩的玩具毛边锋利，一点不值这个”</td><td>儿童玩具安全风险，优先级高于普通做工差评</td><td>SKU、质检抽样、边角处理、召回/整改阈值</td></tr>
+                <tr><td>包装破损 / 坏件</td><td>“包装不好，我要送人的，结果盒子坏的”；“没有任何的防撞措施”</td><td>送礼场景和官方渠道信任损失</td><td>仓配节点、包装方案、渠道、赔付记录</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <h3 class="section-caption">行动优先级完整字段</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>优先级</th><th>建议动作</th><th>负责人</th><th>需要 CEO 授权什么</th><th>验证周期</th><th>成功指标</th><th>失败信号</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>P0 立即做</td><td>建立“超级飞侠版本/价位/适龄/配件/尺寸/正品渠道”一页式解释，并同步到详情页、客服 FAQ、小红书评论回复</td><td>产品 + 电商 + 内容</td><td>授权产品、电商、内容统一 SKU 解释口径，避免渠道各讲各的</td><td>2-3 周</td><td>询价/版本疑问下降，收藏/加购/咨询转化提升</td><td>用户仍集中问“哪款值得买”“为什么贵”</td></tr>
+              <tr><td>P0 立即做</td><td>对负向样本中的脸部涂装、关节、卡扣、翅膀/手臂、包装破损做 SKU/批次回溯</td><td>质检 + 研发 + 客服</td><td>授权把 VOC 负向样本接入研发/质检周会，而不是停留在客服个案</td><td>2-4 周</td><td>识别 Top 问题 SKU 与批次，形成整改清单</td><td>只能按个案售后处理，无法定位 SKU</td></tr>
+              <tr><td>P1 快速验证</td><td>在小红书/抖音做“官方购买路径 + 版本选择指南 + 正品辨别”内容试点</td><td>市场 + 电商</td><td>授权官方账号承接评论区购买问题，并建立可追踪落地页</td><td>4-6 周</td><td>评论区求链接被官方承接，站内搜索/点击/加购提升</td><td>内容有互动但无法导流</td></tr>
+              <tr><td>P1 快速验证</td><td>做节日礼盒小试：包装抗压、开箱体面、角色组合、价格锚点、售后兜底一起设计</td><td>产品 + 供应链 + 渠道</td><td>授权礼盒 SKU 以送礼体验为标准，而不是只做包装升级</td><td>4-8 周</td><td>节日转化、礼盒好评、包装差评改善</td><td>礼盒只涨价不改善体验</td></tr>
+              <tr><td>P2 战略研究</td><td>重新梳理超级飞侠 SKU 梯度：基础款、变形款、声光款、机库款、收藏/套装款的角色与价格逻辑</td><td>CEO 授权，产品牵头</td><td>授权跨渠道统一价格带和命名体系，处理短期渠道冲突</td><td>6-10 周</td><td>SKU 命名和价格带清晰，渠道话术统一</td><td>仍由渠道和达人解释版本差异</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="c7" class="band-sand" aria-labelledby="c7-title">
+      <div class="wrap">
+        <div class="chapter-kicker">
+          <div class="chapter-no">六</div>
+          <div>
+            <p class="eyebrow">Chapter 06</p>
+            <h2 id="c7-title">把 VOC 变成年度损益账：需要补齐的业务数据与影响测算框架</h2>
+            <p class="lead">测算框架不是为了给出一个虚假的精确数字，而是把“用户抱怨”翻译成总裁能排序的四张经营账：少卖了多少、赔了多少、漏了多少、还能多赚多少。</p>
+          </div>
+        </div>
+
+        <div class="grid-3">
+          <article class="card">
+            <h3>总裁真正需要的不是评论量，而是 SKU 级损益归因</h3>
+            <p>需要把 VOC 标签接到 SKU 层订单量、客单价、毛利率、退货率、售后工单量、差评率、咨询关键词和渠道转化数据上，形成“问题类型 × SKU × 渠道 × 金额”的经营看板。</p>
+          </article>
+          <article class="card">
+            <h3>当前不能算损失，但可以先定义损失口径</h3>
+            <p>没有业务参数前，不写“造成了多少销售损失”。但可以先定义损失公式、采数口径和决策阈值，避免每次复盘都停在“用户说了什么”。</p>
+            <div class="tag-row">
+              <span class="tag hot">不能直接测算损失</span>
+              <span class="tag gold">可以定义损益账</span>
+            </div>
+          </article>
+          <article class="card">
+            <h3>数据接入后的管理价值</h3>
+            <p>把“该不该做”变成“先做哪一个更值”：价格解释、质量回流、社媒承接、礼盒履约四类动作可以按毛利影响、风险强度和验证周期排序。</p>
+          </article>
+        </div>
+
+        <h3 class="section-caption">四张经营账：把隐形成本显性化</h3>
+        <div class="impact-model" aria-label="四张经营账">
+          <article class="impact-card" style="--accent: var(--rose)">
+            <h3>价格解释损失账</h3>
+            <dl>
+              <dt>Why</dt><dd>用户不懂价差时，不会自动选择高阶款。</dd>
+              <dt>需要数据</dt><dd>详情页版本咨询、加购放弃、不同价格带转化率。</dd>
+              <dt>决策阈值</dt><dd>若高阶 SKU 咨询集中在“为什么贵”，P0 做价值地图。</dd>
+            </dl>
+          </article>
+          <article class="impact-card" style="--accent: var(--green)">
+            <h3>质量信任成本账</h3>
+            <dl>
+              <dt>Why</dt><dd>质量瑕疵不是单次售后，而是品牌溢价折损。</dd>
+              <dt>需要数据</dt><dd>售后工单、差评率、退换货、SKU/批次/部件归因。</dd>
+              <dt>决策阈值</dt><dd>儿童安全、核心部件、送礼包装问题优先级高于普通差评。</dd>
+            </dl>
+          </article>
+          <article class="impact-card" style="--accent: var(--lake)">
+            <h3>社媒线索漏斗账</h3>
+            <dl>
+              <dt>Why</dt><dd>“在哪里买”是成交前问题，不是普通互动。</dd>
+              <dt>需要数据</dt><dd>评论/私信问题量、官方回复点击、落地页加购和成交。</dd>
+              <dt>决策阈值</dt><dd>若高意向问题可被追踪承接，建立官方内容转化链路。</dd>
+            </dl>
+          </article>
+          <article class="impact-card" style="--accent: var(--pink)">
+            <h3>礼盒履约机会账</h3>
+            <dl>
+              <dt>Why</dt><dd>送礼场景的容错率低，包装破损会直接伤害体面和信任。</dd>
+              <dt>需要数据</dt><dd>节日 SKU 转化、礼盒毛利、包装破损率、售后成本。</dd>
+              <dt>决策阈值</dt><dd>若礼盒毛利覆盖包装升级和售后兜底，进入节日小试。</dd>
+            </dl>
+          </article>
+        </div>
+
+        <div class="formula-grid" style="margin-top:18px">
+          <article class="formula">
+            <h3>价格价值落差年化损失</h3>
+            <code>涉及 SKU 年订单量 × 因价格/版本疑虑造成的转化损失假设 × 客单价或毛利</code>
+          </article>
+          <article class="formula">
+            <h3>质量耐久风险成本</h3>
+            <code>相关问题工单量 × 单次售后成本 + 相关差评对转化影响估算</code>
+          </article>
+          <article class="formula">
+            <h3>社媒线索机会</h3>
+            <code>社媒高意向评论/私信量 × 官方承接转化率提升假设 × 客单价或毛利</code>
+          </article>
+          <article class="formula">
+            <h3>礼盒机会</h3>
+            <code>节日目标人群订单量 × 礼盒转化提升假设 × 礼盒毛利 - 包装与履约改造成本</code>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="c8" class="band-pink" aria-labelledby="c8-title">
+      <div class="wrap">
+        <div class="chapter-kicker">
+          <div class="chapter-no">七</div>
+          <div>
+            <p class="eyebrow">Chapter 07</p>
+            <h2 id="c8-title">给管理层的 3 个决策请求</h2>
+            <p class="lead">这三件事不是运营优化，而是总裁需要确认的增长操作系统：谁拥有 SKU 解释权、谁为质量信任负责、谁承接社媒高意向线索。</p>
+          </div>
+        </div>
+
+        <div class="decision-grid">
+          <article class="decision" style="--accent: var(--gold)">
+            <strong>1</strong>
+            <h3>是否授权一个跨部门 SKU 解释项目？</h3>
+            <p>2-3 周内统一超级飞侠核心 SKU 的版本、配件、尺寸、适龄、价格带和正品渠道表达，落到详情页、客服、社媒内容和渠道话术。</p>
+          </article>
+          <article class="decision" style="--accent: var(--green)">
+            <strong>2</strong>
+            <h3>是否把 VOC 负向样本接入质检/研发复盘？</h3>
+            <p>把花脸、掉腿、关节松、包装破损、漏发等问题从客服个案升级为 SKU/批次问题排查，优先保护品牌质量信任。</p>
+          </article>
+          <article class="decision" style="--accent: var(--lake)">
+            <strong>3</strong>
+            <h3>是否启动小红书高意向线索承接试点？</h3>
+            <p>围绕哪里买、哪个版本、为什么贵、怎么辨真、几岁适合建立官方承接路径，并用点击、加购、咨询转化验证价值。</p>
+          </article>
+        </div>
+
+        <div class="decision-deep-grid">
+          <article class="decision-deep" style="--accent: var(--gold)">
+            <header><h3>决策 1：把 SKU 解释权收回总部</h3></header>
+            <div class="body">
+              <ul class="clean-list" style="--accent: var(--gold)">
+                <li><strong>授权边界：</strong>产品、电商、内容、客服必须使用同一套版本/价格/适龄/配件口径。</li>
+                <li><strong>30 天交付：</strong>超级飞侠核心 SKU 价值地图、详情页对照表、客服 FAQ、小红书回复模板。</li>
+                <li><strong>CEO 看板：</strong>版本咨询量、加购转化、高阶 SKU 转化、价格疑问占比。</li>
+                <li><strong>不做的代价：</strong>渠道继续替品牌解释“哪款值”，高阶款溢价被低价渠道稀释。</li>
+              </ul>
+            </div>
+          </article>
+          <article class="decision-deep" style="--accent: var(--green)">
+            <header><h3>决策 2：把 VOC 负向样本变成研发/质检输入</h3></header>
+            <div class="body">
+              <ul class="clean-list" style="--accent: var(--green)">
+                <li><strong>授权边界：</strong>质量问题不只由客服兜底，研发、质检、供应链必须按 SKU/批次闭环。</li>
+                <li><strong>30 天交付：</strong>花脸、掉件、毛边、包装破损 Top SKU 清单和整改 owner。</li>
+                <li><strong>CEO 看板：</strong>问题 SKU 占比、重复问题率、售后成本、差评回落、整改完成率。</li>
+                <li><strong>不做的代价：</strong>“奥迪双钻=质量好”的溢价资产被低频高伤害问题持续折损。</li>
+              </ul>
+            </div>
+          </article>
+          <article class="decision-deep" style="--accent: var(--lake)">
+            <header><h3>决策 3：把社媒评论区纳入销售漏斗</h3></header>
+            <div class="body">
+              <ul class="clean-list" style="--accent: var(--lake)">
+                <li><strong>授权边界：</strong>市场不只负责声量，电商不只负责店铺，双方共同负责高意向问题承接。</li>
+                <li><strong>30 天交付：</strong>官方承接页、正品渠道页、版本选择页、评论区线索 SOP。</li>
+                <li><strong>CEO 看板：</strong>高意向评论量、官方回复率、点击率、加购率、成交率。</li>
+                <li><strong>不做的代价：</strong>“哪里买”的用户继续流向多多、二手、达人私域和线下替代。</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="c9" class="band-lime" aria-labelledby="c9-title">
+      <div class="wrap">
+        <div class="chapter-kicker">
+          <div class="chapter-no">八</div>
+          <div>
+            <p class="eyebrow">Chapter 08</p>
+            <h2 id="c9-title">关键证据索引</h2>
+            <p class="lead">证据索引用于追溯每个管理判断。主叙事不堆砌原文，但每个经营断点都能回到用户真实表达。</p>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="evidence-table">
+            <thead>
+              <tr><th>evidence_id</th><th>证据用途</th><th>原文摘录</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>E0008</td><td>孩子即时喜欢是基本盘</td><td>小朋友超级喜欢，每天都要抱着睡觉</td></tr>
+              <tr><td>E0931</td><td>IP 驱动连续购买</td><td>一样一样，买了乐迪又要买小爱，买了小爱又要买多多</td></tr>
+              <tr><td>E0757</td><td>社媒高意向购买线索</td><td>我儿子超级想要这是在哪里买的</td></tr>
+              <tr><td>E0030</td><td>质量安全信任支撑溢价</td><td>玩具质量超出预期，无异味、无毛刺，边缘光滑，颜值高，颜色正，做工精细，好玩~</td></tr>
+              <tr><td>E0232</td><td>价格价值落差</td><td>太小了，完全不值这个价，有些失望！</td></tr>
+              <tr><td>E0178</td><td>价格价值落差</td><td>不值这个价钱，太小了，比实体店还贵，大家给小孩买玩具谨慎观</td></tr>
+              <tr><td>E0723</td><td>版本/配件解释不足</td><td>89 的比 59 的少很多配件，所以说那个盒子就得值好几十</td></tr>
+              <tr><td>E0678</td><td>渠道/版本制造真假疑虑</td><td>乐迪和多多，特别乐迪我觉得颜色质量啥都不一样，我们第一次网上买回来也觉得假的</td></tr>
+              <tr><td>E0142</td><td>耐久零件问题</td><td>玩具非常好 价格合适 但是手臂太过于活动了小朋友一拉就掉</td></tr>
+              <tr><td>E0153</td><td>表面工艺风险</td><td>没有一个小时就花脸了！大的乐迪的脸就不会花！乐宝的工艺没做好吧！</td></tr>
+              <tr><td>E0443</td><td>送礼履约风险</td><td>包装不好，我要送人的，结果盒子坏的，而且用透明胶粘的地方也是拆开的</td></tr>
+              <tr><td>E0135</td><td>送礼正向基础</td><td>质量不错，包装很好，适合送礼</td></tr>
+              <tr><td>E0881</td><td>低价替代与多平台比价</td><td>正价买的，后来看到多多上的，买回来质量差不多，便宜好多</td></tr>
+              <tr><td>E0890</td><td>连续购买潜力</td><td>买不完买不完根本买不完</td></tr>
+              <tr><td>E0929</td><td>IP 触发力</td><td>哈哈，同款娃，看到超级飞侠就走不动路</td></tr>
+              <tr><td>E0729</td><td>购买线索 / 版本询问</td><td>59哪里买</td></tr>
+              <tr><td>E0736</td><td>购买线索 / 品类可得性</td><td>在哪里买的啊，淘宝上都没这么多品类</td></tr>
+              <tr><td>E0954</td><td>渠道真假疑虑</td><td>网上怕买到假的</td></tr>
+              <tr><td>E1055</td><td>渠道真假疑虑</td><td>拼多多怕买到假的</td></tr>
+              <tr><td>E0676</td><td>掉腿 / 真假渠道疑虑</td><td>真的有盗版...他就是会掉腿</td></tr>
+              <tr><td>E0947</td><td>翅膀耐久问题</td><td>小爱的翅膀容易掉</td></tr>
+              <tr><td>E0188</td><td>品牌失望阈值</td><td>因为是奥迪双钻，你们品牌跟质量完全不一样（OCR 文本需复核）</td></tr>
+              <tr><td>E0251</td><td>做工与儿童安全风险</td><td>做工粗糙，小孩子玩的玩具毛边锋利，一点不值这个</td></tr>
+              <tr><td>E0206</td><td>售后信任成本</td><td>商家信誉值得商榷</td></tr>
+              <tr><td>E0313</td><td>包装/履约复发风险</td><td>买了两次一共5个，第一次快递盒子坏了里面也被压到了</td></tr>
+              <tr><td>E0314</td><td>包装/履约复发风险</td><td>坏的比上一次还严重，退货了。根本不是小概率事件</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="c2" class="band-sand" aria-labelledby="c2-title">
+      <div class="wrap">
+        <div class="chapter-kicker">
+          <div class="chapter-no">附</div>
+          <div>
+            <p class="eyebrow">Appendix</p>
+            <h2 id="c2-title">研究范围与证据边界</h2>
+            <p class="lead">证据边界放在最后，是为了让管理层先看经营判断，再回到样本口径。当前 VOC 能识别增长机会和隐形成本，但不直接证明销量、份额、复购率或年化损失规模。</p>
+          </div>
+        </div>
+
+        <div class="stat-wall">
+          <div class="big-number">
+            <strong>957</strong>
+            <span>去重后唯一可用样本。来源包括 591 条图片 OCR 唯一样本与 366 条小红书唯一样本。</span>
+          </div>
+          <div class="distribution" aria-label="评论结构">
+            <div class="bar-item">
+              <div class="bar-head"><span>正向评论</span><span>328</span></div>
+              <div class="bar-track"><div class="bar-fill" style="--w:34.3%;--c:var(--green)"></div></div>
+            </div>
+            <div class="bar-item">
+              <div class="bar-head"><span>中性/询问/玩梗类评论</span><span>534</span></div>
+              <div class="bar-track"><div class="bar-fill" style="--w:55.8%;--c:var(--lake)"></div></div>
+            </div>
+            <div class="bar-item">
+              <div class="bar-head"><span>负向/混合评论</span><span>95</span></div>
+              <div class="bar-track"><div class="bar-fill" style="--w:9.9%;--c:var(--rose)"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-2" style="margin-top:18px">
+          <article class="card">
+            <h3>数据来源</h3>
+            <div class="tag-row">
+              <span class="tag hot">today_images_2026-06-22_comments.xlsx</span>
+              <span class="tag">天猫官方旗舰店 OCR 评论 669 条</span>
+              <span class="tag">30 张图片</span>
+              <span class="tag">59 行需人工复核</span>
+            </div>
+            <div class="tag-row">
+              <span class="tag hot">xiaohongshu_reviews.csv</span>
+              <span class="tag">小红书帖子评论 412 条</span>
+              <span class="tag">字段含标题、正文、评论、时间、点赞</span>
+            </div>
+          </article>
+          <article class="card">
+            <h3>边界定义</h3>
+            <p>可以回答家长和社媒用户如何表达体验、哪些场景和购买疑问反复出现、哪些原文可作为产品/渠道/客服/质检证据入口。不能回答整体市场份额、销量、复购率、缺陷发生率或具体销售损失。</p>
+            <div class="tag-row">
+              <span class="tag gold">L2-L3 方向性/稳健观察</span>
+              <span class="tag">小规模验证优先</span>
+              <span class="tag">不作为规模化战略定案依据</span>
+            </div>
+          </article>
+        </div>
+
+        <div class="grid-2" style="margin-top:18px">
+          <article class="card">
+            <h3>这些数据可以回答</h3>
+            <ul class="clean-list" style="--accent: var(--green)">
+              <li>家长、社媒用户在评论中如何表达奥迪双钻 / 超级飞侠相关体验。</li>
+              <li>哪些场景、关键词、问题和购买疑问反复出现。</li>
+              <li>哪些问题适合管理层优先讨论和验证。</li>
+              <li>哪些原文可以作为产品、内容、渠道、客服和质检动作的证据入口。</li>
+            </ul>
+          </article>
+          <article class="card">
+            <h3>这些数据不能回答</h3>
+            <ul class="clean-list" style="--accent: var(--rose)">
+              <li>不能证明奥迪双钻整体市场份额、销量、复购率或增长原因。</li>
+              <li>不能代表所有渠道、所有 SKU、所有年龄段儿童和所有城市层级。</li>
+              <li>不能直接判断某个缺陷造成多少退货、差评或销售损失。</li>
+              <li>不能把小红书评论、OCR 电商评论等权合并成“市场比例”。</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <span>奥迪双钻 VOC 深度洞察 CEO Demo · 基于 2026-06-22 本地报告与评论表制作</span>
+      <span>来源文件：深度洞察报告.md、xiaohongshu_reviews.csv、today_images_2026-06-22_comments.xlsx</span>
+    </div>
+  </footer>
+
+  <script>
+    const links = Array.from(document.querySelectorAll(".nav-links a"));
+    const sections = links
+      .map((link) => document.querySelector(link.getAttribute("href")))
+      .filter(Boolean);
+
+    const observer = new IntersectionObserver((entries) => {
+      const visible = entries
+        .filter((entry) => entry.isIntersecting)
+        .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+      if (!visible) return;
+      links.forEach((link) => {
+        link.classList.toggle("active", link.getAttribute("href") === `#${visible.target.id}`);
+      });
+    }, { rootMargin: "-25% 0px -60% 0px", threshold: [0.1, 0.25, 0.5] });
+
+    sections.forEach((section) => observer.observe(section));
+  </script>
+</body>
+</html>
