@@ -85,15 +85,19 @@ B1–B2 不属于 45 分钟主汇报。只有当平安现场点名真实项目�
 | P4 | micro | `shanghai-ai-closed-door-xuedong-20260623-slide-002` | `assets/material-library/p04-unified-work-platform.png` | 展示原图并说明强化同一身份权限上下文 |
 | P5 | reuse | `ingest-20260622-fa8e5171b34223b4-bytedance-ai-portfolio` | `assets/material-library/p05-ai-portfolio.png` | 正文直接复用 |
 | P6 | reuse | `lark-pcg-2026-06-17-ai-landscape` | `assets/material-library/p06-org-ai-gap.png` | 正文直接复用 |
+| P7 | new | `lark-ai-2026-06-17-ceo-management-clone-demo\|ingest-20260615-901e12328794b5ec-management-clone-flywheel` | `assets/reference/p07-management-clone.png` | 只展示重点项目里程碑、依赖与决策偏差；不得使用无来源综合分或财务估算 |
+| P8 | micro | `lark-funde-ai-lecture-2026-06-10-kangshifu-npd-0541-scene\|ingest-20260622-fa8e5171b34223b4-kangshifu-8-depts` | `assets/reference/p08-insurance-ai-pm.png` | 改为会议到文档到项目到任务的飞书产品体验；正式 Demo② 移至 P22 |
 | P9 | reuse | `lark-arr-history-202602` | `assets/material-library/p09-arr-history.png` | 正文直接复用 |
-| P10 | micro | `lark-huzhou-bank-2026-06-24-feishu-financial-clients` | `assets/material-library/p10-financial-clients.png` | 只使用获准对客客户名称 |
+| P10 | micro | `lark-huzhou-bank-2026-06-24-feishu-financial-clients` | `assets/material-library/p10-financial-clients.png\|assets/reference/p10-customer-cases.png` | 由 Logo 墙改为两个案例卡；名称、Logo、引语和结果数字逐一过对客授权门禁 |
 | P11 | micro | `lark-mengniu-speaker-html-package-2026-06-22-feishu-aikang-data-security\|lark-global-compliance-202604` | `assets/material-library/p11-data-security.png\|assets/material-library/p11-global-compliance.png` | 两张原图共同支撑七层安全链路 |
+| P12 | new | `lark-zheshang-securities-p45-2026-06-05-deploy-privatization` | `assets/reference/p12-ai-permission-security.png` | 区分用户身份、应用/服务身份和业务数据域；显示授权、日志、审计、撤销与人工决定边界 |
 | P16 | micro | `lark-pcg-2026-06-17-ai-landscape` | `assets/material-library/p06-org-ai-gap.png` | 同一原图再次引用并增加平安左右两层 |
 | P18 | micro | `shanghai-ai-closed-door-xuedong-20260623-slide-002` | `assets/material-library/p04-unified-work-platform.png` | 沿用P4视觉语法重构三层架构 |
-| P19 | micro | `lark-zheshang-securities-p45-2026-06-05-deploy-privatization` | `assets/material-library/p19-deployment.png` | 改为Level0至Level3分级接入 |
+| P19 | micro | `lark-zheshang-securities-p45-2026-06-05-deploy-privatization` | `assets/material-library/p19-deployment.png\|assets/reference/p19-progressive-access.png` | 改为模拟、通知深链、最小事件状态、经审批上下文与受控行动四级接入 |
 | P20 | micro | `lark-ai-2026-06-17-everbright-retail-collab-6scenes` | `assets/material-library/p20-three-loops-source.png` | 由六场景重构为三闭环 |
 | P21 | micro | `ingest-20260615-901e12328794b5ec-management-clone-flywheel` | `assets/material-library/p21-management-flywheel.png` | 解释管理分身背后的行动闭环 |
-| P22 | micro | `lark-funde-ai-lecture-2026-06-10-kangshifu-npd-0541-scene` | `assets/material-library/p22-product-innovation.png` | 替换为保险产品全生命周期 |
+| P22 | micro | `lark-funde-ai-lecture-2026-06-10-kangshifu-npd-0541-scene` | `assets/material-library/p22-product-innovation.png\|assets/reference/p22-product-innovation-demo.png` | 正式 Demo②；替换为保险新品统一版本、依赖、风险、评审包和行动 |
+| P24 | new | `__PINGAN_SIMULATED_CLAIM__` | `assets/reference/p24-underwriting-judgement.png` | 只展示复杂医疗险理赔联合研判；不出现核保、定价、自动拒赔或建议赔付金额 |
 | P25 | micro | `lark-shengnong-aily-value-2026-07-04-shengnong-aily-value-onepage` | `assets/material-library/p25-value-onepage.png` | 重构为领先指标运营结果长期贡献 |
 
 P11 的 source_id 与 asset_path 多值用转义竖线表示，不破坏 Markdown 表格列结构。
@@ -103,35 +107,37 @@ P11 的 source_id 与 asset_path 多值用转义竖线表示，不破坏 Markdow
 ### 内容与逻辑验收
 
 - [ ] 28 页可以用一条逻辑链复述，不出现“飞书产品目录 + 保险场景目录”的拼接感。
-- [ ] P14 之前不对平安下诊断；P14 之后先承认领先，再提出组织接缝。
-- [ ] 三个 Demo 分别服务经营、创新和专业判断，且共用“上下文—AI—人—行动—资产”机制。
+- [ ] P1–P2 前三分钟先承认平安业务 AI 领先，但完整数字与来源集中在 P14；全程不把公开资料推断写成内部诊断。
+- [ ] 只有 P7、P22、P24 被称为三个正式 Demo，分别服务经营、创新和复杂理赔联合研判，且共用“上下文—AI—人—行动—资产”机制。
 - [ ] 每一个外部数字都标有日期、口径和可访问的原始来源。
 - [ ] 每一个客户 Logo 都属于已获准对外素材。
 - [ ] 每一个分析判断都使用假设语言。
-- [ ] 每一个 Demo 都固定显示模拟声明；P24 固定显示人工决策边界。
+- [ ] 每一个 Demo 都固定显示模拟声明；P24 固定显示“不输出赔付或拒付结论”的人工决策边界。
 - [ ] 不出现未经证实的平安内部工具、组织问题、部署方式和数据流向。
 
 ### 图片与图文大纲验收
 
 - [ ] 28 个主页面和 2 个备份页全部有明确制作类型。
-- [ ] 3 个直接复用页全部附原图。
-- [ ] 11 个微调页全部附原图与改动说明。
-- [ ] 14 个新作页全部附线框、草图或参考图；纯文字页也需给出布局草图。
+- [ ] 每个直接复用页全部附原图；P9 未通过当前性门禁时整页跳过。
+- [ ] 每个微调页全部附原图与改动说明。
+- [ ] 每个新作页全部附线框、草图或参考图；纯文字页也需给出布局草图。
 - [ ] 所有图片有可回溯的素材 ID 或本地文件路径。
 
 ### 安全边界验收
 
 - [ ] P15 必须标注“个体样本”，不得声称所有一线人员使用同一组 APP；微体验不得暗示跨法人客户数据已经汇聚。
-- [ ] 三个 Demo 可在断网条件下完成固定三步路径，并能一键恢复初始状态。
+- [ ] P12 区分用户身份、应用/服务身份和业务数据域，不用绝对化权限继承代替实际架构设计。
+- [ ] P19 按 L0 模拟、L1 身份通知深链、L2 最小事件状态、L3 经审批上下文与受控行动排列，并显示身份、数据域、部署/模型/网络、日志审计与撤销四个开放问题。
+- [ ] 三个正式 Demo 可在断网条件下完成固定三步路径，并能一键恢复初始状态；P15 仅为 30–40 秒确定性走查。
 - [ ] 演示全程不读取、保存或上传真实平安数据。
 
 ### First Pitch CTA 验收
 
-- [ ] P25 不预设试点周期；P26 不替平安排序场景；P27 只推动联合场景诊断。
+- [ ] P25 不预设试点周期；P26 不替平安排序场景；P27 只推动指定一位窗口、确认联合场景诊断安排和一页《场景诊断结论》。
 - [ ] V9 的 8 周方案只出现在备份页。
 
 ### 后续 HTML 与 Demo 验收
 
 - [ ] 1440 × 810 下无溢出、遮挡、过小字体或低清拉伸。
 - [ ] 典型演示浏览器全屏下可完整展示，不依赖鼠标精确悬停。
-- [ ] 完整彩排主讲不超过 41.5 分钟，并为现场互动保留至少 3.5 分钟。
+- [ ] 完整彩排主讲不超过 35 分钟，并为高层追问、现场判断和下一步确认保留至少 10 分钟。

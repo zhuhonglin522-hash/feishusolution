@@ -38,6 +38,7 @@ def local_asset_path(image_path: str) -> Path:
 def prepare(output_dir: Path) -> list[dict[str, str]]:
     output_dir.mkdir(parents=True, exist_ok=True)
     images: list[dict[str, str]] = []
+    document_chunks: list[str] = []
 
     for chunk_name in CHUNKS:
         source = ROOT / chunk_name
@@ -72,7 +73,14 @@ def prepare(output_dir: Path) -> list[dict[str, str]]:
             )
 
         output_path = output_dir / chunk_name
-        output_path.write_text("\n".join(output_lines) + "\n", encoding="utf-8")
+        chunk_text = "\n".join(output_lines) + "\n"
+        output_path.write_text(chunk_text, encoding="utf-8")
+        document_chunks.append(chunk_text.rstrip())
+
+    (output_dir / "document.md").write_text(
+        "\n\n".join(document_chunks) + "\n",
+        encoding="utf-8",
+    )
 
     manifest_path = output_dir / "images.json"
     manifest_path.write_text(
@@ -91,8 +99,8 @@ def main() -> None:
     )
     args = parser.parse_args()
     images = prepare(args.output_dir)
-    if len(images) != 23:
-        raise SystemExit(f"expected 23 image references, found {len(images)}")
+    if len(images) != 26:
+        raise SystemExit(f"expected 26 image references, found {len(images)}")
     print(f"PASS: prepared {len(CHUNKS)} chunks and {len(images)} image references")
 
 

@@ -29,21 +29,63 @@ FIELDS = (
     "**讲述与转场：**",
     "**视觉参考：**",
 )
-GLOBAL_PHRASES = ("从业务 AI 领先，到组织 AI 协同领先",)
+GLOBAL_PHRASES = (
+    "从业务 AI 领先，到组织 AI 协同领先",
+    "计划主讲 34 分钟",
+    "保留 11 分钟",
+)
+BANNED_PHRASES = (
+    "计划主讲 41.5 分钟",
+    "AI 只能看到“这个人本来就能看到的内容”",
+    "一页《联合验证章程》",
+)
 PAGE_PHRASES = {
+    "P1": (
+        "根据平安 2025 年公开披露",
+        "我们不是来给平安做 AI 启蒙",
+    ),
+    "P8": (
+        "具体产品体验",
+        "本页不做复杂 AI 问答，不承担 Demo②",
+        "正式产品创新 Demo 移到 P22",
+    ),
+    "P12": (
+        "用户身份、应用/服务身份和业务数据域",
+        "授权来源、最小必要字段、引用溯源、敏感内容拦截、调用日志、审计责任和撤销机制",
+    ),
     "P15": (
         "个体样本，不代表全体使用口径",
         "飞书不能成为第 12 个 APP",
         "只汇聚经授权的事件、待办、知识和协同状态",
         "去原系统办理",
+        "本页不计为第四个正式 Demo",
+    ),
+    "P19": (
+        "Level 0 完全模拟",
+        "Level 1 身份、通知与深链",
+        "Level 2 最小必要的事件与状态",
+        "Level 3 经审批的上下文与受控行动",
+        "日志、审计与撤销机制由谁负责",
+    ),
+    "P22": (
+        "Demo ②",
+        "统一版本",
+        "评审包和跨部门行动清单",
+    ),
+    "P24": (
+        "复杂医疗险理赔联合研判",
+        "不输出赔付或拒付结论",
     ),
     "P27": (
         "90 分钟联合场景诊断",
         "会后 5 个工作日内",
-        "一页《联合验证章程》",
+        "一页《场景诊断结论》",
+        "指定一位窗口/牵头人",
+        "不要求 5 日内必须召开",
         "不是立项会，也不是采购会",
     ),
 }
+EVIDENCE_GATE_PAGES = ("P5", "P9", "P10", "P14")
 
 errors: list[str] = []
 for chunk in CHUNKS:
@@ -76,12 +118,40 @@ for phrase in GLOBAL_PHRASES:
     if phrase not in text:
         errors.append(f"missing global phrase: {phrase}")
 
+for phrase in BANNED_PHRASES:
+    if phrase in text:
+        errors.append(f"banned legacy phrase: {phrase}")
+
 for page_id, phrases in PAGE_PHRASES.items():
     section = sections.get(page_id, "")
     for phrase in phrases:
         count = section.count(phrase)
-        if count != 1:
-            errors.append(f"{page_id} phrase count {count}: {phrase}")
+        if count < 1:
+            errors.append(f"{page_id} missing phrase: {phrase}")
+
+for page_id in EVIDENCE_GATE_PAGES:
+    if "发布门禁" not in sections.get(page_id, ""):
+        errors.append(f"{page_id} missing evidence gate")
+
+demo_pages = [
+    page_id
+    for page_id, section in sections.items()
+    if re.search(rf"^### {page_id}｜Demo [①②③]：", section, re.MULTILINE)
+]
+if demo_pages != ["P7", "P22", "P24"]:
+    errors.append(f"formal demo pages mismatch: {demo_pages}")
+
+main_page_minutes = 0.0
+for page_id in (f"P{i}" for i in range(1, 29)):
+    match = re.search(r"\*\*时间：\*\*\s*(\d+(?:\.\d+)?)\s*分钟", sections[page_id])
+    if match is None:
+        errors.append(f"{page_id} missing parseable minutes")
+        continue
+    main_page_minutes += float(match.group(1))
+if abs(main_page_minutes - 32.7) > 0.01:
+    errors.append(f"main page minutes mismatch: {main_page_minutes:.1f}")
+if "另保留 1.3 分钟交互与转场缓冲" not in text:
+    errors.append("missing 1.3-minute interaction buffer")
 
 for chunk in CHUNKS:
     chunk_text = chunk.read_text(encoding="utf-8")
@@ -106,4 +176,7 @@ if errors:
     print("\n".join(f"- {error}" for error in errors), file=sys.stderr)
     raise SystemExit(1)
 
-print("PASS: 28 main pages, 2 backup pages, required fields, images, and First Pitch boundaries")
+print(
+    "PASS: 28 main pages, 2 backup pages, 34-minute talk plan, "
+    "3 formal demos, evidence gates, images, and First Pitch boundaries"
+)
