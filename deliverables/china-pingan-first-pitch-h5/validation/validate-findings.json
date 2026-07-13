@@ -1,0 +1,5 @@
+{
+ "schema": 1,
+ "note": "F-302 shipped-findings baseline — fingerprints of error-level visual/geometry findings present in the delivered index.html. A --scope re-render blocks only on findings NOT in this list. Auto-written by render-deck.py; do not hand-edit.",
+ "fingerprints": []
+}

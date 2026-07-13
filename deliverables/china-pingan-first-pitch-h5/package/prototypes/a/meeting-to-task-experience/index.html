@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>具体产品体验：会议、文档、项目与 AI 在同一工作现场</title>
+  <script>document.documentElement.classList.add('js');</script>
+  <style>
+    :root{color-scheme:dark;font-family:Inter,"SF Pro Display","PingFang SC","Microsoft YaHei",sans-serif;background:#050a16;color:#f0f5ff}
+    *{box-sizing:border-box}
+    html,body{width:100%;height:100%;margin:0;overflow:hidden}
+    body{display:grid;place-items:center;background:radial-gradient(circle at 28% -10%,rgba(66,109,255,.2),transparent 42%),#050a16}
+    button{font:inherit}
+    .experience-shell{position:relative;width:1440px;height:810px;overflow:hidden;border:1px solid rgba(127,164,230,.16);background:linear-gradient(145deg,#081124,#050a16 60%,#071326)}
+    .topbar{height:72px;display:flex;align-items:center;justify-content:space-between;padding:0 30px;border-bottom:1px solid rgba(129,166,234,.14);background:rgba(8,16,34,.94)}
+    .brand{display:flex;align-items:center;gap:14px;color:#f5f8ff;font-size:16px;font-weight:700}
+    .brand-mark{width:31px;height:31px;display:grid;place-items:center;border:1px solid rgba(103,221,255,.45);border-radius:10px;background:rgba(73,145,255,.11);color:#73dcff;font-size:12px}
+    .experience-label{padding:8px 13px;border:1px solid rgba(103,221,255,.27);border-radius:999px;background:rgba(72,148,255,.08);color:#75dcff;font-size:12px;letter-spacing:.05em}
+    .reset{height:36px;padding:0 16px;border:1px solid rgba(133,165,222,.22);border-radius:10px;background:rgba(255,255,255,.03);color:#cdd9ee;cursor:pointer}
+    .reset:hover{border-color:rgba(106,218,255,.5);color:#fff}
+    .route{height:96px;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:18px 30px;border-bottom:1px solid rgba(129,166,234,.11)}
+    .route-btn{position:relative;display:flex;align-items:center;gap:13px;padding:11px 16px;border:1px solid rgba(129,166,234,.14);border-radius:13px;background:rgba(255,255,255,.025);color:#8795ac;text-align:left;cursor:pointer}
+    .route-btn::after{content:"";position:absolute;right:-10px;top:50%;width:12px;height:1px;background:#42516a}
+    .route-btn:last-child::after{display:none}
+    .route-num{width:28px;height:28px;display:grid;place-items:center;border-radius:50%;background:#17233a;color:#71819a;font-size:11px}
+    .route-copy span{display:block;color:#67768f;font-size:10px;letter-spacing:.09em}.route-copy strong{display:block;margin-top:4px;font-size:13px}
+    .route-btn.active{border-color:rgba(101,220,255,.4);background:linear-gradient(90deg,rgba(67,143,255,.15),rgba(84,218,255,.05));color:#eef8ff}
+    .route-btn.active .route-num{background:rgba(80,174,255,.22);color:#72e0ff}.route-btn.active .route-copy span{color:#70dcff}
+    .work-area{height:594px;padding:22px 30px 46px}
+    .work-head{display:flex;align-items:flex-start;justify-content:space-between}
+    .work-head h1{margin:0;font-size:26px;line-height:1.25;letter-spacing:-.02em}
+    .work-head p{margin:7px 0 0;color:#7d8ca5;font-size:12px}
+    .timebox{padding:8px 12px;border:1px solid rgba(129,166,234,.14);border-radius:10px;color:#7f8fa8;font-size:11px}
+    .scene-wrap{position:relative;height:450px;margin-top:18px}
+    .scene{position:absolute;inset:0;display:none}
+    .scene.active{display:block}
+    .meeting-grid{display:grid;grid-template-columns:1.35fr .65fr;gap:16px;height:100%}
+    .meeting-panel,.ai-panel,.doc-panel,.kanban-panel,.task-panel{border:1px solid rgba(129,166,234,.15);border-radius:16px;background:linear-gradient(145deg,rgba(20,33,59,.91),rgba(9,17,34,.84))}
+    .panel-head{display:flex;align-items:center;justify-content:space-between;padding:15px 18px;border-bottom:1px solid rgba(129,166,234,.11)}
+    .panel-head strong{font-size:14px}.panel-head span{color:#71819a;font-size:10px}
+    .transcript{padding:18px;display:grid;gap:12px}
+    .speech{display:grid;grid-template-columns:82px 1fr;gap:12px;padding:12px 14px;border-radius:11px;background:rgba(255,255,255,.025);font-size:12px;line-height:1.55}
+    .speech b{color:#74ddff;font-weight:600}.speech span{color:#cbd5e6}.speech.decision{border-left:3px solid #69dcff}.speech.disagree{border-left:3px solid #b290ff}
+    .ai-panel{padding-bottom:14px}
+    .ai-card{margin:14px;padding:15px;border:1px solid rgba(103,221,255,.2);border-radius:12px;background:rgba(64,148,255,.08)}
+    .ai-card span{display:block;color:#70dcff;font-size:10px}.ai-card strong{display:block;margin-top:7px;font-size:13px;line-height:1.5}.ai-card p{margin:8px 0 0;color:#8595ad;font-size:11px;line-height:1.55}
+    .sync-note{margin:0 14px;padding:12px;border-radius:10px;background:rgba(255,255,255,.025);color:#8494ab;font-size:11px;line-height:1.5}
+    .doc-layout{display:grid;grid-template-columns:1fr 270px;gap:16px;height:100%}
+    .doc-panel{padding:0 24px 22px}
+    .doc-title{padding:20px 0 14px;border-bottom:1px solid rgba(129,166,234,.11)}
+    .doc-title h2{margin:0;font-size:20px}.doc-title p{margin:6px 0 0;color:#72819a;font-size:10px}
+    .doc-section{padding:16px 0;border-bottom:1px solid rgba(129,166,234,.1)}
+    .doc-section h3{margin:0 0 8px;color:#73ddff;font-size:12px}.doc-section p{margin:0;color:#c8d3e5;font-size:12px;line-height:1.6}
+    .source-chip{display:inline-block;margin-top:9px;padding:5px 8px;border-radius:999px;background:rgba(75,150,255,.1);color:#82cfff;font-size:10px}
+    .doc-aside{display:grid;align-content:start;gap:12px}
+    .aside-card{padding:15px;border:1px solid rgba(129,166,234,.14);border-radius:13px;background:rgba(255,255,255,.025)}
+    .aside-card span{display:block;color:#72829a;font-size:10px}.aside-card strong{display:block;margin-top:8px;color:#e7eef9;font-size:12px;line-height:1.5}.aside-card em{display:block;margin-top:8px;color:#70dcff;font-size:10px;font-style:normal}
+    .delivery-layout{display:grid;grid-template-columns:1.35fr .65fr;gap:16px;height:100%}
+    .kanban-panel{padding:0 16px 16px}
+    .kanban{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+    .column{padding:10px;border-radius:11px;background:rgba(255,255,255,.025)}
+    .column h3{margin:0 0 10px;color:#7989a1;font-size:10px;font-weight:600}
+    .ticket{padding:11px;border:1px solid rgba(129,166,234,.13);border-radius:9px;background:#101b30;color:#d6e0ef;font-size:11px;line-height:1.45}
+    .ticket + .ticket{margin-top:8px}.ticket.active{border-color:rgba(101,220,255,.35);background:rgba(66,145,255,.09)}.ticket small{display:block;margin-top:7px;color:#6fdcff}
+    .task-panel{padding:0 18px 18px}
+    .task-card{margin-top:16px;padding:16px;border:1px solid rgba(104,222,255,.2);border-radius:13px;background:rgba(64,148,255,.07)}
+    .task-card span{color:#71dcff;font-size:10px}.task-card h3{margin:9px 0 12px;font-size:16px;line-height:1.4}.task-row{display:flex;justify-content:space-between;padding:9px 0;border-top:1px solid rgba(129,166,234,.1);color:#8393aa;font-size:10px}.task-row strong{color:#dce7f5;font-weight:500}
+    .task-boundary{margin-top:14px;color:#7d8ca4;font-size:10px;line-height:1.55}
+    .footerbar{position:absolute;left:0;right:0;bottom:0;height:48px;display:flex;align-items:center;justify-content:space-between;padding:0 30px;border-top:1px solid rgba(129,166,234,.11);background:rgba(7,14,29,.95);color:#708098;font-size:11px}
+    .next{padding:8px 15px;border:1px solid rgba(101,220,255,.3);border-radius:9px;background:rgba(72,150,255,.12);color:#cfefff;cursor:pointer}.next:disabled{opacity:.38;cursor:default}
+    .static-fallback{position:absolute;inset:72px 0 0;z-index:20;padding:54px;background:#071125;color:#eef4ff}
+    .static-fallback h2{margin:0;font-size:28px}.static-fallback p{max-width:900px;color:#93a2b8;line-height:1.6}.static-fallback ol{margin-top:28px;padding-left:22px;display:grid;gap:14px}.static-fallback li{padding:15px;border:1px solid rgba(117,178,255,.2);border-radius:12px;background:rgba(255,255,255,.03)}
+    .js .static-fallback{display:none}
+  </style>
+</head>
+<body>
+  <main class="experience-shell" aria-label="会议到任务固定路径产品体验">
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark">FS</span><span>项目协同工作台</span><span class="experience-label">产品体验 · 固定路径</span></div>
+      <button class="reset" id="reset" type="button">重置体验</button>
+    </header>
+    <nav class="route" aria-label="产品体验步骤">
+      <button class="route-btn active" type="button" data-step="0"><span class="route-num">1</span><span class="route-copy"><span>会议</span><strong>识别决策与分歧</strong></span></button>
+      <button class="route-btn" type="button" data-step="1"><span class="route-num">2</span><span class="route-copy"><span>文档</span><strong>回写同一项目上下文</strong></span></button>
+      <button class="route-btn" type="button" data-step="2"><span class="route-num">3</span><span class="route-copy"><span>项目 · 任务</span><strong>同步看板与责任人</strong></span></button>
+    </nav>
+    <section class="work-area">
+      <div class="work-head"><div><h1>会议、文档、项目与 AI 在同一工作现场</h1><p>60–70 秒固定路径 · 不做开放式问答 · 不接入真实平安系统</p></div><div class="timebox">模拟项目：客户服务流程升级</div></div>
+      <div class="scene-wrap">
+        <section class="scene active" data-view="0" aria-label="步骤一 会议中识别决策与分歧">
+          <div class="meeting-grid">
+            <article class="meeting-panel"><div class="panel-head"><strong>联合评审会 · 实时纪要</strong><span>模拟会议</span></div><div class="transcript"><div class="speech"><b>项目负责人</b><span>本周先把统一服务口径定下来，再推进后续配置。</span></div><div class="speech decision"><b>业务代表</b><span>决策：一期范围聚焦高频咨询，不扩展到复杂投诉处理。</span></div><div class="speech disagree"><b>技术代表</b><span>分歧：接口字段是否本周冻结，需要业务规则先完成确认。</span></div><div class="speech"><b>项目负责人</b><span>会后把决策与分歧同步进项目文档，形成下一步责任项。</span></div></div></article>
+            <aside class="ai-panel"><div class="panel-head"><strong>AI 会议助手</strong><span>组织上下文内</span></div><div class="ai-card"><span>已识别决策</span><strong>一期聚焦高频咨询场景</strong><p>来源：业务代表发言 · 模拟</p></div><div class="ai-card"><span>待解决分歧</span><strong>业务规则确认与接口字段冻结的先后顺序</strong><p>来源：技术代表发言 · 模拟</p></div><p class="sync-note">下一步：将两项内容回写到同一项目文档，并保留会议来源。</p></aside>
+          </div>
+        </section>
+        <section class="scene" data-view="1" aria-label="步骤二 回写项目文档">
+          <div class="doc-layout">
+            <article class="doc-panel"><div class="doc-title"><h2>《客户服务流程升级 · 项目协同文档》</h2><p>模拟文档 · 已关联本次联合评审会</p></div><div class="doc-section"><h3>本次决策</h3><p>一期范围聚焦高频咨询场景；复杂投诉处理暂不进入本阶段。</p><span class="source-chip">来源：联合评审会 · 决策</span></div><div class="doc-section"><h3>待解决分歧</h3><p>业务规则确认与接口字段冻结的先后顺序，由业务与技术责任人共同确认。</p><span class="source-chip">来源：联合评审会 · 分歧</span></div><div class="doc-section"><h3>建议下一步</h3><p>形成“业务规则确认”任务；完成后再更新接口配置卡片状态。</p></div></article>
+            <aside class="doc-aside"><div class="aside-card"><span>上下文连续</span><strong>会议结论进入原项目文档</strong><em>无需重新搬运背景</em></div><div class="aside-card"><span>来源可追溯</span><strong>决策与分歧保留会议引用</strong><em>事实与建议分开</em></div><div class="aside-card"><span>下一步</span><strong>同步项目看板并创建责任任务</strong><em>进入协同链路</em></div></aside>
+          </div>
+        </section>
+        <section class="scene" data-view="2" aria-label="步骤三 同步看板和任务">
+          <div class="delivery-layout">
+            <article class="kanban-panel"><div class="panel-head"><strong>项目看板</strong><span>模拟项目</span></div><div class="kanban"><div class="column"><h3>待开始</h3><div class="ticket active">确认一期业务规则<small>新建自会议结论</small></div><div class="ticket">整理高频咨询样本</div></div><div class="column"><h3>进行中</h3><div class="ticket">统一服务口径</div><div class="ticket">梳理接口字段</div></div><div class="column"><h3>待确认</h3><div class="ticket">一期范围评审</div></div></div></article>
+            <aside class="task-panel"><div class="panel-head"><strong>新建任务</strong><span>由授权用户确认</span></div><div class="task-card"><span>来自联合评审会 · 模拟</span><h3>确认一期业务规则并反馈接口冻结条件</h3><div class="task-row"><span>责任角色</span><strong>业务规则负责人</strong></div><div class="task-row"><span>协作角色</span><strong>技术接口负责人</strong></div><div class="task-row"><span>建议时限</span><strong>下次项目例会前</strong></div></div><p class="task-boundary">AI 负责携带上下文、生成建议与同步协同对象；任务责任人和时限由授权用户最终确认。</p></aside>
+          </div>
+        </section>
+      </div>
+    </section>
+    <footer class="footerbar"><span>模拟体验声明：项目、会议内容、人员角色与任务均为虚构，仅展示固定产品路径。</span><button class="next" id="next" type="button">下一步</button></footer>
+    <section class="static-fallback" data-static-fallback aria-label="静态降级视图"><h2>静态降级：会议到任务的固定路径</h2><p>交互脚本不可用时，直接展示完整链路。以下内容均为模拟，不代表中国平安实际系统或数据。</p><ol><li>会议中识别一期范围决策与接口冻结分歧</li><li>将决策、分歧与来源回写同一项目文档</li><li>同步项目看板，并生成待授权用户确认的责任任务</li></ol></section>
+  </main>
+  <script>
+    (()=>{
+      const buttons=[...document.querySelectorAll('[data-step]')];
+      const scenes=[...document.querySelectorAll('[data-view]')];
+      const next=document.getElementById('next');
+      const reset=document.getElementById('reset');
+      let current=0;
+      const show=(index)=>{
+        current=Math.max(0,Math.min(2,index));
+        buttons.forEach((button,i)=>{button.classList.toggle('active',i===current);button.setAttribute('aria-current',i===current?'step':'false')});
+        scenes.forEach((scene,i)=>scene.classList.toggle('active',i===current));
+        next.disabled=current===2;
+        next.textContent=current===2?'体验完成':'下一步';
+      };
+      buttons.forEach(button=>button.addEventListener('click',()=>show(Number(button.dataset.step))));
+      next.addEventListener('click',()=>show(current+1));
+      reset.addEventListener('click',()=>show(0));
+      show(0);
+    })();
+  </script>
+</body>
+</html>

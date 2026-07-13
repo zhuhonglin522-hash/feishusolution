@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>复杂医疗险理赔联合研判 · 模拟演示</title>
+  <style>
+    :root{--blue:#3370ff;--cyan:#14c8d4;--ink:#1f2329;--muted:#646a73;--line:#dee0e3;--wash:#f5f6f7;--nav:#171a21;--warn:#b85c00;--red:#d83b3b;--green:#168f61;font-family:Inter,"PingFang SC","Microsoft YaHei",sans-serif}
+    *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#0b1020}button{font:inherit}.app{width:1440px;height:810px;margin:0 auto;background:#fff;color:var(--ink);display:grid;grid-template-rows:58px 694px 58px;overflow:hidden}
+    .topbar{display:flex;align-items:center;padding:0 22px;border-bottom:1px solid var(--line);gap:16px}.brand{font-size:16px;font-weight:700;display:flex;align-items:center;gap:10px}.brand-mark{width:26px;height:26px;border-radius:7px;background:linear-gradient(135deg,#3370ff,#14c8d4);position:relative}.brand-mark:after{content:"";position:absolute;inset:7px;border:2px solid #fff;border-radius:50%}.crumb{font-size:14px;color:var(--muted);padding-left:16px;border-left:1px solid var(--line)}.case-title{font-size:14px;font-weight:600}.spacer{flex:1}.sim-chip{font-size:12px;color:#8f3d3d;background:#fff1f0;border:1px solid #ffccc7;border-radius:999px;padding:6px 10px}.reset{border:1px solid var(--line);background:#fff;border-radius:8px;padding:7px 14px;cursor:pointer}.reset:hover{color:var(--blue);border-color:var(--blue)}
+    .body{display:grid;grid-template-columns:232px 1fr;min-height:0}.casebar{background:var(--nav);color:#fff;padding:18px 16px}.casebar h2{font-size:15px;margin:0 0 6px}.case-id{font-size:12px;color:#a8abb2;margin-bottom:18px}.case-card{padding:14px;border:1px solid #353b48;border-radius:10px;margin-bottom:12px}.case-card span{font-size:11px;color:#a8abb2}.case-card strong{display:block;font-size:14px;line-height:1.45;margin-top:7px}.case-facts{margin-top:22px;border-top:1px solid #353b48;padding-top:14px}.fact{display:grid;grid-template-columns:70px 1fr;gap:8px;font-size:12px;line-height:1.45;padding:8px 0;color:#d5d7db}.fact b{color:#a8abb2;font-weight:500}.case-note{margin-top:20px;padding:12px;background:#242936;border-radius:8px;font-size:11px;line-height:1.55;color:#a8abb2}
+    .main{background:var(--wash);padding:16px 20px}.question{height:82px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 16px;display:flex;align-items:center;gap:16px}.q-block{width:420px}.q-label{font-size:11px;color:var(--muted);margin-bottom:5px}.q-text{font-size:15px;font-weight:700}.steps{flex:1;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.step{height:56px;border:1px solid var(--line);border-radius:9px;background:#fff;text-align:left;padding:8px 11px;cursor:pointer}.step span{display:block;font-size:10px;color:var(--muted);margin-bottom:4px}.step strong{font-size:13px}.step.active{border-color:var(--blue);background:#f0f4ff;box-shadow:inset 0 0 0 1px var(--blue)}.step.done span,.step.done strong{color:var(--green)}
+    .workspace{height:562px;margin-top:14px;display:grid;grid-template-columns:1fr 310px;gap:14px}.panel{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}.panel-head{height:48px;display:flex;align-items:center;padding:0 16px;border-bottom:1px solid var(--line)}.panel-head strong{font-size:14px}.panel-head span{margin-left:auto;font-size:11px;color:var(--muted)}.panel-body{height:calc(100% - 48px);padding:14px 16px}.state{height:100%}.state[hidden]{display:none!important}.state-flash{animation:flash .42s ease}@keyframes flash{from{opacity:.5;transform:translateY(3px)}to{opacity:1;transform:none}}
+    .tree-root{height:54px;border:1px solid #b9c9ff;background:#f1f5ff;border-radius:10px;display:flex;align-items:center;padding:0 16px;font-size:14px;font-weight:700}.tree-root span{margin-left:auto;font-size:11px;color:var(--muted);font-weight:500}.tree-line{width:1px;height:20px;background:#9db2e9;margin:0 auto}.tree-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.tree-card{border:1px solid var(--line);border-radius:10px;min-height:214px;padding:14px 12px;position:relative}.tree-card:before{content:"";position:absolute;top:-11px;left:50%;height:11px;width:1px;background:#9db2e9}.tree-card .num{font-size:11px;color:var(--blue)}.tree-card h3{font-size:15px;margin:7px 0 12px}.tree-card ul{padding-left:17px;margin:0;font-size:12px;line-height:1.65}.tree-card li+li{margin-top:4px}.tree-result{margin-top:12px;padding:12px 14px;border-left:3px solid var(--cyan);background:#effcfd;font-size:12px;line-height:1.5}.tree-result strong{display:block;margin-bottom:4px}
+    .source-layout{display:grid;grid-template-columns:1fr 1fr;gap:12px;height:100%}.source-group{border:1px solid var(--line);border-radius:10px;overflow:hidden}.source-title{height:44px;padding:0 14px;display:flex;align-items:center;background:#f7f8fa;border-bottom:1px solid var(--line);font-size:13px;font-weight:700}.source-title span{margin-left:auto;font-size:10px;color:var(--muted);font-weight:500}.source-item{padding:12px 14px;border-bottom:1px solid #eef0f2}.source-item:last-child{border-bottom:0}.source-item strong{display:block;font-size:13px;margin-bottom:6px}.source-item p{font-size:11px;line-height:1.55;color:var(--muted);margin:0}.citation{display:inline-block;margin-top:7px;font-size:10px;color:#245bdb;background:#eef3ff;border-radius:5px;padding:4px 6px}.source-warning{margin-top:10px;font-size:11px;color:var(--warn);line-height:1.4}
+    .action-layout{display:grid;grid-template-columns:1.15fr .85fr;gap:12px;height:100%}.action-block{border:1px solid var(--line);border-radius:10px;padding:14px}.action-block h3{font-size:14px;margin:0 0 10px}.evidence-row{padding:10px 0;border-bottom:1px solid #eef0f2;display:grid;grid-template-columns:22px 1fr 74px;align-items:center;gap:8px;font-size:12px}.evidence-row:last-child{border-bottom:0}.check{width:18px;height:18px;border:1px solid #9aa3b2;border-radius:5px}.tag{font-size:10px;padding:4px 6px;border-radius:5px;background:#fff6e8;color:#9a5700;text-align:center}.collab{display:grid;gap:9px}.collab-card{border:1px solid var(--line);border-radius:8px;padding:10px 11px}.collab-card span{font-size:10px;color:var(--muted)}.collab-card strong{display:block;font-size:12px;margin-top:5px}.escalate{margin-top:10px;padding:11px;border:1px solid #b7ebc9;background:#f0fff6;border-radius:8px;font-size:11px;line-height:1.5;color:#146746}.escalate strong{display:block;margin-bottom:4px}
+    .side{display:grid;grid-template-rows:1fr 1fr;gap:14px}.status-panel{padding:14px 16px}.status-panel h3{font-size:14px;margin:0 0 10px}.status-row{display:flex;align-items:center;justify-content:space-between;padding:9px 0;border-bottom:1px solid #eef0f2;font-size:11px}.status-row:last-child{border-bottom:0}.status-row b{font-size:16px}.blue{color:var(--blue)}.orange{color:var(--warn)}.green{color:var(--green)}.activity{padding:14px 16px}.activity-row{display:grid;grid-template-columns:60px 1fr;gap:8px;font-size:11px;line-height:1.45;margin-bottom:10px}.activity-row time{color:var(--muted)}.activity-row strong{display:block;margin-bottom:3px}.next{height:36px;width:100%;border:0;border-radius:8px;background:var(--blue);color:#fff;font-weight:700;cursor:pointer}.next:disabled{background:#aeb8cc;cursor:default}
+    .footer{display:grid;grid-template-columns:124px 1fr auto;align-items:center;padding:0 22px;background:#171a21;color:#fff;border-top:3px solid var(--red);font-size:12px}.footer strong{color:#ffb9b3}.footer .fixed{font-weight:700}.footer .source{color:#a8abb2;font-size:11px}
+  </style>
+</head>
+<body>
+  <div class="app" data-step="1">
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark" aria-hidden="true"></span>飞书专业协同</div>
+      <div class="crumb">复杂医疗险理赔协同台</div>
+      <div class="case-title">案件 C-024（模拟）</div>
+      <div class="spacer"></div>
+      <span class="sim-chip">模拟数据 · 不连接真实系统</span>
+      <button class="reset" id="reset" type="button">重置演示</button>
+    </header>
+    <div class="body">
+      <aside class="casebar">
+        <h2>复杂案件摘要</h2><div class="case-id">CASE C-024 · 模拟</div>
+        <div class="case-card"><span>案件类型</span><strong>高额医疗险理赔 · 多院材料</strong></div>
+        <div class="case-card"><span>当前状态</span><strong>进入人工联合研判准备</strong></div>
+        <div class="case-facts">
+          <div class="fact"><b>时间线</b><span>涉及等待期边界</span></div>
+          <div class="fact"><b>病历</b><span>存在既往就诊记录</span></div>
+          <div class="fact"><b>材料</b><span>来自多家医疗机构</span></div>
+          <div class="fact"><b>范围</b><span>仅组织核验事项</span></div>
+        </div>
+        <div class="case-note">所有案件、材料、条款引用与协同信息均为模拟。页面只用于展示事实与依据如何进入人工联合研判。</div>
+      </aside>
+      <main class="main">
+        <section class="question">
+          <div class="q-block"><div class="q-label">固定问题</div><div class="q-text">这起复杂案件下一步先核验什么？</div></div>
+          <div class="steps" role="tablist" aria-label="演示步骤">
+            <button class="step active" type="button" data-go="1"><span>STEP 01</span><strong>生成问题树</strong></button>
+            <button class="step" type="button" data-go="2"><span>STEP 02</span><strong>展开引用依据</strong></button>
+            <button class="step" type="button" data-go="3"><span>STEP 03</span><strong>组织补证与升级</strong></button>
+          </div>
+        </section>
+        <section class="workspace">
+          <div class="panel">
+            <div class="panel-head"><strong id="panel-title">待核验问题树</strong><span id="panel-meta">4 个核验维度 · 模拟</span></div>
+            <div class="panel-body">
+              <div class="state" data-panel="1">
+                <div class="tree-root">复杂医疗险理赔联合研判准备<span>AI 组织事实与待核验问题</span></div><div class="tree-line"></div>
+                <div class="tree-grid">
+                  <div class="tree-card"><span class="num">01</span><h3>保障责任</h3><ul><li>适用责任与除外范围</li><li>本次费用项目对应关系</li><li>需由授权人员确认的边界</li></ul></div>
+                  <div class="tree-card"><span class="num">02</span><h3>时间线</h3><ul><li>合同生效与等待期节点</li><li>首次症状与就诊时间</li><li>多院记录的先后关系</li></ul></div>
+                  <div class="tree-card"><span class="num">03</span><h3>材料一致性</h3><ul><li>诊断、治疗与费用明细</li><li>影像与检验材料对应</li><li>多院信息是否完整</li></ul></div>
+                  <div class="tree-card"><span class="num">04</span><h3>异常信号</h3><ul><li>信息缺口而非判断结果</li><li>需要人工复核的矛盾点</li><li>是否需要升级协同</li></ul></div>
+                </div>
+                <div class="tree-result"><strong>输出是一组待核验问题</strong>AI 把分散材料组织成问题树，不对案件作专业决定。</div>
+              </div>
+              <div class="state" data-panel="2" hidden>
+                <div class="source-layout">
+                  <div class="source-group"><div class="source-title">适用规则与条款<span>模拟引用</span></div><div class="source-item"><strong>保障责任范围</strong><p>核验本次费用项目与适用责任的对应关系，保留版本与适用范围。</p><span class="citation">模拟条款 §4.2</span></div><div class="source-item"><strong>等待期时间线</strong><p>核验合同节点、首次症状与就诊记录的时间顺序。</p><span class="citation">模拟理赔规则 R-17</span></div><div class="source-item"><strong>材料完整性</strong><p>核验多院病历、影像、检验与费用材料是否能相互对应。</p><span class="citation">模拟材料规则 M-06</span></div></div>
+                  <div class="source-group"><div class="source-title">历史相似案例<span>仅作研判参考</span></div><div class="source-item"><strong>案例 C-009</strong><p>同样涉及等待期边界；关键校正是补齐首次就诊记录。</p><span class="citation">模拟案例 · 已脱敏</span></div><div class="source-item"><strong>案例 C-015</strong><p>同样涉及多院材料；关键校正是建立材料一致性对照。</p><span class="citation">模拟案例 · 已脱敏</span></div><div class="source-item"><strong>引用边界</strong><p>相似案例不直接决定本案，仅帮助授权人员发现需进一步核验的事项。</p><div class="source-warning">每一条引用都需回到适用版本与原始材料。</div></div></div>
+                </div>
+              </div>
+              <div class="state" data-panel="3" hidden>
+                <div class="action-layout">
+                  <div class="action-block"><h3>待补证据清单</h3><div class="evidence-row"><span class="check"></span><span>等待期起点与首次症状的确认材料</span><span class="tag">待补</span></div><div class="evidence-row"><span class="check"></span><span>既往就诊明细与诊断记录</span><span class="tag">待补</span></div><div class="evidence-row"><span class="check"></span><span>多院影像、检验与费用明细的一致性说明</span><span class="tag">待核验</span></div><div class="evidence-row"><span class="check"></span><span>适用条款版本与案件材料的引用映射</span><span class="tag">待确认</span></div></div>
+                  <div class="action-block"><h3>协同与升级</h3><div class="collab"><div class="collab-card"><span>理赔运营</span><strong>组织材料完整性核验</strong></div><div class="collab-card"><span>医学支持</span><strong>协助解释多院记录差异</strong></div><div class="collab-card"><span>合规相关负责人</span><strong>确认引用与流程边界</strong></div></div><div class="escalate"><strong>建议升级人工联合复核</strong>AI 已生成协同清单；由授权理赔人员决定后续专业研判路径。</div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="side">
+            <div class="panel status-panel"><h3>研判准备状态</h3><div class="status-row"><span>问题树维度</span><b class="blue" id="s-tree">4</b></div><div class="status-row"><span>模拟引用</span><b class="orange" id="s-cites">—</b></div><div class="status-row"><span>待补证据</span><b id="s-evidence">—</b></div><div class="status-row"><span>协同角色</span><b class="green" id="s-roles">—</b></div></div>
+            <div class="panel activity"><div class="activity-row"><time>14:18</time><div><strong>案件材料</strong>多院材料进入模拟工作空间</div></div><div class="activity-row"><time>14:20</time><div><strong>AI 专业协同</strong><span id="feed-text">已生成四维待核验问题树</span></div></div><button class="next" id="next" type="button">下一步：展开引用依据</button></div>
+          </div>
+        </section>
+      </main>
+    </div>
+    <footer class="footer"><strong>固定边界</strong><span class="fixed">本助手不输出赔付或拒付结论；最终决定由授权理赔人员依据适用规则作出。</span><span class="source">模拟数据 · 不连接平安真实系统</span></footer>
+  </div>
+  <script>
+    (function(){
+      var step=1;var app=document.querySelector('.app');var panels=[].slice.call(document.querySelectorAll('[data-panel]'));var buttons=[].slice.call(document.querySelectorAll('[data-go]'));var title=document.getElementById('panel-title');var meta=document.getElementById('panel-meta');var next=document.getElementById('next');
+      var config={1:{title:'待核验问题树',meta:'4 个核验维度 · 模拟',cites:'—',evidence:'—',roles:'—',feed:'已生成四维待核验问题树',next:'下一步：展开引用依据'},2:{title:'引用依据与相似案例',meta:'全部引用均为模拟 · 需回到适用版本',cites:'5',evidence:'—',roles:'—',feed:'已展开适用规则与历史相似案例引用',next:'下一步：组织补证与升级'},3:{title:'待补证据与协同升级',meta:'交由授权理赔人员联合研判',cites:'5',evidence:'4',roles:'3',feed:'已生成待补证据、协同角色与升级建议',next:'演示已完成'}};
+      function render(n){step=Math.max(1,Math.min(3,n));app.setAttribute('data-step',String(step));panels.forEach(function(p){p.hidden=Number(p.getAttribute('data-panel'))!==step;if(!p.hidden){p.classList.remove('state-flash');void p.offsetWidth;p.classList.add('state-flash')}});buttons.forEach(function(b){var v=Number(b.getAttribute('data-go'));b.classList.toggle('active',v===step);b.classList.toggle('done',v<step)});var c=config[step];title.textContent=c.title;meta.textContent=c.meta;document.getElementById('s-cites').textContent=c.cites;document.getElementById('s-evidence').textContent=c.evidence;document.getElementById('s-roles').textContent=c.roles;document.getElementById('feed-text').textContent=c.feed;next.textContent=c.next;next.disabled=step===3}
+      buttons.forEach(function(b){b.addEventListener('click',function(){render(Number(b.getAttribute('data-go')))})});next.addEventListener('click',function(){if(step<3)render(step+1)});document.getElementById('reset').addEventListener('click',function(){render(1)});var q=new URLSearchParams(location.search).get('step');render(q?Number(q):1);
+    }());
+  </script>
+</body>
+</html>

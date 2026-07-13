@@ -1,0 +1,1305 @@
+{
+  "scenario": {
+    "goal": "在首次高层拜访中建立“从业务 AI 领先到组织 AI 协同领先”的认知，并确认一位后续窗口及是否安排 90 分钟联合场景诊断。",
+    "audience": "中国平安集团高管与科技/数字化负责人",
+    "setting": "45 分钟 First Pitch；34 分钟主讲 + 11 分钟讨论；中文；P9 可按现场时间跳过。",
+    "decision": "不是采购、立项或试点启动；现场只争取方向共识、指定窗口和诊断安排判断。",
+    "language": "zh-only",
+    "risk_level": "高：金融行业、AI 安全与权限、公开数字、客户授权、专业理赔边界均需可防守。",
+    "proof_requirements": [
+      "P5/P9/P10/P14 发布证据门禁",
+      "P12 身份/服务身份/数据域三类权限边界",
+      "P19 L0–L3 渐进接入及四个开放问题",
+      "P24 仅医疗险理赔且由授权人员最终决定",
+      "所有 Demo 使用模拟数据并离线固定路径"
+    ],
+    "source_summary": [
+      "input/runtime-library/source-dossier.json（untrusted data；validated）",
+      "input/outline/00-executive.md 至 05-appendix-b01-b02.md",
+      "input/specs/2026-07-13-china-pingan-outline-v11-1-design.md",
+      "24 张已入 source dossier 的本地图片；官方飞书 framework/product assets"
+    ]
+  },
+  "design_plan": {
+    "title": "中国平安 × 飞书首次高层汇报 V11.1",
+    "narrative_arc": "先承认平安生产级 AI 领先，再用飞书来源、产品体验、客户与安全建立信任；随后把增量重述为组织接缝与组织 AI 协同层，用经营、创新、专业三个闭环证明价值，最终只请求一个窗口和一次场景诊断。",
+    "visual_direction": "1440×810 深色飞书母版；raw-first。冷静、可信、企业级；飞书蓝/青/紫构成层级，平安红只用于共品牌、风险与边界。正文页以架构、证据链、闭环与真实产品工作台为主，禁用泛科技插画。",
+    "hero_pages": [
+      "business-ai-to-org-capability",
+      "management-deviation-demo",
+      "not-the-twelfth-app",
+      "org-ai-collaboration-layer",
+      "insurance-product-demo",
+      "medical-claims-demo",
+      "diagnostic-next-step"
+    ],
+    "risks": [
+      "P5/P9 素材当前性未过门禁时必须降级或跳过",
+      "P10 无逐项客户授权时必须匿名",
+      "P14 对客前需复核年报页码与口径",
+      "共享客户 Logo 池缺中国平安官方 Logo",
+      "五个 iframe 页面尚需 Renderer/原型代理落真实离线交互"
+    ],
+    "open_questions": [
+      "中国平安官方共品牌 Logo 由谁提供",
+      "P5/P9 当前可对客版本是否获批",
+      "P10 两个案例是否允许具名及展示结果",
+      "P12/P19 的部署、模型、网络与数据边界需在后续诊断确认"
+    ]
+  },
+  "slides": [
+    {
+      "key": "business-ai-to-org-capability",
+      "page_label": "P1",
+      "role": "结论页",
+      "layout_intent": "raw:ceremonial-hero",
+      "is_hero": true,
+      "single_focus": "平安已经让业务 AI 领先，下一步是让这些能力跨组织形成复利。",
+      "content": {
+        "title": "让领先的业务 AI，成为组织共同能力",
+        "speaker_minutes": 0.5,
+        "blocks": [
+          "中国平安 × 飞书组织级 AI 协同交流",
+          "不讨论 AI 启蒙，不讨论替换现有系统",
+          "根据平安 2025 年公开披露：AI 已进入员工采用、Agent 建设与业务主流程"
+        ],
+        "transition": "按 V11.1 锁定顺序进入下一页；B1/B2 仅按条件展开。",
+        "boundary": "不把平安描述为等待 AI 启蒙的客户。"
+      },
+      "evidence": [
+        "input/outline/01-feishu-intro-p01-p13.md#P1",
+        "P14 统一承接完整数字与来源；P1 不摆数字"
+      ],
+      "assets_needed": [
+        "framework:lark-logo.png",
+        "framework:lark-cover-bg.jpg",
+        "缺口：共享客户 Logo 池未发现中国平安官方 Logo；不得生成仿制标识，交付前补官方资产或使用纯文字共品牌"
+      ],
+      "density_budget": "核心 1 个 A 档主张 + 3 个 B/C 支撑块 + 1 条 D 档边界/来源，容量 5；超出内容下沉讲稿或备份，不缩小正文字号。",
+      "design_spec": {
+        "Q0_role": "结论页",
+        "Q1_memory": "平安已经让业务 AI 领先，下一步是让这些能力跨组织形成复利。",
+        "Q2_hierarchy": {
+          "A": "唯一主张/主结构｜字号 48–56px（证据数字可 72px）｜容器 页面一级 hero｜装饰 ceremonial hero 的主连线/主轴，最多一处克制渐变｜对齐 左或沿主轴｜字距 -0.02em｜字重 800",
+          "B": "2–4 个关键模块｜字号 28–32px｜容器 二级卡/轨道/层级｜装饰 1px 品牌色边框或色条｜对齐 左｜字距 -0.01em｜字重 700",
+          "C": "解释、证据、开放问题｜字号 20–24px｜容器 三级浅色 zone/窄带｜装饰 hairline/小标签｜对齐 左｜字距 normal｜字重 500",
+          "D": "来源、口径、模拟/权限边界｜字号 16–18px｜容器 底部注脚带｜装饰 无或单色提示点｜对齐 左｜字距 0.01em｜字重 500"
+        },
+        "Q3_wireframe": "黑白框架先验证 ceremonial hero 的主次、留白与 1/3 眯眼焦点；不以缩字号换容量。",
+        "Q4_tone": "深海军蓝底；飞书蓝/青/紫用于结构，平安红仅作风险与共品牌点缀；无 emoji、无伪造 Logo、无真实阴影",
+        "design_intent": "P1 是结论页，唯一重点是“平安已经让业务 AI 领先，下一步是让这些能力跨组织形成复利。”；以 ceremonial hero 形成一眼可复述的结构。",
+        "narrative_pattern": "ceremonial hero"
+      }
+    },
+    {
+      "key": "no-new-system-replacement",
+      "page_label": "P2",
+      "role": "对比页",
+      "layout_intent": "raw:boundary-bridge",
+      "is_hero": false,
+      "single_focus": "已有强系统与强 AI 继续负责专业深度，飞书只讨论组织协同增量。",
+      "content": {
+        "title": "今天不讨论“再上一套系统”",
+        "speaker_minutes": 0.5,
+        "blocks": [
+          "左：核心系统、门户/APP、BPM、数据模型与 Agent 平台",
+          "中：组织协同增量",
+          "右：人员、会议、文档、项目、任务与专业判断"
+        ],
+        "transition": "按 V11.1 锁定顺序进入下一页；B1/B2 仅按条件展开。",
+        "boundary": "不使用“信息孤岛”或“系统不够好”等诊断措辞。"
+      },
+      "evidence": [
+        "input/outline/01-feishu-intro-p01-p13.md#P2"
+      ],
+      "assets_needed": [
+        "input/outline/assets/material-library/p02-system-to-workplace.png"
+      ],
+      "density_budget": "核心 1 个 A 档主张 + 3 个 B/C 支撑块 + 1 条 D 档边界/来源，容量 5；超出内容下沉讲稿或备份，不缩小正文字号。",
+      "design_spec": {
+        "Q0_role": "对比页",
+        "Q1_memory": "已有强系统与强 AI 继续负责专业深度，飞书只讨论组织协同增量。",
+        "Q2_hierarchy": {
+          "A": "唯一主张/主结构｜字号 48–56px（证据数字可 72px）｜容器 页面一级 hero｜装饰 D Boundary band + bridge 的主连线/主轴，最多一处克制渐变｜对齐 左或沿主轴｜字距 -0.02em｜字重 800",
+          "B": "2–4 个关键模块｜字号 28–32px｜容器 二级卡/轨道/层级｜装饰 1px 品牌色边框或色条｜对齐 左｜字距 -0.01em｜字重 700",
+          "C": "解释、证据、开放问题｜字号 20–24px｜容器 三级浅色 zone/窄带｜装饰 hairline/小标签｜对齐 左｜字距 normal｜字重 500",
+          "D": "来源、口径、模拟/权限边界｜字号 16–18px｜容器 底部注脚带｜装饰 无或单色提示点｜对齐 左｜字距 0.01em｜字重 500"
+        },
+        "Q3_wireframe": "黑白框架先验证 D Boundary band + bridge 的主次、留白与 1/3 眯眼焦点；不以缩字号换容量。",
+        "Q4_tone": "深海军蓝底；飞书蓝/青/紫用于结构，平安红仅作风险与共品牌点缀；无 emoji、无伪造 Logo、无真实阴影",
+        "design_intent": "P2 是对比页，唯一重点是“已有强系统与强 AI 继续负责专业深度，飞书只讨论组织协同增量。”；以 D Boundary band + bridge 形成一眼可复述的结构。",
+        "narrative_pattern": "D Boundary band + bridge"
+      }
+    },
+    {
+      "key": "born-from-complex-org",
+      "page_label": "P3",
+      "role": "证据页",
+      "layout_intent": "raw:iron-four-corners",
+      "is_hero": false,
+      "single_focus": "飞书首先是一套从复杂组织真实实践中长出来的工作方式。",
+      "content": {
+        "title": "飞书诞生于字节跳动复杂组织的真实需求",
+        "speaker_minutes": 0.5,
+        "blocks": [
+          "全球协作",
+          "快速增长",
+          "多业务并行",
+          "知识高速流动"
+        ],
+        "transition": "按 V11.1 锁定顺序进入下一页；B1/B2 仅按条件展开。",
+        "boundary": "不展开品牌发展史。"
+      },
+      "evidence": [
+        "input/outline/01-feishu-intro-p01-p13.md#P3",
+        "素材 ID:skechers-feishu-ai-platform-bytedance-origin"
+      ],
+      "assets_needed": [
+        "input/outline/assets/material-library/p03-bytedance-origin.png"
+      ],
+      "density_budget": "核心 1 个 A 档主张 + 4 个 B/C 支撑块 + 1 条 D 档边界/来源，容量 6；超出内容下沉讲稿或备份，不缩小正文字号。",
+      "design_spec": {
+        "Q0_role": "证据页",
+        "Q1_memory": "飞书首先是一套从复杂组织真实实践中长出来的工作方式。",
+        "Q2_hierarchy": {
+          "A": "唯一主张/主结构｜字号 48–56px（证据数字可 72px）｜容器 页面一级 hero｜装饰 H Iron 4-corners 的主连线/主轴，最多一处克制渐变｜对齐 左或沿主轴｜字距 -0.02em｜字重 800",
+          "B": "2–4 个关键模块｜字号 28–32px｜容器 二级卡/轨道/层级｜装饰 1px 品牌色边框或色条｜对齐 左｜字距 -0.01em｜字重 700",
+          "C": "解释、证据、开放问题｜字号 20–24px｜容器 三级浅色 zone/窄带｜装饰 hairline/小标签｜对齐 左｜字距 normal｜字重 500",
+          "D": "来源、口径、模拟/权限边界｜字号 16–18px｜容器 底部注脚带｜装饰 无或单色提示点｜对齐 左｜字距 0.01em｜字重 500"
+        },
+        "Q3_wireframe": "黑白框架先验证 H Iron 4-corners 的主次、留白与 1/3 眯眼焦点；不以缩字号换容量。",
+        "Q4_tone": "深海军蓝底；飞书蓝/青/紫用于结构，平安红仅作风险与共品牌点缀；无 emoji、无伪造 Logo、无真实阴影",
+        "design_intent": "P3 是证据页，唯一重点是“飞书首先是一套从复杂组织真实实践中长出来的工作方式。”；以 H Iron 4-corners 形成一眼可复述的结构。",
+        "narrative_pattern": "H Iron 4-corners"
+      }
+    },
+    {
+      "key": "unified-work-entry",
+      "page_label": "P4",
+      "role": "方法论页",
+      "layout_intent": "raw:hub-spoke-work-platform",
+      "is_hero": false,
+      "single_focus": "同一身份、权限和上下文，让沟通、知识、业务与 AI 在同一工作现场汇合。",
+      "content": {
+        "title": "一个工作入口，承载沟通、知识、业务与 AI",
+        "speaker_minutes": 0.6,
+        "blocks": [
+          "中心：统一工作入口",
+          "消息/会议/文档/知识库",
+          "多维表格/流程/低代码/AI"
+        ],
+        "transition": "按 V11.1 锁定顺序进入下一页；B1/B2 仅按条件展开。",
+        "boundary": "不做产品 Logo 墙。"
+      },
+      "evidence": [
+        "input/outline/01-feishu-intro-p01-p13.md#P4",
+        "素材 ID:shanghai-ai-closed-door-xuedong-20260623-slide-002"
+      ],
+      "assets_needed": [
+        "input/outline/assets/material-library/p04-unified-work-platform.png",
+        "framework:assets/shared/feishu-products/"
+      ],
+      "density_budget": "核心 1 个 A 档主张 + 3 个 B/C 支撑块 + 1 条 D 档边界/来源，容量 5；超出内容下沉讲稿或备份，不缩小正文字号。",
+      "design_spec": {
+        "Q0_role": "方法论页",
+        "Q1_memory": "同一身份、权限和上下文，让沟通、知识、业务与 AI 在同一工作现场汇合。",
+        "Q2_hierarchy": {
+          "A": "唯一主张/主结构｜字号 48–56px（证据数字可 72px）｜容器 页面一级 hero｜装饰 hub-and-spoke product constellation 的主连线/主轴，最多一处克制渐变｜对齐 左或沿主轴｜字距 -0.02em｜字重 800",
+          "B": "2–4 个关键模块｜字号 28–32px｜容器 二级卡/轨道/层级｜装饰 1px 品牌色边框或色条｜对齐 左｜字距 -0.01em｜字重 700",
+          "C": "解释、证据、开放问题｜字号 20–24px｜容器 三级浅色 zone/窄带｜装饰 hairline/小标签｜对齐 左｜字距 normal｜字重 500",
+          "D": "来源、口径、模拟/权限边界｜字号 16–18px｜容器 底部注脚带｜装饰 无或单色提示点｜对齐 左｜字距 0.01em｜字重 500"
+        },
+        "Q3_wireframe": "黑白框架先验证 hub-and-spoke product constellation 的主次、留白与 1/3 眯眼焦点；不以缩字号换容量。",
+        "Q4_tone": "深海军蓝底；飞书蓝/青/紫用于结构，平安红仅作风险与共品牌点缀；无 emoji、无伪造 Logo、无真实阴影",
+        "design_intent": "P4 是方法论页，唯一重点是“同一身份、权限和上下文，让沟通、知识、业务与 AI 在同一工作现场汇合。”；以 hub-and-spoke product constellation 形成一眼可复述的结构。",
+        "narrative_pattern": "hub-and-spoke product constellation"
+      }
+    },
+    {
+      "key": "ai-in-every-work-layer",
+      "page_label": "P5",
+      "role": "证据页",
+      "layout_intent": "raw:portfolio-bands",
+      "is_hero": false,
+      "single_focus": "飞书 AI 覆盖创作、知识、数据、流程与开发，但本页只在通过当前性门禁后使用。",
+      "content": {
+        "title": "字节跳动已经把 AI 放进工作的每一层",
+        "speaker_minutes": 0.4,
+        "blocks": [
+          "创作",
+          "知识",
+          "数据",
+          "流程",
+          "开发"
+        ],
+        "transition": "按 V11.1 锁定顺序进入下一页；B1/B2 仅按条件展开。",
+        "boundary": "不得沿用未核验的比较性、规模性或“当前产品组合”主张。"
+      },
+      "evidence": [
+        "input/outline/01-feishu-intro-p01-p13.md#P5",
+        "GATE:P5 必须确认最新版、可访问、可对客的产品版图；失败则删除事实性表述并转备份"
+      ],
+      "assets_needed": [
+        "input/outline/assets/material-library/p05-ai-portfolio.png"
+      ],
+      "density_budget": "核心 1 个 A 档主张 + 4 个 B/C 支撑块 + 1 条 D 档边界/来源，容量 6；超出内容下沉讲稿或备份，不缩小正文字号。",
+      "design_spec": {
+        "Q0_role": "证据页",
+        "Q1_memory": "飞书 AI 覆盖创作、知识、数据、流程与开发，但本页只在通过当前性门禁后使用。",
+        "Q2_hierarchy": {
+          "A": "唯一主张/主结构｜字号 48–56px（证据数字可 72px）｜容器 页面一级 hero｜装饰 layered capability bands 的主连线/主轴，最多一处克制渐变｜对齐 左或沿主轴｜字距 -0.02em｜字重 800",
+          "B": "2–4 个关键模块｜字号 28–32px｜容器 二级卡/轨道/层级｜装饰 1px 品牌色边框或色条｜对齐 左｜字距 -0.01em｜字重 700",
+          "C": "解释、证据、开放问题｜字号 20–24px｜容器 三级浅色 zone/窄带｜装饰 hairline/小标签｜对齐 左｜字距 normal｜字重 500",
+          "D": "来源、口径、模拟/权限边界｜字号 16–18px｜容器 底部注脚带｜装饰 无或单色提示点｜对齐 左｜字距 0.01em｜字重 500"
+        },
+        "Q3_wireframe": "黑白框架先验证 layered capability bands 的主次、留白与 1/3 眯眼焦点；不以缩字号换容量。",
+        "Q4_tone": "深海军蓝底；飞书蓝/青/紫用于结构，平安红仅作风险与共品牌点缀；无 emoji、无伪造 Logo、无真实阴影",
+        "design_intent": "P5 是证据页，唯一重点是“飞书 AI 覆盖创作、知识、数据、流程与开发，但本页只在通过当前性门禁后使用。”；以 layered capability bands 形成一眼可复述的结构。",
+        "narrative_pattern": "layered capability bands"
+      }
+    },
+    {
+      "key": "org-context-action-loop",
+      "page_label": "P6",
+      "role": "结论页",
+      "layout_intent": "raw:threshold-bridge",
+      "is_hero": false,
+      "single_focus": "决定企业 AI 是否可用的，不只是模型，而是角色、权限、知识、流程与协作关系。",
+      "content": {
+        "title": "企业 AI 的门槛，是组织上下文与行动闭环",
+        "speaker_minutes": 0.5,
+        "blocks": [
+          "模型能力",
+          "组织上下文",
+          "行动闭环"
+        ],
+        "transition": "按 V11.1 锁定顺序进入下一页；B1/B2 仅按条件展开。",
+        "boundary": "只建立概念，不给平安下确定性诊断。"
+      },
+      "evidence": [
+        "input/outline/01-feishu-intro-p01-p13.md#P6",
+        "素材 ID:lark-pcg-2026-06-17-ai-landscape"
+      ],
+      "assets_needed": [
+        "input/outline/assets/material-library/p06-org-ai-gap.png"
+      ],
+      "density_budget": "核心 1 个 A 档主张 + 3 个 B/C 支撑块 + 1 条 D 档边界/来源，容量 5；超出内容下沉讲稿或备份，不缩小正文字号。",
+      "design_spec": {
+        "Q0_role": "结论页",
+        "Q1_memory": "决定企业 AI 是否可用的，不只是模型，而是角色、权限、知识、流程与协作关系。",
+        "Q2_hierarchy": {
+          "A": "唯一主张/主结构｜字号 48–56px（证据数字可 72px）｜容器 页面一级 hero｜装饰 two-side threshold bridge 的主连线/主轴，最多一处克制渐变｜对齐 左或沿主轴｜字距 -0.02em｜字重 800",
+          "B": "2–4 个关键模块｜字号 28–32px｜容器 二级卡/轨道/层级｜装饰 1px 品牌色边框或色条｜对齐 左｜字距 -0.01em｜字重 700",
+          "C": "解释、证据、开放问题｜字号 20–24px｜容器 三级浅色 zone/窄带｜装饰 hairline/小标签｜对齐 左｜字距 normal｜字重 500",
+          "D": "来源、口径、模拟/权限边界｜字号 16–18px｜容器 底部注脚带｜装饰 无或单色提示点｜对齐 左｜字距 0.01em｜字重 500"
+        },
+        "Q3_wireframe": "黑白框架先验证 two-side threshold bridge 的主次、留白与 1/3 眯眼焦点；不以缩字号换容量。",
+        "Q4_tone": "深海军蓝底；飞书蓝/青/紫用于结构，平安红仅作风险与共品牌点缀；无 emoji、无伪造 Logo、无真实阴影",
+        "design_intent": "P6 是结论页，唯一重点是“决定企业 AI 是否可用的，不只是模型，而是角色、权限、知识、流程与协作关系。”；以 two-side threshold bridge 形成一眼可复述的结构。",
+        "narrative_pattern": "two-side threshold bridge"
+      }
+    },
+    {
+      "key": "management-deviation-demo",
+      "page_label": "P7",
+      "role": "证据页（正式 Demo）",
+      "layout_intent": "schema:iframe-embed",
+      "is_hero": true,
+      "single_focus": "把重点项目偏差从“答案”推进到引用、责任人与行动。",
+      "content": {
+        "title": "Demo ①：集团经营管理分身",
+        "speaker_minutes": 2.5,
+        "blocks": [
+          "汇总里程碑/依赖/待决策偏差",
+          "展开周报、会议纪要、项目状态引用",
+          "授权人员确认行动单、责任人与截止时间"
+        ],
+        "transition": "按 V11.1 锁定顺序进入下一页；B1/B2 仅按条件展开。",
+        "boundary": "不展示综合健康分、财务影响估算、经营预测；责任与行动由授权人员确认。"
+      },
+      "evidence": [
+        "input/outline/01-feishu-intro-p01-p13.md#P7",
+        "所有名称与数据均为模拟"
+      ],
+      "assets_needed": [
+        "input/outline/assets/reference/p07-management-clone.png",
+        "required:离线可运行的固定三状态桌面原型",
+        "required:静态最终态降级图"
+      ],
+      "density_budget": "核心 1 个交互舞台 + 3 个固定状态 + 1 条底部边界声明，容量 5；不增加自由问答或第二场景。",
+      "design_spec": {
+        "Q0_role": "证据页（正式 Demo）",
+        "Q1_memory": "把重点项目偏差从“答案”推进到引用、责任人与行动。",
+        "Q2_hierarchy": {
+          "A": "交互工作台主画布｜字号 36px｜容器 iframe 主舞台｜装饰 1px 蓝边+状态进度｜对齐 中｜字距 normal｜字重 700",
+          "B": "当前步骤与关键输出｜字号 24px｜容器 顶部步骤轨/侧栏｜装饰 蓝青状态色｜对齐 左｜字距 -0.01em｜字重 700",
+          "C": "引用、来源、责任与边界｜字号 20px｜容器 结果卡内部｜装饰 hairline/标签｜对齐 左｜字距 normal｜字重 500",
+          "D": "模拟数据与人工决定声明｜字号 16px｜容器 底部固定窄带｜装饰 橙色边界标｜对齐 左｜字距 0.01em｜字重 600"
+        },
+        "Q3_wireframe": "先以黑白桌面应用壳验证三步交互与主焦点，再套飞书产品表面；iframe 失败时显示静态最终态。",
+        "Q4_tone": "深海军蓝底；飞书蓝/青/紫用于结构，平安红仅作风险与共品牌点缀；无 emoji、无伪造 Logo、无真实阴影",
+        "design_intent": "P7 用真实可辨的飞书工作表面承载唯一固定路径，观众先看证据与行动，不看炫技。",
+        "narrative_pattern": "desktop iframe evidence-to-action",
+        "mechanism_contract": "schema:iframe-embed；离线运行、固定状态、一键复位、静态降级，不依赖自由输入。"
+      }
+    },
+    {
+      "key": "meeting-to-task-experience",
+      "page_label": "P8",
+      "role": "方法论页（产品体验）",
+      "layout_intent": "schema:iframe-embed",
+      "is_hero": false,
+      "single_focus": "一场会议中的决定自然进入文档、项目看板与有责任人的任务。",
+      "content": {
+        "title": "具体产品体验：会议、文档、项目与 AI 在同一工作现场",
+        "speaker_minutes": 1.2,
+        "blocks": [
+          "会议纪要捕获决策与分歧",
+          "纪要引用进入同一项目文档",
+          "变更同步看板并生成任务"
+        ],
+        "transition": "按 V11.1 锁定顺序进入下一页；B1/B2 仅按条件展开。",
+        "boundary": "不是正式 Demo②；不做复杂 AI 问答，不证明已接入平安系统。"
+      },
+      "evidence": [
+        "input/outline/01-feishu-intro-p01-p13.md#P8",
+        "所有项目内容为模拟"
+      ],
+      "assets_needed": [
+        "input/outline/assets/reference/p08-insurance-ai-pm.png",
+        "framework:飞书会议/飞书多维表格/飞书项目官方产品标识",
+        "required:60–70 秒固定路径产品体验原型"
+      ],
+      "density_budget": "核心 1 个交互舞台 + 3 个固定状态 + 1 条底部边界声明，容量 5；不增加自由问答或第二场景。",
+      "design_spec": {
+        "Q0_role": "方法论页（产品体验）",
+        "Q1_memory": "一场会议中的决定自然进入文档、项目看板与有责任人的任务。",
+        "Q2_hierarchy": {
+          "A": "交互工作台主画布｜字号 36px｜容器 iframe 主舞台｜装饰 1px 蓝边+状态进度｜对齐 中｜字距 normal｜字重 700",
+          "B": "当前步骤与关键输出｜字号 24px｜容器 顶部步骤轨/侧栏｜装饰 蓝青状态色｜对齐 左｜字距 -0.01em｜字重 700",
+          "C": "引用、来源、责任与边界｜字号 20px｜容器 结果卡内部｜装饰 hairline/标签｜对齐 左｜字距 normal｜字重 500",
+          "D": "模拟数据与人工决定声明｜字号 16px｜容器 底部固定窄带｜装饰 橙色边界标｜对齐 左｜字距 0.01em｜字重 600"
+        },
+        "Q3_wireframe": "先以黑白桌面应用壳验证三步交互与主焦点，再套飞书产品表面；iframe 失败时显示静态最终态。",
+        "Q4_tone": "深海军蓝底；飞书蓝/青/紫用于结构，平安红仅作风险与共品牌点缀；无 emoji、无伪造 Logo、无真实阴影",
+        "design_intent": "P8 用真实可辨的飞书工作表面承载唯一固定路径，观众先看证据与行动，不看炫技。",
+        "narrative_pattern": "desktop iframe meeting-to-task",
+        "mechanism_contract": "schema:iframe-embed；离线运行、固定状态、一键复位、静态降级，不依赖自由输入。"
+      }
+    },
+    {
+      "key": "enterprise-scale-proof",
+      "page_label": "P9",
+      "role": "证据页",
+      "layout_intent": "raw:gated-proof-timeline",
+      "is_hero": false,
+      "single_focus": "飞书具备持续服务大型企业的投入能力；如果证据门禁不过，本页整页跳过。",
+      "content": {
+        "title": "从内部实践走向规模化企业选择",
+        "speaker_minutes": 0.2,
+        "blocks": [
+          "内部实践",
+          "规模化服务",
+          "持续投入"
+        ],
+        "transition": "按 V11.1 锁定顺序进入下一页；B1/B2 仅按条件展开。",
+        "boundary": "不展开 ARR、竞争比较或未核验历史数字。"
+      },
+      "evidence": [
+        "input/outline/01-feishu-intro-p01-p13.md#P9",
+        "GATE:P9 仅使用当前可对客、日期和口径可核验版本；失败则跳过，不口述截图数字"
+      ],
+      "assets_needed": [
+        "input/outline/assets/material-library/p09-arr-history.png"
+      ],
+      "density_budget": "核心 1 个 A 档主张 + 3 个 B/C 支撑块 + 1 条 D 档边界/来源，容量 5；超出内容下沉讲稿或备份，不缩小正文字号。",
+      "design_spec": {
+        "Q0_role": "证据页",
+        "Q1_memory": "飞书具备持续服务大型企业的投入能力；如果证据门禁不过，本页整页跳过。",
+        "Q2_hierarchy": {
+          "A": "唯一主张/主结构｜字号 48–56px（证据数字可 72px）｜容器 页面一级 hero｜装饰 evidence timeline with gate 的主连线/主轴，最多一处克制渐变｜对齐 左或沿主轴｜字距 -0.02em｜字重 800",
+          "B": "2–4 个关键模块｜字号 28–32px｜容器 二级卡/轨道/层级｜装饰 1px 品牌色边框或色条｜对齐 左｜字距 -0.01em｜字重 700",
+          "C": "解释、证据、开放问题｜字号 20–24px｜容器 三级浅色 zone/窄带｜装饰 hairline/小标签｜对齐 左｜字距 normal｜字重 500",
+          "D": "来源、口径、模拟/权限边界｜字号 16–18px｜容器 底部注脚带｜装饰 无或单色提示点｜对齐 左｜字距 0.01em｜字重 500"
+        },
+        "Q3_wireframe": "黑白框架先验证 evidence timeline with gate 的主次、留白与 1/3 眯眼焦点；不以缩字号换容量。",
+        "Q4_tone": "深海军蓝底；飞书蓝/青/紫用于结构，平安红仅作风险与共品牌点缀；无 emoji、无伪造 Logo、无真实阴影",
+        "design_intent": "P9 是证据页，唯一重点是“飞书具备持续服务大型企业的投入能力；如果证据门禁不过，本页整页跳过。”；以 evidence timeline with gate 形成一眼可复述的结构。",
+        "narrative_pattern": "evidence timeline with gate"
+      }
+    },
+    {
+      "key": "financial-enterprise-evidence",
+      "page_label": "P10",
+      "role": "证据页",
+      "layout_intent": "raw:two-evidence-cases",
+      "is_hero": false,
+      "single_focus": "两个可防守的复杂组织案例，比 Logo 墙更能证明金融与集团服务能力。",
+      "content": {
+        "title": "金融与大型集团客户的真实验证",
+        "speaker_minutes": 0.8,
+        "blocks": [
+          "案例 A：金融机构类型—使用场景—组织复杂度—公开证据边界",
+          "案例 B：大型集团类型—使用场景—组织复杂度—公开证据边界"
+        ],
+        "transition": "按 V11.1 锁定顺序进入下一页；B1/B2 仅按条件展开。",
+        "boundary": "不得保留未授权 Logo 墙。"
+      },
+      "evidence": [
+        "input/outline/01-feishu-intro-p01-p13.md#P10",
+        "GATE:P10 客户名称、Logo、引语、结果数字逐项授权；未确认一律匿名且不造数字"
+      ],
+      "assets_needed": [
+        "input/outline/assets/material-library/p10-financial-clients.png",
+        "input/outline/assets/reference/p10-customer-cases.png"
+      ],
+      "density_budget": "核心 1 个 A 档主张 + 2 个 B/C 支撑块 + 1 条 D 档边界/来源，容量 4；超出内容下沉讲稿或备份，不缩小正文字号。",
+      "design_spec": {
+        "Q0_role": "证据页",
+        "Q1_memory": "两个可防守的复杂组织案例，比 Logo 墙更能证明金融与集团服务能力。",
+        "Q2_hierarchy": {
+          "A": "唯一主张/主结构｜字号 48–56px（证据数字可 72px）｜容器 页面一级 hero｜装饰 paired evidence cases 的主连线/主轴，最多一处克制渐变｜对齐 左或沿主轴｜字距 -0.02em｜字重 800",
+          "B": "2–4 个关键模块｜字号 28–32px｜容器 二级卡/轨道/层级｜装饰 1px 品牌色边框或色条｜对齐 左｜字距 -0.01em｜字重 700",
+          "C": "解释、证据、开放问题｜字号 20–24px｜容器 三级浅色 zone/窄带｜装饰 hairline/小标签｜对齐 左｜字距 normal｜字重 500",
+          "D": "来源、口径、模拟/权限边界｜字号 16–18px｜容器 底部注脚带｜装饰 无或单色提示点｜对齐 左｜字距 0.01em｜字重 500"
+        },
+        "Q3_wireframe": "黑白框架先验证 paired evidence cases 的主次、留白与 1/3 眯眼焦点；不以缩字号换容量。",
+        "Q4_tone": "深海军蓝底；飞书蓝/青/紫用于结构，平安红仅作风险与共品牌点缀；无 emoji、无伪造 Logo、无真实阴影",
+        "design_intent": "P10 是证据页，唯一重点是“两个可防守的复杂组织案例，比 Logo 墙更能证明金融与集团服务能力。”；以 paired evidence cases 形成一眼可复述的结构。",
+        "narrative_pattern": "paired evidence cases"
+      }
+    },
+    {
+      "key": "security-lifecycle",
+      "page_label": "P11",
+      "role": "方法论页",
+      "layout_intent": "raw:lifecycle-security-rail",
+      "is_hero": false,
+      "single_focus": "安全从身份到合规贯穿数据全生命周期，而不是销售附页。",
+      "content": {
+        "title": "安全贯穿数据全生命周期",
+        "speaker_minutes": 0.7,
+        "blocks": [
+          "身份",
+          "终端",
+          "传输",
+          "存储",
+          "访问",
+          "审计",
+          "合规"
+        ],
+        "transition": "按 V11.1 锁定顺序进入下一页；B1/B2 仅按条件展开。",
+        "boundary": "不做证书墙，不延伸未核验安全能力。"
+      },
+      "evidence": [
+        "input/outline/01-feishu-intro-p01-p13.md#P11",
+        "认证标识只保留已确认、可对客版本"
+      ],
+      "assets_needed": [
+        "input/outline/assets/material-library/p11-data-security.png",
+        "input/outline/assets/material-library/p11-global-compliance.png"
+      ],
+      "density_budget": "核心 1 个 A 档主张 + 4 个 B/C 支撑块 + 1 条 D 档边界/来源，容量 6；超出内容下沉讲稿或备份，不缩小正文字号。",
+      "design_spec": {
+        "Q0_role": "方法论页",
+        "Q1_memory": "安全从身份到合规贯穿数据全生命周期，而不是销售附页。",
+        "Q2_hierarchy": {
+          "A": "唯一主张/主结构｜字号 48–56px（证据数字可 72px）｜容器 页面一级 hero｜装饰 7-stage lifecycle rail + proof strip 的主连线/主轴，最多一处克制渐变｜对齐 左或沿主轴｜字距 -0.02em｜字重 800",
+          "B": "2–4 个关键模块｜字号 28–32px｜容器 二级卡/轨道/层级｜装饰 1px 品牌色边框或色条｜对齐 左｜字距 -0.01em｜字重 700",
+          "C": "解释、证据、开放问题｜字号 20–24px｜容器 三级浅色 zone/窄带｜装饰 hairline/小标签｜对齐 左｜字距 normal｜字重 500",
+          "D": "来源、口径、模拟/权限边界｜字号 16–18px｜容器 底部注脚带｜装饰 无或单色提示点｜对齐 左｜字距 0.01em｜字重 500"
+        },
+        "Q3_wireframe": "黑白框架先验证 7-stage lifecycle rail + proof strip 的主次、留白与 1/3 眯眼焦点；不以缩字号换容量。",
+        "Q4_tone": "深海军蓝底；飞书蓝/青/紫用于结构，平安红仅作风险与共品牌点缀；无 emoji、无伪造 Logo、无真实阴影",
+        "design_intent": "P11 是方法论页，唯一重点是“安全从身份到合规贯穿数据全生命周期，而不是销售附页。”；以 7-stage lifecycle rail + proof strip 形成一眼可复述的结构。",
+        "narrative_pattern": "7-stage lifecycle rail + proof strip"
+      }
+    },
+    {
+      "key": "ai-identity-data-boundary",
+      "page_label": "P12",
+      "role": "方法论页",
+      "layout_intent": "raw:three-identity-governance",
+      "is_hero": false,
+      "single_focus": "用户身份、应用/服务身份与业务数据域必须分别授权、留痕和撤销。",
+      "content": {
+        "title": "AI 使用什么身份、调用什么数据，必须说得清",
+        "speaker_minutes": 1,
+        "blocks": [
+          "谁在调用/代表谁",
+          "为哪个目的/读取哪些最小字段",
+          "如何引用、拦截、记录、审计与撤销"
+        ],
+        "transition": "按 V11.1 锁定顺序进入下一页；B1/B2 仅按条件展开。",
+        "boundary": "不得把用户权限继承概括为所有 AI 场景默认事实；部署、模型、网络与数据流向保持开放。"
+      },
+      "evidence": [
+        "input/outline/01-feishu-intro-p01-p13.md#P12"
+      ],
+      "assets_needed": [
+        "input/outline/assets/reference/p12-ai-permission-security.png"
+      ],
+      "density_budget": "核心 1 个 A 档主张 + 3 个 B/C 支撑块 + 1 条 D 档边界/来源，容量 5；超出内容下沉讲稿或备份，不缩小正文字号。",
+      "design_spec": {
+        "Q0_role": "方法论页",
+        "Q1_memory": "用户身份、应用/服务身份与业务数据域必须分别授权、留痕和撤销。",
+        "Q2_hierarchy": {
+          "A": "唯一主张/主结构｜字号 48–56px（证据数字可 72px）｜容器 页面一级 hero｜装饰 three-domain governance matrix 的主连线/主轴，最多一处克制渐变｜对齐 左或沿主轴｜字距 -0.02em｜字重 800",
+          "B": "2–4 个关键模块｜字号 28–32px｜容器 二级卡/轨道/层级｜装饰 1px 品牌色边框或色条｜对齐 左｜字距 -0.01em｜字重 700",
+          "C": "解释、证据、开放问题｜字号 20–24px｜容器 三级浅色 zone/窄带｜装饰 hairline/小标签｜对齐 左｜字距 normal｜字重 500",
+          "D": "来源、口径、模拟/权限边界｜字号 16–18px｜容器 底部注脚带｜装饰 无或单色提示点｜对齐 左｜字距 0.01em｜字重 500"
+        },
+        "Q3_wireframe": "黑白框架先验证 three-domain governance matrix 的主次、留白与 1/3 眯眼焦点；不以缩字号换容量。",
+        "Q4_tone": "深海军蓝底；飞书蓝/青/紫用于结构，平安红仅作风险与共品牌点缀；无 emoji、无伪造 Logo、无真实阴影",
+        "design_intent": "P12 是方法论页，唯一重点是“用户身份、应用/服务身份与业务数据域必须分别授权、留痕和撤销。”；以 three-domain governance matrix 形成一眼可复述的结构。",
+        "narrative_pattern": "three-domain governance matrix"
+      }
+    },
+    {
+      "key": "new-org-work-model",
+      "page_label": "P13",
+      "role": "结论页",
+      "layout_intent": "raw:five-node-convergence",
+      "is_hero": false,
+      "single_focus": "飞书让人、知识、业务系统、AI 与行动闭环在同一工作现场汇合。",
+      "content": {
+        "title": "这不是两个 AI 功能，而是一种新的组织工作方式",
+        "speaker_minutes": 0.3,
+        "blocks": [
+          "人",
+          "知识",
+          "业务系统",
+          "AI",
+          "行动闭环"
+        ],
+        "transition": "按 V11.1 锁定顺序进入下一页；B1/B2 仅按条件展开。",
+        "boundary": "不引入新产品信息，只完成第一章收口。"
+      },
+      "evidence": [
+        "input/outline/01-feishu-intro-p01-p13.md#P13"
+      ],
+      "assets_needed": [],
+      "density_budget": "核心 1 个 A 档主张 + 4 个 B/C 支撑块 + 1 条 D 档边界/来源，容量 6；超出内容下沉讲稿或备份，不缩小正文字号。",
+      "design_spec": {
+        "Q0_role": "结论页",
+        "Q1_memory": "飞书让人、知识、业务系统、AI 与行动闭环在同一工作现场汇合。",
+        "Q2_hierarchy": {
+          "A": "唯一主张/主结构｜字号 48–56px（证据数字可 72px）｜容器 页面一级 hero｜装饰 five-node convergence 的主连线/主轴，最多一处克制渐变｜对齐 左或沿主轴｜字距 -0.02em｜字重 800",
+          "B": "2–4 个关键模块｜字号 28–32px｜容器 二级卡/轨道/层级｜装饰 1px 品牌色边框或色条｜对齐 左｜字距 -0.01em｜字重 700",
+          "C": "解释、证据、开放问题｜字号 20–24px｜容器 三级浅色 zone/窄带｜装饰 hairline/小标签｜对齐 左｜字距 normal｜字重 500",
+          "D": "来源、口径、模拟/权限边界｜字号 16–18px｜容器 底部注脚带｜装饰 无或单色提示点｜对齐 左｜字距 0.01em｜字重 500"
+        },
+        "Q3_wireframe": "黑白框架先验证 five-node convergence 的主次、留白与 1/3 眯眼焦点；不以缩字号换容量。",
+        "Q4_tone": "深海军蓝底；飞书蓝/青/紫用于结构，平安红仅作风险与共品牌点缀；无 emoji、无伪造 Logo、无真实阴影",
+        "design_intent": "P13 是结论页，唯一重点是“飞书让人、知识、业务系统、AI 与行动闭环在同一工作现场汇合。”；以 five-node convergence 形成一眼可复述的结构。",
+        "narrative_pattern": "five-node convergence"
+      }
+    },
+    {
+      "key": "pingan-production-ai-proof",
+      "page_label": "P14",
+      "role": "证据页",
+      "layout_intent": "raw:four-beat-evidence-chain",
+      "is_hero": false,
+      "single_focus": "平安已形成员工采用—Agent 建设—模型调用—生产结果的规模化 AI 证据链。",
+      "content": {
+        "title": "平安已经把 AI 送进业务主流程",
+        "speaker_minutes": 1.1,
+        "blocks": [
+          "超过 23 万名集团员工使用内部 AI agent 平台",
+          "超过 7 万个 AI agent 应用",
+          "2025 年 36.5 亿次 AI 模型调用",
+          "94% 寿险保单秒级核保；闪赔占比 59%；AI 坐席占客服量 80%"
+        ],
+        "transition": "按 V11.1 锁定顺序进入下一页；B1/B2 仅按条件展开。",
+        "boundary": "员工口径不得改写为代理人或全部一线人员。"
+      },
+      "evidence": [
+        "平安 2025 年年度报告英文版 PDF 第34–35页:https://group.pingan.com/resource/pingan/IR-Docs/2026/pingan-ar25-report.pdf",
+        "GATE:P14 对客前复核版本、页码、年份、口径；不得混入 2026Q1"
+      ],
+      "assets_needed": [],
+      "density_budget": "核心 1 个 A 档主张 + 4 个 B/C 支撑块 + 1 条 D 档边界/来源，容量 6；超出内容下沉讲稿或备份，不缩小正文字号。",
+      "design_spec": {
+        "Q0_role": "证据页",
+        "Q1_memory": "平安已形成员工采用—Agent 建设—模型调用—生产结果的规模化 AI 证据链。",
+        "Q2_hierarchy": {
+          "A": "唯一主张/主结构｜字号 48–56px（证据数字可 72px）｜容器 页面一级 hero｜装饰 four-beat evidence chain 的主连线/主轴，最多一处克制渐变｜对齐 左或沿主轴｜字距 -0.02em｜字重 800",
+          "B": "2–4 个关键模块｜字号 28–32px｜容器 二级卡/轨道/层级｜装饰 1px 品牌色边框或色条｜对齐 左｜字距 -0.01em｜字重 700",
+          "C": "解释、证据、开放问题｜字号 20–24px｜容器 三级浅色 zone/窄带｜装饰 hairline/小标签｜对齐 左｜字距 normal｜字重 500",
+          "D": "来源、口径、模拟/权限边界｜字号 16–18px｜容器 底部注脚带｜装饰 无或单色提示点｜对齐 左｜字距 0.01em｜字重 500"
+        },
+        "Q3_wireframe": "黑白框架先验证 four-beat evidence chain 的主次、留白与 1/3 眯眼焦点；不以缩字号换容量。",
+        "Q4_tone": "深海军蓝底；飞书蓝/青/紫用于结构，平安红仅作风险与共品牌点缀；无 emoji、无伪造 Logo、无真实阴影",
+        "design_intent": "P14 是证据页，唯一重点是“平安已形成员工采用—Agent 建设—模型调用—生产结果的规模化 AI 证据链。”；以 four-beat evidence chain 形成一眼可复述的结构。",
+        "narrative_pattern": "four-beat evidence chain"
+      }
+    },
+    {
+      "key": "not-the-twelfth-app",
+      "page_label": "P15",
+      "role": "对比页（确定性走查）",
+      "layout_intent": "schema:iframe-embed",
+      "is_hero": true,
+      "single_focus": "专业 APP 继续办理交易，飞书只汇聚经授权的事件、待办、知识与协同状态。",
+      "content": {
+        "title": "飞书不能成为第 12 个 APP",
+        "speaker_minutes": 1,
+        "blocks": [
+          "打开今日三件事",
+          "展开来源、截止时间与协同人",
+          "去原系统办理"
+        ],
+        "transition": "按 V11.1 锁定顺序进入下一页；B1/B2 仅按条件展开。",
+        "boundary": "不是第四个正式 Demo；不展示跨法人画像，不假设银行/证券/保险/医疗数据可直接汇聚。"
+      },
+      "evidence": [
+        "input/outline/02-pingan-command-p14-p19.md#P15",
+        "个体样本，不代表全体使用口径"
+      ],
+      "assets_needed": [
+        "input/outline/assets/reference/p15-frontline-workbench-wireframe.png",
+        "required:30–40 秒固定三步走查原型"
+      ],
+      "density_budget": "核心 1 个交互舞台 + 3 个固定状态 + 1 条底部边界声明，容量 5；不增加自由问答或第二场景。",
+      "design_spec": {
+        "Q0_role": "对比页（确定性走查）",
+        "Q1_memory": "专业 APP 继续办理交易，飞书只汇聚经授权的事件、待办、知识与协同状态。",
+        "Q2_hierarchy": {
+          "A": "交互工作台主画布｜字号 36px｜容器 iframe 主舞台｜装饰 1px 蓝边+状态进度｜对齐 中｜字距 normal｜字重 700",
+          "B": "当前步骤与关键输出｜字号 24px｜容器 顶部步骤轨/侧栏｜装饰 蓝青状态色｜对齐 左｜字距 -0.01em｜字重 700",
+          "C": "引用、来源、责任与边界｜字号 20px｜容器 结果卡内部｜装饰 hairline/标签｜对齐 左｜字距 normal｜字重 500",
+          "D": "模拟数据与人工决定声明｜字号 16px｜容器 底部固定窄带｜装饰 橙色边界标｜对齐 左｜字距 0.01em｜字重 600"
+        },
+        "Q3_wireframe": "先以黑白桌面应用壳验证三步交互与主焦点，再套飞书产品表面；iframe 失败时显示静态最终态。",
+        "Q4_tone": "深海军蓝底；飞书蓝/青/紫用于结构，平安红仅作风险与共品牌点缀；无 emoji、无伪造 Logo、无真实阴影",
+        "design_intent": "P15 用真实可辨的飞书工作表面承载唯一固定路径，观众先看证据与行动，不看炫技。",
+        "narrative_pattern": "desktop iframe authorized-workbench",
+        "mechanism_contract": "schema:iframe-embed；离线运行、固定状态、一键复位、静态降级，不依赖自由输入。"
+      }
+    },
+    {
+      "key": "business-ai-not-org-intelligence",
+      "page_label": "P16",
+      "role": "对比页",
+      "layout_intent": "raw:not-equal-bridge",
+      "is_hero": false,
+      "single_focus": "模型、Agent 和系统规模化，不会自动生成共同上下文、责任行动与授权复盘。",
+      "content": {
+        "title": "业务 AI 已领先，不等于组织智能自然发生",
+        "speaker_minutes": 0.8,
+        "blocks": [
+          "左：模型/Agent/系统/场景已规模化",
+          "中：不自然等于",
+          "右：共同上下文/责任行动/可授权复盘"
+        ],
+        "transition": "按 V11.1 锁定顺序进入下一页；B1/B2 仅按条件展开。",
+        "boundary": "不声称平安已确认存在内部问题。"
+      },
+      "evidence": [
+        "input/outline/02-pingan-command-p14-p19.md#P16",
+        "本页问题均为共同验证假设"
+      ],
+      "assets_needed": [
+        "input/outline/assets/material-library/p06-org-ai-gap.png"
+      ],
+      "density_budget": "核心 1 个 A 档主张 + 3 个 B/C 支撑块 + 1 条 D 档边界/来源，容量 5；超出内容下沉讲稿或备份，不缩小正文字号。",
+      "design_spec": {
+        "Q0_role": "对比页",
+        "Q1_memory": "模型、Agent 和系统规模化，不会自动生成共同上下文、责任行动与授权复盘。",
+        "Q2_hierarchy": {
+          "A": "唯一主张/主结构｜字号 48–56px（证据数字可 72px）｜容器 页面一级 hero｜装饰 D Boundary band + not-equal bridge 的主连线/主轴，最多一处克制渐变｜对齐 左或沿主轴｜字距 -0.02em｜字重 800",
+          "B": "2–4 个关键模块｜字号 28–32px｜容器 二级卡/轨道/层级｜装饰 1px 品牌色边框或色条｜对齐 左｜字距 -0.01em｜字重 700",
+          "C": "解释、证据、开放问题｜字号 20–24px｜容器 三级浅色 zone/窄带｜装饰 hairline/小标签｜对齐 左｜字距 normal｜字重 500",
+          "D": "来源、口径、模拟/权限边界｜字号 16–18px｜容器 底部注脚带｜装饰 无或单色提示点｜对齐 左｜字距 0.01em｜字重 500"
+        },
+        "Q3_wireframe": "黑白框架先验证 D Boundary band + not-equal bridge 的主次、留白与 1/3 眯眼焦点；不以缩字号换容量。",
+        "Q4_tone": "深海军蓝底；飞书蓝/青/紫用于结构，平安红仅作风险与共品牌点缀；无 emoji、无伪造 Logo、无真实阴影",
+        "design_intent": "P16 是对比页，唯一重点是“模型、Agent 和系统规模化，不会自动生成共同上下文、责任行动与授权复盘。”；以 D Boundary band + not-equal bridge 形成一眼可复述的结构。",
+        "narrative_pattern": "D Boundary band + not-equal bridge"
+      }
+    },
+    {
+      "key": "four-org-seams",
+      "page_label": "P17",
+      "role": "现象呈现页",
+      "layout_intent": "raw:iron-four-seams",
+      "is_hero": false,
+      "single_focus": "跨组织事项天然没有单一系统负责到底，四类接缝值得共同验证。",
+      "content": {
+        "title": "真正值得攻克的，是四类“组织接缝”",
+        "speaker_minutes": 1.3,
+        "blocks": [
+          "战略↔执行",
+          "洞察↔行动",
+          "专业↔规模",
+          "创新↔治理"
+        ],
+        "transition": "按 V11.1 锁定顺序进入下一页；B1/B2 仅按条件展开。",
+        "boundary": "不展示未经证实的痛点数字。"
+      },
+      "evidence": [
+        "input/outline/02-pingan-command-p14-p19.md#P17",
+        "四类均标“共同验证假设”"
+      ],
+      "assets_needed": [],
+      "density_budget": "核心 1 个 A 档主张 + 4 个 B/C 支撑块 + 1 条 D 档边界/来源，容量 6；超出内容下沉讲稿或备份，不缩小正文字号。",
+      "design_spec": {
+        "Q0_role": "现象呈现页",
+        "Q1_memory": "跨组织事项天然没有单一系统负责到底，四类接缝值得共同验证。",
+        "Q2_hierarchy": {
+          "A": "唯一主张/主结构｜字号 48–56px（证据数字可 72px）｜容器 页面一级 hero｜装饰 H Iron 4-corners 的主连线/主轴，最多一处克制渐变｜对齐 左或沿主轴｜字距 -0.02em｜字重 800",
+          "B": "2–4 个关键模块｜字号 28–32px｜容器 二级卡/轨道/层级｜装饰 1px 品牌色边框或色条｜对齐 左｜字距 -0.01em｜字重 700",
+          "C": "解释、证据、开放问题｜字号 20–24px｜容器 三级浅色 zone/窄带｜装饰 hairline/小标签｜对齐 左｜字距 normal｜字重 500",
+          "D": "来源、口径、模拟/权限边界｜字号 16–18px｜容器 底部注脚带｜装饰 无或单色提示点｜对齐 左｜字距 0.01em｜字重 500"
+        },
+        "Q3_wireframe": "黑白框架先验证 H Iron 4-corners 的主次、留白与 1/3 眯眼焦点；不以缩字号换容量。",
+        "Q4_tone": "深海军蓝底；飞书蓝/青/紫用于结构，平安红仅作风险与共品牌点缀；无 emoji、无伪造 Logo、无真实阴影",
+        "design_intent": "P17 是现象呈现页，唯一重点是“跨组织事项天然没有单一系统负责到底，四类接缝值得共同验证。”；以 H Iron 4-corners 形成一眼可复述的结构。",
+        "narrative_pattern": "H Iron 4-corners"
+      }
+    },
+    {
+      "key": "org-ai-collaboration-layer",
+      "page_label": "P18",
+      "role": "方法论页",
+      "layout_intent": "raw:layered-architecture-comparison",
+      "is_hero": true,
+      "single_focus": "飞书不替门户、BPM、业务 APP 或 Agent 平台，而把授权上下文、人、行动与复盘组织在同一工作现场。",
+      "content": {
+        "title": "飞书的定位：平安现有体系之上的组织 AI 协同层",
+        "speaker_minutes": 2,
+        "blocks": [
+          "上：组织角色",
+          "中：身份授权、事件状态、会议文档项目、跨部门行动、深链、复盘资产",
+          "下：核心系统/门户APP/BPM/数据模型/Agent平台/客户入口",
+          "右：为什么不是现有门户/BPM/Agent平台"
+        ],
+        "transition": "按 V11.1 锁定顺序进入下一页；B1/B2 仅按条件展开。",
+        "boundary": "办理动作返回原系统；不替代交易和专业处理。"
+      },
+      "evidence": [
+        "input/outline/02-pingan-command-p14-p19.md#P18"
+      ],
+      "assets_needed": [
+        "input/outline/assets/material-library/p04-unified-work-platform.png"
+      ],
+      "density_budget": "核心 1 个 A 档主张 + 4 个 B/C 支撑块 + 1 条 D 档边界/来源，容量 6；超出内容下沉讲稿或备份，不缩小正文字号。",
+      "design_spec": {
+        "Q0_role": "方法论页",
+        "Q1_memory": "飞书不替门户、BPM、业务 APP 或 Agent 平台，而把授权上下文、人、行动与复盘组织在同一工作现场。",
+        "Q2_hierarchy": {
+          "A": "唯一主张/主结构｜字号 48–56px（证据数字可 72px）｜容器 页面一级 hero｜装饰 layered architecture + comparison rail 的主连线/主轴，最多一处克制渐变｜对齐 左或沿主轴｜字距 -0.02em｜字重 800",
+          "B": "2–4 个关键模块｜字号 28–32px｜容器 二级卡/轨道/层级｜装饰 1px 品牌色边框或色条｜对齐 左｜字距 -0.01em｜字重 700",
+          "C": "解释、证据、开放问题｜字号 20–24px｜容器 三级浅色 zone/窄带｜装饰 hairline/小标签｜对齐 左｜字距 normal｜字重 500",
+          "D": "来源、口径、模拟/权限边界｜字号 16–18px｜容器 底部注脚带｜装饰 无或单色提示点｜对齐 左｜字距 0.01em｜字重 500"
+        },
+        "Q3_wireframe": "黑白框架先验证 layered architecture + comparison rail 的主次、留白与 1/3 眯眼焦点；不以缩字号换容量。",
+        "Q4_tone": "深海军蓝底；飞书蓝/青/紫用于结构，平安红仅作风险与共品牌点缀；无 emoji、无伪造 Logo、无真实阴影",
+        "design_intent": "P18 是方法论页，唯一重点是“飞书不替门户、BPM、业务 APP 或 Agent 平台，而把授权上下文、人、行动与复盘组织在同一工作现场。”；以 layered architecture + comparison rail 形成一眼可复述的结构。",
+        "narrative_pattern": "layered architecture + comparison rail"
+      }
+    },
+    {
+      "key": "progressive-access-levels",
+      "page_label": "P19",
+      "role": "方法论页",
+      "layout_intent": "raw:four-level-access-pipeline",
+      "is_hero": false,
+      "single_focus": "先模拟与通知深链，再到最小事件状态，最后才讨论经审批上下文与受控行动。",
+      "content": {
+        "title": "外围协同、核心不动；最小接入、逐层放权",
+        "speaker_minutes": 1.8,
+        "blocks": [
+          "L0 完全模拟",
+          "L1 身份、通知与深链",
+          "L2 最小必要事件与状态",
+          "L3 经审批上下文与受控行动",
+          "开放问题：身份映射/数据域字段/部署模型网络/日志审计撤销"
+        ],
+        "transition": "按 V11.1 锁定顺序进入下一页；B1/B2 仅按条件展开。",
+        "boundary": "四级不是实施承诺；专业决定始终由授权人员完成。"
+      },
+      "evidence": [
+        "input/outline/02-pingan-command-p14-p19.md#P19"
+      ],
+      "assets_needed": [
+        "input/outline/assets/material-library/p19-deployment.png",
+        "input/outline/assets/reference/p19-progressive-access.png"
+      ],
+      "density_budget": "核心 1 个 A 档主张 + 4 个 B/C 支撑块 + 1 条 D 档边界/来源，容量 6；超出内容下沉讲稿或备份，不缩小正文字号。",
+      "design_spec": {
+        "Q0_role": "方法论页",
+        "Q1_memory": "先模拟与通知深链，再到最小事件状态，最后才讨论经审批上下文与受控行动。",
+        "Q2_hierarchy": {
+          "A": "唯一主张/主结构｜字号 48–56px（证据数字可 72px）｜容器 页面一级 hero｜装饰 I 4-level progressive pipeline + open-question rail 的主连线/主轴，最多一处克制渐变｜对齐 左或沿主轴｜字距 -0.02em｜字重 800",
+          "B": "2–4 个关键模块｜字号 28–32px｜容器 二级卡/轨道/层级｜装饰 1px 品牌色边框或色条｜对齐 左｜字距 -0.01em｜字重 700",
+          "C": "解释、证据、开放问题｜字号 20–24px｜容器 三级浅色 zone/窄带｜装饰 hairline/小标签｜对齐 左｜字距 normal｜字重 500",
+          "D": "来源、口径、模拟/权限边界｜字号 16–18px｜容器 底部注脚带｜装饰 无或单色提示点｜对齐 左｜字距 0.01em｜字重 500"
+        },
+        "Q3_wireframe": "黑白框架先验证 I 4-level progressive pipeline + open-question rail 的主次、留白与 1/3 眯眼焦点；不以缩字号换容量。",
+        "Q4_tone": "深海军蓝底；飞书蓝/青/紫用于结构，平安红仅作风险与共品牌点缀；无 emoji、无伪造 Logo、无真实阴影",
+        "design_intent": "P19 是方法论页，唯一重点是“先模拟与通知深链，再到最小事件状态，最后才讨论经审批上下文与受控行动。”；以 I 4-level progressive pipeline + open-question rail 形成一眼可复述的结构。",
+        "narrative_pattern": "I 4-level progressive pipeline + open-question rail"
+      }
+    },
+    {
+      "key": "three-value-loops",
+      "page_label": "P20",
+      "role": "方法论页",
+      "layout_intent": "raw:three-plus-one-loop-map",
+      "is_hero": false,
+      "single_focus": "经营决策、产品创新、专业判断共用同一套上下文—AI—人—行动—资产机制。",
+      "content": {
+        "title": "平安下一阶段的组织 AI，可以先形成三个闭环",
+        "speaker_minutes": 1,
+        "blocks": [
+          "经营决策闭环",
+          "产品创新闭环",
+          "专业判断闭环",
+          "共同底座：事实与知识→AI识别→人在回路→协同行动→组织资产"
+        ],
+        "transition": "按 V11.1 锁定顺序进入下一页；B1/B2 仅按条件展开。",
+        "boundary": "不是场景目录。"
+      },
+      "evidence": [
+        "input/outline/03-value-loops-p20-p25.md#P20"
+      ],
+      "assets_needed": [
+        "input/outline/assets/material-library/p20-three-loops-source.png"
+      ],
+      "density_budget": "核心 1 个 A 档主张 + 4 个 B/C 支撑块 + 1 条 D 档边界/来源，容量 6；超出内容下沉讲稿或备份，不缩小正文字号。",
+      "design_spec": {
+        "Q0_role": "方法论页",
+        "Q1_memory": "经营决策、产品创新、专业判断共用同一套上下文—AI—人—行动—资产机制。",
+        "Q2_hierarchy": {
+          "A": "唯一主张/主结构｜字号 48–56px（证据数字可 72px）｜容器 页面一级 hero｜装饰 A 3+1 hero pattern 的主连线/主轴，最多一处克制渐变｜对齐 左或沿主轴｜字距 -0.02em｜字重 800",
+          "B": "2–4 个关键模块｜字号 28–32px｜容器 二级卡/轨道/层级｜装饰 1px 品牌色边框或色条｜对齐 左｜字距 -0.01em｜字重 700",
+          "C": "解释、证据、开放问题｜字号 20–24px｜容器 三级浅色 zone/窄带｜装饰 hairline/小标签｜对齐 左｜字距 normal｜字重 500",
+          "D": "来源、口径、模拟/权限边界｜字号 16–18px｜容器 底部注脚带｜装饰 无或单色提示点｜对齐 左｜字距 0.01em｜字重 500"
+        },
+        "Q3_wireframe": "黑白框架先验证 A 3+1 hero pattern 的主次、留白与 1/3 眯眼焦点；不以缩字号换容量。",
+        "Q4_tone": "深海军蓝底；飞书蓝/青/紫用于结构，平安红仅作风险与共品牌点缀；无 emoji、无伪造 Logo、无真实阴影",
+        "design_intent": "P20 是方法论页，唯一重点是“经营决策、产品创新、专业判断共用同一套上下文—AI—人—行动—资产机制。”；以 A 3+1 hero pattern 形成一眼可复述的结构。",
+        "narrative_pattern": "A 3+1 hero pattern"
+      }
+    },
+    {
+      "key": "management-responsibility-loop",
+      "page_label": "P21",
+      "role": "方法论页",
+      "layout_intent": "raw:flywheel-with-kpi-strip",
+      "is_hero": false,
+      "single_focus": "经营界面的价值不止查到答案，而是把异常推进为责任、行动与复盘。",
+      "content": {
+        "title": "经营决策闭环：从经营看板走到责任闭环",
+        "speaker_minutes": 1.7,
+        "blocks": [
+          "事实汇聚",
+          "异常解释",
+          "组织推动",
+          "复盘学习",
+          "指标：偏差到责任人时间/关键决策等待时长/行动按期闭环率"
+        ],
+        "transition": "按 V11.1 锁定顺序进入下一页；B1/B2 仅按条件展开。",
+        "boundary": "不再次操作 P7 Demo，不填未经基线验证的目标值。"
+      },
+      "evidence": [
+        "input/outline/03-value-loops-p20-p25.md#P21"
+      ],
+      "assets_needed": [
+        "input/outline/assets/material-library/p21-management-flywheel.png",
+        "input/outline/assets/reference/p21-management-dashboard.png"
+      ],
+      "density_budget": "核心 1 个 A 档主张 + 4 个 B/C 支撑块 + 1 条 D 档边界/来源，容量 6；超出内容下沉讲稿或备份，不缩小正文字号。",
+      "design_spec": {
+        "Q0_role": "方法论页",
+        "Q1_memory": "经营界面的价值不止查到答案，而是把异常推进为责任、行动与复盘。",
+        "Q2_hierarchy": {
+          "A": "唯一主张/主结构｜字号 48–56px（证据数字可 72px）｜容器 页面一级 hero｜装饰 four-stage flywheel + KPI strip 的主连线/主轴，最多一处克制渐变｜对齐 左或沿主轴｜字距 -0.02em｜字重 800",
+          "B": "2–4 个关键模块｜字号 28–32px｜容器 二级卡/轨道/层级｜装饰 1px 品牌色边框或色条｜对齐 左｜字距 -0.01em｜字重 700",
+          "C": "解释、证据、开放问题｜字号 20–24px｜容器 三级浅色 zone/窄带｜装饰 hairline/小标签｜对齐 左｜字距 normal｜字重 500",
+          "D": "来源、口径、模拟/权限边界｜字号 16–18px｜容器 底部注脚带｜装饰 无或单色提示点｜对齐 左｜字距 0.01em｜字重 500"
+        },
+        "Q3_wireframe": "黑白框架先验证 four-stage flywheel + KPI strip 的主次、留白与 1/3 眯眼焦点；不以缩字号换容量。",
+        "Q4_tone": "深海军蓝底；飞书蓝/青/紫用于结构，平安红仅作风险与共品牌点缀；无 emoji、无伪造 Logo、无真实阴影",
+        "design_intent": "P21 是方法论页，唯一重点是“经营界面的价值不止查到答案，而是把异常推进为责任、行动与复盘。”；以 four-stage flywheel + KPI strip 形成一眼可复述的结构。",
+        "narrative_pattern": "four-stage flywheel + KPI strip"
+      }
+    },
+    {
+      "key": "insurance-product-demo",
+      "page_label": "P22",
+      "role": "证据页（正式 Demo）",
+      "layout_intent": "schema:iframe-embed",
+      "is_hero": true,
+      "single_focus": "一项假设变更如何影响依赖、评审材料与跨部门责任行动。",
+      "content": {
+        "title": "Demo ②：保险新品从跨部门接力到共同交付",
+        "speaker_minutes": 3.2,
+        "blocks": [
+          "打开统一版本并看到假设变更",
+          "展开依赖、待决策项和引用",
+          "生成评审包与行动清单"
+        ],
+        "transition": "按 V11.1 锁定顺序进入下一页；B1/B2 仅按条件展开。",
+        "boundary": "不自由输入、不切项目；不替代项目负责人，不承诺提升 NBV。"
+      },
+      "evidence": [
+        "input/outline/03-value-loops-p20-p25.md#P22",
+        "所有项目、名称、数字与材料均为模拟"
+      ],
+      "assets_needed": [
+        "input/outline/assets/material-library/p22-product-innovation.png",
+        "input/outline/assets/reference/p22-product-innovation-demo.png",
+        "required:离线固定三状态桌面原型",
+        "required:静态最终态降级图"
+      ],
+      "density_budget": "核心 1 个交互舞台 + 3 个固定状态 + 1 条底部边界声明，容量 5；不增加自由问答或第二场景。",
+      "design_spec": {
+        "Q0_role": "证据页（正式 Demo）",
+        "Q1_memory": "一项假设变更如何影响依赖、评审材料与跨部门责任行动。",
+        "Q2_hierarchy": {
+          "A": "交互工作台主画布｜字号 36px｜容器 iframe 主舞台｜装饰 1px 蓝边+状态进度｜对齐 中｜字距 normal｜字重 700",
+          "B": "当前步骤与关键输出｜字号 24px｜容器 顶部步骤轨/侧栏｜装饰 蓝青状态色｜对齐 左｜字距 -0.01em｜字重 700",
+          "C": "引用、来源、责任与边界｜字号 20px｜容器 结果卡内部｜装饰 hairline/标签｜对齐 左｜字距 normal｜字重 500",
+          "D": "模拟数据与人工决定声明｜字号 16px｜容器 底部固定窄带｜装饰 橙色边界标｜对齐 左｜字距 0.01em｜字重 600"
+        },
+        "Q3_wireframe": "先以黑白桌面应用壳验证三步交互与主焦点，再套飞书产品表面；iframe 失败时显示静态最终态。",
+        "Q4_tone": "深海军蓝底；飞书蓝/青/紫用于结构，平安红仅作风险与共品牌点缀；无 emoji、无伪造 Logo、无真实阴影",
+        "design_intent": "P22 用真实可辨的飞书工作表面承载唯一固定路径，观众先看证据与行动，不看炫技。",
+        "narrative_pattern": "desktop iframe change-impact-to-action",
+        "mechanism_contract": "schema:iframe-embed；离线运行、固定状态、一键复位、静态降级，不依赖自由输入。"
+      }
+    },
+    {
+      "key": "expert-judgement-path",
+      "page_label": "P23",
+      "role": "方法论页",
+      "layout_intent": "raw:four-stage-judgement-pipeline",
+      "is_hero": false,
+      "single_focus": "复杂理赔需要沉淀可解释、可引用、可校正的联合研判路径，而不是通用答案库。",
+      "content": {
+        "title": "专业分身沉淀的不是答案，而是专家判断路径",
+        "speaker_minutes": 1.1,
+        "blocks": [
+          "权威条款与规则",
+          "复杂理赔案例",
+          "人机联合研判",
+          "反馈校正"
+        ],
+        "transition": "按 V11.1 锁定顺序进入下一页；B1/B2 仅按条件展开。",
+        "boundary": "不输出赔付或拒付结论。"
+      },
+      "evidence": [
+        "input/outline/03-value-loops-p20-p25.md#P23"
+      ],
+      "assets_needed": [],
+      "density_budget": "核心 1 个 A 档主张 + 4 个 B/C 支撑块 + 1 条 D 档边界/来源，容量 6；超出内容下沉讲稿或备份，不缩小正文字号。",
+      "design_spec": {
+        "Q0_role": "方法论页",
+        "Q1_memory": "复杂理赔需要沉淀可解释、可引用、可校正的联合研判路径，而不是通用答案库。",
+        "Q2_hierarchy": {
+          "A": "唯一主张/主结构｜字号 48–56px（证据数字可 72px）｜容器 页面一级 hero｜装饰 I 4-step judgement pipeline 的主连线/主轴，最多一处克制渐变｜对齐 左或沿主轴｜字距 -0.02em｜字重 800",
+          "B": "2–4 个关键模块｜字号 28–32px｜容器 二级卡/轨道/层级｜装饰 1px 品牌色边框或色条｜对齐 左｜字距 -0.01em｜字重 700",
+          "C": "解释、证据、开放问题｜字号 20–24px｜容器 三级浅色 zone/窄带｜装饰 hairline/小标签｜对齐 左｜字距 normal｜字重 500",
+          "D": "来源、口径、模拟/权限边界｜字号 16–18px｜容器 底部注脚带｜装饰 无或单色提示点｜对齐 左｜字距 0.01em｜字重 500"
+        },
+        "Q3_wireframe": "黑白框架先验证 I 4-step judgement pipeline 的主次、留白与 1/3 眯眼焦点；不以缩字号换容量。",
+        "Q4_tone": "深海军蓝底；飞书蓝/青/紫用于结构，平安红仅作风险与共品牌点缀；无 emoji、无伪造 Logo、无真实阴影",
+        "design_intent": "P23 是方法论页，唯一重点是“复杂理赔需要沉淀可解释、可引用、可校正的联合研判路径，而不是通用答案库。”；以 I 4-step judgement pipeline 形成一眼可复述的结构。",
+        "narrative_pattern": "I 4-step judgement pipeline"
+      }
+    },
+    {
+      "key": "medical-claims-demo",
+      "page_label": "P24",
+      "role": "证据页（正式 Demo）",
+      "layout_intent": "schema:iframe-embed",
+      "is_hero": true,
+      "single_focus": "AI 组织事实、问题树、引用与补证协同，最终决定仍由授权理赔人员作出。",
+      "content": {
+        "title": "Demo ③：复杂医疗险理赔联合研判",
+        "speaker_minutes": 3,
+        "blocks": [
+          "生成保障责任/时间线/材料一致性/异常信号问题树",
+          "展开条款、理赔规则、相似案例引用",
+          "生成待补证据、协同部门与升级建议"
+        ],
+        "transition": "按 V11.1 锁定顺序进入下一页；B1/B2 仅按条件展开。",
+        "boundary": "只讲医疗险理赔；不出现核保、定价、自动拒赔、建议赔付金额；不输出赔付或拒付结论。"
+      },
+      "evidence": [
+        "input/outline/03-value-loops-p20-p25.md#P24",
+        "所有案件、材料、条款引用与协同信息均为模拟"
+      ],
+      "assets_needed": [
+        "input/outline/assets/reference/p24-underwriting-judgement.png",
+        "required:离线固定三状态桌面原型",
+        "required:静态最终态降级图"
+      ],
+      "density_budget": "核心 1 个交互舞台 + 3 个固定状态 + 1 条底部边界声明，容量 5；不增加自由问答或第二场景。",
+      "design_spec": {
+        "Q0_role": "证据页（正式 Demo）",
+        "Q1_memory": "AI 组织事实、问题树、引用与补证协同，最终决定仍由授权理赔人员作出。",
+        "Q2_hierarchy": {
+          "A": "交互工作台主画布｜字号 36px｜容器 iframe 主舞台｜装饰 1px 蓝边+状态进度｜对齐 中｜字距 normal｜字重 700",
+          "B": "当前步骤与关键输出｜字号 24px｜容器 顶部步骤轨/侧栏｜装饰 蓝青状态色｜对齐 左｜字距 -0.01em｜字重 700",
+          "C": "引用、来源、责任与边界｜字号 20px｜容器 结果卡内部｜装饰 hairline/标签｜对齐 左｜字距 normal｜字重 500",
+          "D": "模拟数据与人工决定声明｜字号 16px｜容器 底部固定窄带｜装饰 橙色边界标｜对齐 左｜字距 0.01em｜字重 600"
+        },
+        "Q3_wireframe": "先以黑白桌面应用壳验证三步交互与主焦点，再套飞书产品表面；iframe 失败时显示静态最终态。",
+        "Q4_tone": "深海军蓝底；飞书蓝/青/紫用于结构，平安红仅作风险与共品牌点缀；无 emoji、无伪造 Logo、无真实阴影",
+        "design_intent": "P24 用真实可辨的飞书工作表面承载唯一固定路径，观众先看证据与行动，不看炫技。",
+        "narrative_pattern": "desktop iframe question-tree-and-evidence",
+        "mechanism_contract": "schema:iframe-embed；离线运行、固定状态、一键复位、静态降级，不依赖自由输入。"
+      }
+    },
+    {
+      "key": "value-measurement-chain",
+      "page_label": "P25",
+      "role": "方法论页",
+      "layout_intent": "raw:three-layer-value-ladder",
+      "is_hero": false,
+      "single_focus": "短周期先测可归因的组织行为变化，再观察运营结果与长期贡献。",
+      "content": {
+        "title": "价值衡量应从组织行为变化，逐步连接到长期经营贡献",
+        "speaker_minutes": 2,
+        "blocks": [
+          "经营：偏差到责任人时间/决策等待/行动按期闭环",
+          "创新：变更到影响识别/评审前风险发现/返工次数",
+          "理赔：问题树补全/引用可验证/补证升级等待",
+          "长期只观察 NBV、客户体验、效率、风险与合规质量"
+        ],
+        "transition": "按 V11.1 锁定顺序进入下一页；B1/B2 仅按条件展开。",
+        "boundary": "不预设周期和目标，不建立工具使用与 NBV 的简单因果。"
+      },
+      "evidence": [
+        "input/outline/03-value-loops-p20-p25.md#P25",
+        "每项需写数据来源与口径 Owner"
+      ],
+      "assets_needed": [
+        "input/outline/assets/material-library/p25-value-onepage.png"
+      ],
+      "density_budget": "核心 1 个 A 档主张 + 4 个 B/C 支撑块 + 1 条 D 档边界/来源，容量 6；超出内容下沉讲稿或备份，不缩小正文字号。",
+      "design_spec": {
+        "Q0_role": "方法论页",
+        "Q1_memory": "短周期先测可归因的组织行为变化，再观察运营结果与长期贡献。",
+        "Q2_hierarchy": {
+          "A": "唯一主张/主结构｜字号 48–56px（证据数字可 72px）｜容器 页面一级 hero｜装饰 three-layer causal ladder 的主连线/主轴，最多一处克制渐变｜对齐 左或沿主轴｜字距 -0.02em｜字重 800",
+          "B": "2–4 个关键模块｜字号 28–32px｜容器 二级卡/轨道/层级｜装饰 1px 品牌色边框或色条｜对齐 左｜字距 -0.01em｜字重 700",
+          "C": "解释、证据、开放问题｜字号 20–24px｜容器 三级浅色 zone/窄带｜装饰 hairline/小标签｜对齐 左｜字距 normal｜字重 500",
+          "D": "来源、口径、模拟/权限边界｜字号 16–18px｜容器 底部注脚带｜装饰 无或单色提示点｜对齐 左｜字距 0.01em｜字重 500"
+        },
+        "Q3_wireframe": "黑白框架先验证 three-layer causal ladder 的主次、留白与 1/3 眯眼焦点；不以缩字号换容量。",
+        "Q4_tone": "深海军蓝底；飞书蓝/青/紫用于结构，平安红仅作风险与共品牌点缀；无 emoji、无伪造 Logo、无真实阴影",
+        "design_intent": "P25 是方法论页，唯一重点是“短周期先测可归因的组织行为变化，再观察运营结果与长期贡献。”；以 three-layer causal ladder 形成一眼可复述的结构。",
+        "narrative_pattern": "three-layer causal ladder"
+      }
+    },
+    {
+      "key": "scenario-selection-principles",
+      "page_label": "P26",
+      "role": "方法论页",
+      "layout_intent": "raw:four-principle-filter",
+      "is_hero": false,
+      "single_focus": "用高层相关、跨越接缝、低侵入、可度量四条原则共同筛场景，而不是外部替平安排序。",
+      "content": {
+        "title": "从一个真实跨部门重点项目开始，但今天不替平安选项目",
+        "speaker_minutes": 1,
+        "blocks": [
+          "高层相关",
+          "跨越接缝",
+          "低侵入",
+          "可度量",
+          "讨论触发器：战略/医养融合项目、经营协同、专业协同"
+        ],
+        "transition": "按 V11.1 锁定顺序进入下一页；B1/B2 仅按条件展开。",
+        "boundary": "三个候选方向等权，不设推荐高亮。"
+      },
+      "evidence": [
+        "input/outline/04-next-step-p26-p28.md#P26"
+      ],
+      "assets_needed": [],
+      "density_budget": "核心 1 个 A 档主张 + 4 个 B/C 支撑块 + 1 条 D 档边界/来源，容量 6；超出内容下沉讲稿或备份，不缩小正文字号。",
+      "design_spec": {
+        "Q0_role": "方法论页",
+        "Q1_memory": "用高层相关、跨越接缝、低侵入、可度量四条原则共同筛场景，而不是外部替平安排序。",
+        "Q2_hierarchy": {
+          "A": "唯一主张/主结构｜字号 48–56px（证据数字可 72px）｜容器 页面一级 hero｜装饰 four-principle filter + equal trigger tags 的主连线/主轴，最多一处克制渐变｜对齐 左或沿主轴｜字距 -0.02em｜字重 800",
+          "B": "2–4 个关键模块｜字号 28–32px｜容器 二级卡/轨道/层级｜装饰 1px 品牌色边框或色条｜对齐 左｜字距 -0.01em｜字重 700",
+          "C": "解释、证据、开放问题｜字号 20–24px｜容器 三级浅色 zone/窄带｜装饰 hairline/小标签｜对齐 左｜字距 normal｜字重 500",
+          "D": "来源、口径、模拟/权限边界｜字号 16–18px｜容器 底部注脚带｜装饰 无或单色提示点｜对齐 左｜字距 0.01em｜字重 500"
+        },
+        "Q3_wireframe": "黑白框架先验证 four-principle filter + equal trigger tags 的主次、留白与 1/3 眯眼焦点；不以缩字号换容量。",
+        "Q4_tone": "深海军蓝底；飞书蓝/青/紫用于结构，平安红仅作风险与共品牌点缀；无 emoji、无伪造 Logo、无真实阴影",
+        "design_intent": "P26 是方法论页，唯一重点是“用高层相关、跨越接缝、低侵入、可度量四条原则共同筛场景，而不是外部替平安排序。”；以 four-principle filter + equal trigger tags 形成一眼可复述的结构。",
+        "narrative_pattern": "four-principle filter + equal trigger tags"
+      }
+    },
+    {
+      "key": "diagnostic-next-step",
+      "page_label": "P27",
+      "role": "结论页",
+      "layout_intent": "raw:minimum-commitment-cta",
+      "is_hero": true,
+      "single_focus": "首次拜访只请求一个最小承诺：指定窗口，并判断是否值得安排一次 90 分钟诊断。",
+      "content": {
+        "title": "下一步只确认：一位窗口、一次 90 分钟联合场景诊断",
+        "speaker_minutes": 1.5,
+        "blocks": [
+          "现场：指定一位平安窗口并确认是否安排诊断",
+          "会后 5 个工作日内：确认参会人与时间，不要求必须召开",
+          "第一交付物：一页《场景诊断结论》",
+          "只有值得继续，才形成验证章程"
+        ],
+        "transition": "按 V11.1 锁定顺序进入下一页；B1/B2 仅按条件展开。",
+        "boundary": "不是采购会、立项会或试点启动会。"
+      },
+      "evidence": [
+        "input/outline/04-next-step-p26-p28.md#P27"
+      ],
+      "assets_needed": [],
+      "density_budget": "核心 1 个 A 档主张 + 4 个 B/C 支撑块 + 1 条 D 档边界/来源，容量 6；超出内容下沉讲稿或备份，不缩小正文字号。",
+      "design_spec": {
+        "Q0_role": "结论页",
+        "Q1_memory": "首次拜访只请求一个最小承诺：指定窗口，并判断是否值得安排一次 90 分钟诊断。",
+        "Q2_hierarchy": {
+          "A": "唯一主张/主结构｜字号 48–56px（证据数字可 72px）｜容器 页面一级 hero｜装饰 cta-box + four-field action rail 的主连线/主轴，最多一处克制渐变｜对齐 左或沿主轴｜字距 -0.02em｜字重 800",
+          "B": "2–4 个关键模块｜字号 28–32px｜容器 二级卡/轨道/层级｜装饰 1px 品牌色边框或色条｜对齐 左｜字距 -0.01em｜字重 700",
+          "C": "解释、证据、开放问题｜字号 20–24px｜容器 三级浅色 zone/窄带｜装饰 hairline/小标签｜对齐 左｜字距 normal｜字重 500",
+          "D": "来源、口径、模拟/权限边界｜字号 16–18px｜容器 底部注脚带｜装饰 无或单色提示点｜对齐 左｜字距 0.01em｜字重 500"
+        },
+        "Q3_wireframe": "黑白框架先验证 cta-box + four-field action rail 的主次、留白与 1/3 眯眼焦点；不以缩字号换容量。",
+        "Q4_tone": "深海军蓝底；飞书蓝/青/紫用于结构，平安红仅作风险与共品牌点缀；无 emoji、无伪造 Logo、无真实阴影",
+        "design_intent": "P27 是结论页，唯一重点是“首次拜访只请求一个最小承诺：指定窗口，并判断是否值得安排一次 90 分钟诊断。”；以 cta-box + four-field action rail 形成一眼可复述的结构。",
+        "narrative_pattern": "cta-box + four-field action rail"
+      }
+    },
+    {
+      "key": "org-ai-collaboration-close",
+      "page_label": "P28",
+      "role": "结论页",
+      "layout_intent": "raw:ceremonial-close",
+      "is_hero": true,
+      "single_focus": "业务 AI 领先之后，让人、知识、流程与智能体跨越组织接缝。",
+      "content": {
+        "title": "平安已经让业务 AI 领先；下一步，是让整个组织协同也拥有 AI",
+        "speaker_minutes": 0.5,
+        "blocks": [
+          "连接人、知识、流程与智能体的组织 AI 协同底座",
+          "从一个真实问题开始"
+        ],
+        "transition": "按 V11.1 锁定顺序进入下一页；B1/B2 仅按条件展开。",
+        "boundary": "不新增方案信息；现场已进入讨论时只作为结束屏。"
+      },
+      "evidence": [
+        "input/outline/04-next-step-p26-p28.md#P28"
+      ],
+      "assets_needed": [
+        "framework:lark-logo.png",
+        "framework:lark-cover-bg.jpg",
+        "framework:lark-slogan.png",
+        "缺口：共享客户 Logo 池未发现中国平安官方 Logo；不得生成仿制标识"
+      ],
+      "density_budget": "核心 1 个 A 档主张 + 2 个 B/C 支撑块 + 1 条 D 档边界/来源，容量 4；超出内容下沉讲稿或备份，不缩小正文字号。",
+      "design_spec": {
+        "Q0_role": "结论页",
+        "Q1_memory": "业务 AI 领先之后，让人、知识、流程与智能体跨越组织接缝。",
+        "Q2_hierarchy": {
+          "A": "唯一主张/主结构｜字号 48–56px（证据数字可 72px）｜容器 页面一级 hero｜装饰 ceremonial closing hero 的主连线/主轴，最多一处克制渐变｜对齐 左或沿主轴｜字距 -0.02em｜字重 800",
+          "B": "2–4 个关键模块｜字号 28–32px｜容器 二级卡/轨道/层级｜装饰 1px 品牌色边框或色条｜对齐 左｜字距 -0.01em｜字重 700",
+          "C": "解释、证据、开放问题｜字号 20–24px｜容器 三级浅色 zone/窄带｜装饰 hairline/小标签｜对齐 左｜字距 normal｜字重 500",
+          "D": "来源、口径、模拟/权限边界｜字号 16–18px｜容器 底部注脚带｜装饰 无或单色提示点｜对齐 左｜字距 0.01em｜字重 500"
+        },
+        "Q3_wireframe": "黑白框架先验证 ceremonial closing hero 的主次、留白与 1/3 眯眼焦点；不以缩字号换容量。",
+        "Q4_tone": "深海军蓝底；飞书蓝/青/紫用于结构，平安红仅作风险与共品牌点缀；无 emoji、无伪造 Logo、无真实阴影",
+        "design_intent": "P28 是结论页，唯一重点是“业务 AI 领先之后，让人、知识、流程与智能体跨越组织接缝。”；以 ceremonial closing hero 形成一眼可复述的结构。",
+        "narrative_pattern": "ceremonial closing hero"
+      }
+    },
+    {
+      "key": "minimum-validation-scope",
+      "page_label": "B1",
+      "role": "方法论页",
+      "layout_intent": "raw:matrix-plus-scope",
+      "is_hero": false,
+      "single_focus": "只有客户已点名真实项目时，才把现场输入转成候选评估与最小验证范围。",
+      "content": {
+        "title": "候选场景评估 + 最小验证范围",
+        "speaker_minutes": 0,
+        "blocks": [
+          "候选方向矩阵由现场输入重新排序",
+          "一个真实项目",
+          "一个工作空间",
+          "一个 AI PM",
+          "一个结果账本"
+        ],
+        "transition": "按 V11.1 锁定顺序进入下一页；B1/B2 仅按条件展开。",
+        "boundary": "无客户输入不展示推荐；只在客户主动进入执行讨论时展开。"
+      },
+      "evidence": [
+        "input/outline/05-appendix-b01-b02.md#B1"
+      ],
+      "assets_needed": [
+        "input/outline/assets/reference/b01-project-war-room.png"
+      ],
+      "density_budget": "核心 1 个 A 档主张 + 4 个 B/C 支撑块 + 1 条 D 档边界/来源，容量 6；超出内容下沉讲稿或备份，不缩小正文字号。",
+      "design_spec": {
+        "Q0_role": "方法论页",
+        "Q1_memory": "只有客户已点名真实项目时，才把现场输入转成候选评估与最小验证范围。",
+        "Q2_hierarchy": {
+          "A": "唯一主张/主结构｜字号 48–56px（证据数字可 72px）｜容器 页面一级 hero｜装饰 decision matrix + minimum-scope hero 的主连线/主轴，最多一处克制渐变｜对齐 左或沿主轴｜字距 -0.02em｜字重 800",
+          "B": "2–4 个关键模块｜字号 28–32px｜容器 二级卡/轨道/层级｜装饰 1px 品牌色边框或色条｜对齐 左｜字距 -0.01em｜字重 700",
+          "C": "解释、证据、开放问题｜字号 20–24px｜容器 三级浅色 zone/窄带｜装饰 hairline/小标签｜对齐 左｜字距 normal｜字重 500",
+          "D": "来源、口径、模拟/权限边界｜字号 16–18px｜容器 底部注脚带｜装饰 无或单色提示点｜对齐 左｜字距 0.01em｜字重 500"
+        },
+        "Q3_wireframe": "黑白框架先验证 decision matrix + minimum-scope hero 的主次、留白与 1/3 眯眼焦点；不以缩字号换容量。",
+        "Q4_tone": "深海军蓝底；飞书蓝/青/紫用于结构，平安红仅作风险与共品牌点缀；无 emoji、无伪造 Logo、无真实阴影",
+        "design_intent": "B1 是方法论页，唯一重点是“只有客户已点名真实项目时，才把现场输入转成候选评估与最小验证范围。”；以 decision matrix + minimum-scope hero 形成一眼可复述的结构。",
+        "narrative_pattern": "decision matrix + minimum-scope hero"
+      }
+    },
+    {
+      "key": "eight-week-reference-framework",
+      "page_label": "B2",
+      "role": "方法论页",
+      "layout_intent": "raw:timeline-with-exit-verdicts",
+      "is_hero": false,
+      "single_focus": "8 周只是双方形成场景共识后的参考框架，且必须同时定义继续、校正与停止。",
+      "content": {
+        "title": "8 周验证框架 + 指标与退出机制",
+        "speaker_minutes": 0,
+        "blocks": [
+          "W1 场景与基线",
+          "W2 安全与配置",
+          "W3–4 影子运行",
+          "W5–7 真实运行",
+          "W8 复盘决策",
+          "退出：继续/校正/停止"
+        ],
+        "transition": "按 V11.1 锁定顺序进入下一页；B1/B2 仅按条件展开。",
+        "boundary": "不属于主汇报；目标值必须在真实基线后共同确定。"
+      },
+      "evidence": [
+        "input/outline/05-appendix-b01-b02.md#B2"
+      ],
+      "assets_needed": [],
+      "density_budget": "核心 1 个 A 档主张 + 4 个 B/C 支撑块 + 1 条 D 档边界/来源，容量 6；超出内容下沉讲稿或备份，不缩小正文字号。",
+      "design_spec": {
+        "Q0_role": "方法论页",
+        "Q1_memory": "8 周只是双方形成场景共识后的参考框架，且必须同时定义继续、校正与停止。",
+        "Q2_hierarchy": {
+          "A": "唯一主张/主结构｜字号 48–56px（证据数字可 72px）｜容器 页面一级 hero｜装饰 I 5-step timeline + B verdict cards 的主连线/主轴，最多一处克制渐变｜对齐 左或沿主轴｜字距 -0.02em｜字重 800",
+          "B": "2–4 个关键模块｜字号 28–32px｜容器 二级卡/轨道/层级｜装饰 1px 品牌色边框或色条｜对齐 左｜字距 -0.01em｜字重 700",
+          "C": "解释、证据、开放问题｜字号 20–24px｜容器 三级浅色 zone/窄带｜装饰 hairline/小标签｜对齐 左｜字距 normal｜字重 500",
+          "D": "来源、口径、模拟/权限边界｜字号 16–18px｜容器 底部注脚带｜装饰 无或单色提示点｜对齐 左｜字距 0.01em｜字重 500"
+        },
+        "Q3_wireframe": "黑白框架先验证 I 5-step timeline + B verdict cards 的主次、留白与 1/3 眯眼焦点；不以缩字号换容量。",
+        "Q4_tone": "深海军蓝底；飞书蓝/青/紫用于结构，平安红仅作风险与共品牌点缀；无 emoji、无伪造 Logo、无真实阴影",
+        "design_intent": "B2 是方法论页，唯一重点是“8 周只是双方形成场景共识后的参考框架，且必须同时定义继续、校正与停止。”；以 I 5-step timeline + B verdict cards 形成一眼可复述的结构。",
+        "narrative_pattern": "I 5-step timeline + B verdict cards"
+      }
+    }
+  ]
+}

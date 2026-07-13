@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>飞书 AI 今日工作台 · 确定性走查</title>
+  <style>
+    :root{--ink:#101828;--muted:#667085;--line:#e4e7ec;--panel:#f8fafc;--blue:#3370ff;--cyan:#14b8a6;--red:#d14343;--warm:#fff4e5}
+    *{box-sizing:border-box}
+    html,body{width:100%;height:100%;margin:0;overflow:hidden;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink);background:#eef3f9}
+    button{font:inherit}
+    .app{width:1440px;height:810px;margin:0 auto;display:grid;grid-template-rows:72px 1fr 44px;background:#fff}
+    .topbar{display:grid;grid-template-columns:330px 1fr 330px;align-items:center;padding:0 28px;border-bottom:1px solid var(--line);background:#fff}
+    .brand{display:flex;align-items:center;font-size:22px;font-weight:800}
+    .labels{display:flex;justify-content:center;gap:10px}
+    .label{height:30px;padding:0 12px;border-radius:15px;display:flex;align-items:center;border:1px solid #ffbd70;background:var(--warm);color:#9a5a00;font-size:14px;font-weight:700}
+    .label.boundary{border-color:#ff9ba1;background:#fff0f1;color:#a8323a}
+    .actions{display:flex;justify-content:flex-end;align-items:center;gap:14px}
+    .reset{height:36px;padding:0 16px;border:1px solid #cfd6e2;border-radius:9px;background:#fff;color:#344054;cursor:pointer;font-weight:700}
+    .reset:hover{border-color:var(--blue);color:var(--blue)}
+    .step-count{font-size:14px;color:var(--muted);font-weight:700}
+    .workspace{display:grid;grid-template-columns:278px 1fr;min-height:0}
+    .sidebar{padding:24px 20px;border-right:1px solid var(--line);background:#f7f9fc}
+    .side-title{font-size:15px;font-weight:800;color:#344054;margin-bottom:16px}
+    .sample-note{font-size:13px;line-height:1.45;color:#8a4b08;background:#fff7e8;border:1px solid #ffd596;border-radius:10px;padding:10px 12px;margin-bottom:18px}
+    .apps{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+    .app-chip{height:64px;border:1px solid #dbe2eb;border-radius:12px;background:#fff;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding:0 12px;gap:6px}
+    .app-chip b{font-size:14px;line-height:1.1}.app-chip span{font-size:11px;color:var(--muted)}
+    .side-rule{margin-top:20px;padding-top:18px;border-top:1px solid #d9e0e9;font-size:13px;line-height:1.5;color:#475467}
+    .main{padding:24px 30px;min-width:0;overflow:hidden;background:#fff}
+    .progress{height:52px;border:1px solid var(--line);border-radius:12px;display:grid;grid-template-columns:repeat(3,1fr);overflow:hidden;margin-bottom:20px}
+    .progress div{display:flex;align-items:center;justify-content:center;gap:10px;font-size:15px;font-weight:700;color:#667085;background:#f9fafb;border-left:1px solid var(--line)}
+    .progress div:first-child{border-left:0}.progress div.active{color:#164dcc;background:#edf3ff}.progress .num{width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#dce8ff;color:#164dcc;font-size:12px}
+    .view{height:558px}.view[hidden]{display:none}
+    .view-head{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:18px}
+    .view-head h1{margin:0;font-size:30px;line-height:1.2}.view-head p{margin:7px 0 0;font-size:15px;color:var(--muted)}
+    .date{font-size:14px;color:var(--muted);font-weight:700}
+    .task-list{display:grid;gap:12px}
+    .task{width:100%;min-height:112px;border:1px solid var(--line);border-radius:14px;background:#fff;padding:18px 20px;display:grid;grid-template-columns:44px 1fr 164px;gap:16px;align-items:center;text-align:left;color:var(--ink)}
+    button.task{cursor:pointer}.task.primary{border-color:#9bb9ff;background:#f7faff}.task.primary:hover{border-color:var(--blue)}
+    .task-no{width:38px;height:38px;border-radius:12px;background:#e8efff;color:#164dcc;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:800}
+    .task h2{margin:0 0 8px;font-size:20px;line-height:1.2}.task p{margin:0;font-size:14px;line-height:1.3;color:var(--muted)}
+    .task-meta{text-align:right;font-size:13px;line-height:1.5;color:#475467}.task-meta b{display:block;color:#b54708}
+    .hint{margin-top:16px;height:48px;border:1px dashed #9bb9ff;border-radius:12px;display:flex;align-items:center;justify-content:center;color:#164dcc;font-size:14px;font-weight:700;background:#f7faff}
+    .detail-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:18px;height:480px}
+    .detail-card,.boundary-card{border:1px solid var(--line);border-radius:14px;padding:22px;background:#fff}
+    .detail-card h2{margin:0 0 20px;font-size:24px;line-height:1.25}.kv{display:grid;grid-template-columns:116px 1fr;border-top:1px solid var(--line)}
+    .kv span,.kv b{padding:14px 0;border-bottom:1px solid var(--line);font-size:15px;line-height:1.25}.kv span{color:var(--muted)}.kv b{font-weight:700}
+    .people{display:flex;gap:10px;flex-wrap:wrap}.person{padding:5px 10px;border-radius:14px;background:#eef4ff;color:#164dcc;font-size:13px}
+    .boundary-card{background:#fff9f9;border-color:#ffcccf}.boundary-card h3{margin:0 0 16px;font-size:18px}.boundary-card ul{margin:0;padding-left:20px;display:grid;gap:14px}.boundary-card li{font-size:14px;line-height:1.45}
+    .primary-action{height:46px;padding:0 22px;border:0;border-radius:10px;background:var(--blue);color:#fff;font-weight:800;cursor:pointer}.primary-action:hover{background:#245be0}
+    .detail-actions{display:flex;justify-content:flex-end;margin-top:16px}
+    .handoff{height:100%;display:flex;align-items:center;justify-content:center}
+    .handoff-card{width:720px;border:1px solid #b9c9e5;border-radius:18px;padding:34px;text-align:center;background:#fff}
+    .handoff-badge{display:inline-flex;height:32px;padding:0 13px;border-radius:16px;align-items:center;background:#eef4ff;color:#164dcc;font-size:14px;font-weight:800}
+    .handoff-card h2{margin:22px 0 12px;font-size:28px}.handoff-card p{margin:0 auto;color:var(--muted);font-size:16px;line-height:1.5;max-width:560px}
+    .handoff-target{margin:24px auto;width:440px;border:1px solid #d9e1ec;border-radius:12px;padding:16px;display:flex;align-items:center;justify-content:space-between;text-align:left}
+    .handoff-target b{font-size:17px}.handoff-target span{font-size:13px;color:var(--muted)}
+    .handoff-card .primary-action{background:#101828}.handoff-card .primary-action:hover{background:#263348}
+    .footer{display:grid;grid-template-columns:1fr auto;align-items:center;padding:0 28px;border-top:1px solid var(--line);background:#fbfcfe;font-size:12px;color:#667085}
+    .footer strong{color:#a8323a}
+  </style>
+</head>
+<body data-state="tasks">
+  <main class="app" aria-label="飞书 AI 今日工作台模拟走查">
+    <header class="topbar">
+      <div class="brand"><span>飞书 AI 今日工作台</span></div>
+      <div class="labels"><span class="label">模拟演示</span><span class="label boundary">授权边界</span><span class="label">个体样本</span></div>
+      <div class="actions"><span class="step-count" id="step-count">步骤 1 / 3</span><button class="reset" type="button" id="reset">恢复初始状态</button></div>
+    </header>
+    <div class="workspace">
+      <aside class="sidebar">
+        <div class="side-title">专业 APP 继续承载专业办理</div>
+        <div class="sample-note">依据一位一线业务员手机样本脱敏重绘，不代表全体人员使用口径。</div>
+        <div class="apps" aria-label="专业应用示意">
+          <div class="app-chip"><b>口袋银行</b><span>金融服务</span></div><div class="app-chip"><b>好福利</b><span>团体服务</span></div>
+          <div class="app-chip"><b>平安证券</b><span>证券服务</span></div><div class="app-chip"><b>金管家</b><span>保险服务</span></div>
+          <div class="app-chip"><b>口袋 E 行销</b><span>业务办理</span></div><div class="app-chip"><b>平安好医生</b><span>健康服务</span></div>
+          <div class="app-chip"><b>知鸟</b><span>学习成长</span></div><div class="app-chip"><b>企业宝</b><span>企业服务</span></div>
+        </div>
+        <div class="side-rule">飞书不新增交易入口，只呈现经授权的事项标题、来源、截止时间、协同人与状态。</div>
+      </aside>
+      <section class="main">
+        <nav class="progress" aria-label="固定三步走查">
+          <div id="progress-1" class="active"><span class="num">1</span>今日三件事</div>
+          <div id="progress-2"><span class="num">2</span>来源与责任</div>
+          <div id="progress-3"><span class="num">3</span>返回原系统</div>
+        </nav>
+        <section class="view" id="view-tasks">
+          <div class="view-head"><div><h1>今日三件事</h1><p>按截止时间排序 · 仅展示经授权事项</p></div><span class="date">模拟工作日 · 09:30</span></div>
+          <div class="task-list">
+            <button class="task primary" type="button" id="open-detail"><span class="task-no">01</span><div><h2>团险续保材料待补齐</h2><p>一项跨团队协同事项等待处理</p></div><div class="task-meta"><b>今天 17:30 前</b><span>来源：好福利</span></div></button>
+            <div class="task"><span class="task-no">02</span><div><h2>客户回访计划待确认</h2><p>责任人已指定，等待确认计划</p></div><div class="task-meta"><b>明天 10:00 前</b><span>来源：口袋 E 行销</span></div></div>
+            <div class="task"><span class="task-no">03</span><div><h2>健康服务权益变更提醒</h2><p>只同步事件状态，不含客户明细</p></div><div class="task-meta"><b>本周五前</b><span>来源：平安好医生</span></div></div>
+          </div>
+          <div class="hint">请点击第一项，展开来源、截止时间与协同人</div>
+        </section>
+        <section class="view" id="view-detail" hidden>
+          <div class="view-head"><div><h1>事项详情</h1><p>从提醒进入可解释、可协同的工作上下文</p></div><span class="date">步骤 2 / 3</span></div>
+          <div class="detail-grid">
+            <div class="detail-card">
+              <h2>团险续保材料待补齐</h2>
+              <div class="kv"><span>来源系统</span><b>好福利</b><span>截止时间</span><b>今天 17:30</b><span>当前状态</span><b>等待补齐材料</b><span>协同人</span><b><span class="people"><span class="person">王宁 · 团险运营</span><span class="person">李晓 · 客户经理</span></span></b><span>授权字段</span><b>事项标题 · 来源 · 截止时间 · 状态</b></div>
+              <div class="detail-actions"><button class="primary-action" type="button" id="handoff">去原系统办理</button></div>
+            </div>
+            <aside class="boundary-card"><h3>授权边界始终可见</h3><ul><li>本页为模拟数据，人物与事项均为虚构。</li><li>未展示客户画像、交易数据或跨法人业务明细。</li><li>专业判断与交易动作不在飞书内完成。</li><li>若接入真实事件，字段、保留期与审计责任需逐项确认。</li></ul></aside>
+          </div>
+        </section>
+        <section class="view" id="view-handoff" hidden>
+          <div class="handoff"><div class="handoff-card"><span class="handoff-badge">固定路径完成</span><h2>返回“好福利”办理</h2><p>飞书把经授权事项送到责任人，并保留协同上下文；专业交易与客户服务仍在原系统完成。</p><div class="handoff-target"><div><b>目标：好福利</b><br><span>模拟深链，不连接真实系统</span></div><span>原系统办理</span></div><button class="primary-action" type="button" id="back-home">回到工作台</button></div></div>
+        </section>
+      </section>
+    </div>
+    <footer class="footer"><span>本走查不是第四个正式 Demo；不支持自由输入，不读取真实系统。</span><strong>不假设银行、证券、保险与医疗数据可直接汇聚</strong></footer>
+  </main>
+  <script>
+    (()=>{
+      const views={tasks:document.getElementById('view-tasks'),detail:document.getElementById('view-detail'),handoff:document.getElementById('view-handoff')};
+      const steps=[document.getElementById('progress-1'),document.getElementById('progress-2'),document.getElementById('progress-3')];
+      const count=document.getElementById('step-count');
+      function setState(name,index){document.body.dataset.state=name;Object.entries(views).forEach(([key,node])=>node.hidden=key!==name);steps.forEach((node,i)=>node.classList.toggle('active',i<=index));count.textContent=`步骤 ${index+1} / 3`;}
+      document.getElementById('open-detail').addEventListener('click',()=>setState('detail',1));
+      document.getElementById('handoff').addEventListener('click',()=>setState('handoff',2));
+      document.getElementById('back-home').addEventListener('click',()=>setState('tasks',0));
+      document.getElementById('reset').addEventListener('click',()=>setState('tasks',0));
+      setState('tasks',0);
+    })();
+  </script>
+</body>
+</html>

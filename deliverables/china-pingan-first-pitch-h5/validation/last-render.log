@@ -1,0 +1,64 @@
+  ℹ 3 hidden slide(s) (隐藏页) rendered but skipped in present-mode 翻页 (still reachable by direct #hash / scroll)
+feishu-deck-h5 validator  ·  index.html
+  slides: 30
+  errors:   0
+  warnings: 0
+
+PASS — all programmatic checks satisfied.
+
+
+📐 readability advisory · visual audits (NOT a delivery gate · F-253):
+  • [R-VIS-RAW-TITLE-POS] slide 1 (layout `raw`) · de-facto 标题 `h1.pa-p1-title` 渲染在 top:363px,远低于标准基线 ~61px —— 标题被下压 / 上方留了一条空带(raw 页手写标题绕过了 R-VIS-TITLE-POSITION 的位置校验)。Fix: 让标题顶到基线 —— stage `justify-content:flex-start` + stage top≈56px、标题作首个子节点,正文在其下用 flex 居中;确属无标题 / 居中大字的设计意图,用 `data-allow-imbalance` opt-out。
+  • [R-VIS-SHORT-LABEL-FLOOR] slide 1 · `span` 短标签 "01"(2 字)渲染 16px < 18px,投影看不清。R-VIS-BODY-FLOOR 的「≥8 字」门槛放过了这种短轴标/分类标签,这条专补(含 SVG 轴标)。Fix:放大到 ≥18(图表轴标)/24(正文);若确为单位/装饰 → 元素加 `data-allow-body-floor`。
+  • [R-VIS-SHORT-LABEL-FLOOR] slide 3 · `span` 短标签 "01"(2 字)渲染 16px < 18px,投影看不清。R-VIS-BODY-FLOOR 的「≥8 字」门槛放过了这种短轴标/分类标签,这条专补(含 SVG 轴标)。Fix:放大到 ≥18(图表轴标)/24(正文);若确为单位/装饰 → 元素加 `data-allow-body-floor`。
+  • [R-VIS-SHORT-LABEL-FLOOR] slide 4 · `span` 短标签 "沟通"(2 字)渲染 16px < 18px,投影看不清。R-VIS-BODY-FLOOR 的「≥8 字」门槛放过了这种短轴标/分类标签,这条专补(含 SVG 轴标)。Fix:放大到 ≥18(图表轴标)/24(正文);若确为单位/装饰 → 元素加 `data-allow-body-floor`。
+  • [R-VIS-GUTTER] slide 5 · `section.pa-p5-canvas` 同 tag `div` 组框的内 padding 不一致:48,48,48,48,48,11px(min 11 / max 48)。同类 cell 内容到边框的距离应一致才好看(P7 #4)。Fix:统一 padding / 让内容等距居中。
+  • [R-VIS-SHORT-LABEL-FLOOR] slide 5 · `span` 短标签 "01"(2 字)渲染 16px < 18px,投影看不清。R-VIS-BODY-FLOOR 的「≥8 字」门槛放过了这种短轴标/分类标签,这条专补(含 SVG 轴标)。Fix:放大到 ≥18(图表轴标)/24(正文);若确为单位/装饰 → 元素加 `data-allow-body-floor`。
+  • [R-VIS-CANVAS-CENTER] slide 6 · `div.slide` 内容整体未在[标题底→屏幕底]画布垂直居中:偏下 92px(内容中心 691px / 画布中心 599px) —— 内容在 .stage 内部看似均衡,但 .stage 相对画布整体偏移,所以全页看着上空/下空。Fix: 让 content 的 .grid `flex:1` 撑满 stage + `align-content:center`(稀疏自动居中、满铺自动顶对齐铺满);确属设计意图用 `data-allow-imbalance` opt-out。
+  • [R-VIS-SHORT-LABEL-FLOOR] slide 6 · `span` 短标签 "基础能力"(4 字)渲染 16px < 18px,投影看不清。R-VIS-BODY-FLOOR 的「≥8 字」门槛放过了这种短轴标/分类标签,这条专补(含 SVG 轴标)。Fix:放大到 ≥18(图表轴标)/24(正文);若确为单位/装饰 → 元素加 `data-allow-body-floor`。
+  • [R-VIS-SHORT-LABEL-FLOOR] slide 9 · `span` 短标签 "01"(2 字)渲染 16px < 18px,投影看不清。R-VIS-BODY-FLOOR 的「≥8 字」门槛放过了这种短轴标/分类标签,这条专补(含 SVG 轴标)。Fix:放大到 ≥18(图表轴标)/24(正文);若确为单位/装饰 → 元素加 `data-allow-body-floor`。
+  • [R-VIS-FILL] slide 17 · 内容只填满可用画布的 45% (内容高 436px / 可用带 961px,阈值 52%) —— 页面偏空("空洞")。居中(justify-content:center)只会把空白对称藏在上下,balance/canvas-center 看着均衡所以漏报,这条专补。Fix: 放大主视觉 / 加支撑结构(轴 / 图例 / 数据点 / 卡片)把版面填实,或收紧留白;确属极简设计意图用 `data-allow-imbalance`。
+  • [R-VIS-GUTTER] slide 18 · `div.pa18-stack` 同 tag `section` 组框的内 padding 不一致:21,70,21px(min 21 / max 70)。同类 cell 内容到边框的距离应一致才好看(P7 #4)。Fix:统一 padding / 让内容等距居中。
+  • [R-VIS-CANVAS-CENTER] slide 19 · `div.slide` 内容整体未在[标题底→屏幕底]画布垂直居中:偏上 140px(内容中心 459px / 画布中心 599px) —— 内容在 .stage 内部看似均衡,但 .stage 相对画布整体偏移,所以全页看着上空/下空。Fix: 让 content 的 .grid `flex:1` 撑满 stage + `align-content:center`(稀疏自动居中、满铺自动顶对齐铺满);确属设计意图用 `data-allow-imbalance` opt-out。
+  • [R-VIS-CANVAS-CENTER] slide 20 · `div.slide` 内容整体未在[标题底→屏幕底]画布垂直居中:偏上 70px(内容中心 529px / 画布中心 599px) —— 内容在 .stage 内部看似均衡,但 .stage 相对画布整体偏移,所以全页看着上空/下空。Fix: 让 content 的 .grid `flex:1` 撑满 stage + `align-content:center`(稀疏自动居中、满铺自动顶对齐铺满);确属设计意图用 `data-allow-imbalance` opt-out。
+  • [R-VIS-ORPHAN] slide 21 · `p` CJK 换行不平衡 — 上长下短 imbalanced: 2 行 240,48px,末行仅 48px (最宽行 240px / 字号 24px) ("看见偏差，只是闭环的起点"). 文字换行后末行只剩一两个字 或上面长下面短,投影上很碎。Fix 优先级: (1) 给元素加 `text-wrap: balance`(框架对常见标题/卡名类已默认开 — 若这里没生效,多半被更具体的选择器/另一条 !important 压住了,提级覆盖即可);(2) 容器固定宽 / 被 flex 夹窄,balance 也救不了 → 加宽容器,或 4 字以内主标签用 `white-space: nowrap` 逼单行,或把尾词(「企划」「部」等)用 `display:block` 拆成副标行;(3) 改文案让上下两行字数接近。 (该元素当前没有 text-wrap:balance)
+  • [R-VIS-CANVAS-CENTER] slide 23 · `div.slide` 内容整体未在[标题底→屏幕底]画布垂直居中:偏上 151px(内容中心 448px / 画布中心 599px) —— 内容在 .stage 内部看似均衡,但 .stage 相对画布整体偏移,所以全页看着上空/下空。Fix: 让 content 的 .grid `flex:1` 撑满 stage + `align-content:center`(稀疏自动居中、满铺自动顶对齐铺满);确属设计意图用 `data-allow-imbalance` opt-out。
+  • [R-VIS-FILL] slide 23 · 内容只填满可用画布的 42% (内容高 403px / 可用带 961px,阈值 52%) —— 页面偏空("空洞")。居中(justify-content:center)只会把空白对称藏在上下,balance/canvas-center 看着均衡所以漏报,这条专补。Fix: 放大主视觉 / 加支撑结构(轴 / 图例 / 数据点 / 卡片)把版面填实,或收紧留白;确属极简设计意图用 `data-allow-imbalance`。
+  • [R-VIS-CANVAS-CENTER] slide 26 · `div.slide` 内容整体未在[标题底→屏幕底]画布垂直居中:偏上 157px(内容中心 443px / 画布中心 599px) —— 内容在 .stage 内部看似均衡,但 .stage 相对画布整体偏移,所以全页看着上空/下空。Fix: 让 content 的 .grid `flex:1` 撑满 stage + `align-content:center`(稀疏自动居中、满铺自动顶对齐铺满);确属设计意图用 `data-allow-imbalance` opt-out。
+  • [R-VIS-FILL] slide 26 · 内容只填满可用画布的 51% (内容高 492px / 可用带 961px,阈值 52%) —— 页面偏空("空洞")。居中(justify-content:center)只会把空白对称藏在上下,balance/canvas-center 看着均衡所以漏报,这条专补。Fix: 放大主视觉 / 加支撑结构(轴 / 图例 / 数据点 / 卡片)把版面填实,或收紧留白;确属极简设计意图用 `data-allow-imbalance`。
+  • [R-VIS-CANVAS-CENTER] slide 27 · `div.slide` 内容整体未在[标题底→屏幕底]画布垂直居中:偏上 120px(内容中心 480px / 画布中心 599px) —— 内容在 .stage 内部看似均衡,但 .stage 相对画布整体偏移,所以全页看着上空/下空。Fix: 让 content 的 .grid `flex:1` 撑满 stage + `align-content:center`(稀疏自动居中、满铺自动顶对齐铺满);确属设计意图用 `data-allow-imbalance` opt-out。
+  • [R-VIS-FILL] slide 27 · 内容只填满可用画布的 51% (内容高 487px / 可用带 961px,阈值 52%) —— 页面偏空("空洞")。居中(justify-content:center)只会把空白对称藏在上下,balance/canvas-center 看着均衡所以漏报,这条专补。Fix: 放大主视觉 / 加支撑结构(轴 / 图例 / 数据点 / 卡片)把版面填实,或收紧留白;确属极简设计意图用 `data-allow-imbalance`。
+  … +4 more
+  ↳ focus one page: python3 validate.py <html> --visual --slide <key>
+
+📐 distribution advisory · layout geometry (NOT a delivery gate · --visual enforces):
+  • [L1-OFFSET] #3 : 内容偏上(下方留白多) · 上内距61px vs 下内距203px(应大致相等)
+  • [L1-OFFSET] #9 : 内容偏上(下方留白多) · 上内距61px vs 下内距376px(应大致相等)
+  • [L3-BOXINSET] #9 : 框内文字贴顶(上内距小) · article.pa-p9-step 上内距-71px/下内距248px(框内应上下均衡)
+  • [L3-BOXINSET] #9 : 框内文字贴顶(上内距小) · article.pa-p9-step 上内距-71px/下内距248px(框内应上下均衡)
+  • [L3-BOXINSET] #9 : 框内文字贴顶(上内距小) · article.pa-p9-step 上内距-71px/下内距248px(框内应上下均衡)
+  • [L3-BOXINSET] #12 : 框内文字贴顶(上内距小) · section.pa12-domain 上内距1px/下内距30px(框内应上下均衡)
+  • [L3-BOXINSET] #12 : 框内文字贴顶(上内距小) · section.pa12-domain 上内距1px/下内距30px(框内应上下均衡)
+  • [L3-BOXINSET] #12 : 框内文字贴顶(上内距小) · section.pa12-domain 上内距1px/下内距30px(框内应上下均衡)
+  • [L3-BOXINSET] #14 : 框内文字贴顶(上内距小) · section.pa14-adoption 上内距1px/下内距106px(框内应上下均衡)
+  • [L3-BOXINSET] #14 : 框内文字贴顶(上内距小) · section.pa14-apps 上内距1px/下内距134px(框内应上下均衡)
+  • [L3-BOXINSET] #14 : 框内文字贴顶(上内距小) · section.pa14-calls 上内距1px/下内距113px(框内应上下均衡)
+  • [L3-BOXINSET] #14 : 框内文字贴顶(上内距小) · section.pa14-results 上内距1px/下内距32px(框内应上下均衡)
+  • [L3-BOXROW] #14 : 整排框下内距参差 · 4 个并排框下内距 106px, 134px, 113px, 32px(最满的那张贴底、其余富余 → 卡内容居中或给最小下内距)
+  • [L2-CROSSAXIS] #18 : 左高右低 · 同排 2 个框竖直中线相差308px(并排同级块应共享一条中线 → align-items:center)
+  • [L3-BOXINSET] #18 : 框内文字贴顶(上内距小) · section.pa18-people 上内距1px/下内距21px(框内应上下均衡)
+  • [L3-BOXINSET] #18 : 框内文字贴顶(上内距小) · section.pa18-systems 上内距1px/下内距61px(框内应上下均衡)
+  • [L3-BOXROW] #18 : 整排框下内距参差 · 2 个并排框下内距 21px, 141px(最满的那张贴底、其余富余 → 卡内容居中或给最小下内距)
+  • [L3-BOXINSET] #19 : 框内文字贴底(下内距小) · section.pa19-l0 上内距37px/下内距-47px(框内应上下均衡)
+  • [L3-BOXINSET] #19 : 框内文字贴底(下内距小) · section.pa19-l1 上内距37px/下内距-47px(框内应上下均衡)
+  • [L3-BOXINSET] #19 : 框内文字贴底(下内距小) · section.pa19-l2 上内距37px/下内距-47px(框内应上下均衡)
+  … +21 more
+  ↳ fill the empty canvas / even the box insets, OR mark the slide intentional in deck.json: slide "allow": ["imbalance"]. Focus one page: python3 check-distribution.py <html> --slide <N>
+GATE-COVERAGE static=ran visual=ran geometry=ran distribution=ran scope=full
+
+OK  →  /Users/bytedance/Documents/feishu-deck-h5/runs/20260713-202358-pingan-first-pitch-v11/output/index.html  (linked mode + local assets/)
+       deck:   让领先的业务 AI，成为组织共同能力
+       slides: 30
+
+──── render digest ────
+✔ PASS (rc=0) · 0 error(s) · log: /Users/bytedance/Documents/feishu-deck-h5/runs/20260713-202358-pingan-first-pitch-v11/output/last-render.log

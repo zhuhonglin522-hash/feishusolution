@@ -1,0 +1,291 @@
+{
+  "version": "1.0",
+  "deck": "让领先的业务 AI，成为组织共同能力",
+  "slides": [
+    {
+      "key": "business-ai-to-org-capability",
+      "frame_index": 1,
+      "layout": "raw",
+      "variant": null,
+      "label": "P1 组织共同能力",
+      "bytes": 5050,
+      "assets": []
+    },
+    {
+      "key": "no-new-system-replacement",
+      "frame_index": 2,
+      "layout": "raw",
+      "variant": null,
+      "label": "P2 不替换现有系统",
+      "bytes": 4388,
+      "assets": []
+    },
+    {
+      "key": "born-from-complex-org",
+      "frame_index": 3,
+      "layout": "raw",
+      "variant": null,
+      "label": "P3 复杂组织实践",
+      "bytes": 3848,
+      "assets": []
+    },
+    {
+      "key": "unified-work-entry",
+      "frame_index": 4,
+      "layout": "raw",
+      "variant": null,
+      "label": "P4 统一工作入口",
+      "bytes": 4643,
+      "assets": []
+    },
+    {
+      "key": "ai-in-every-work-layer",
+      "frame_index": 5,
+      "layout": "raw",
+      "variant": null,
+      "label": "P5 AI 进入每层工作",
+      "bytes": 4083,
+      "assets": []
+    },
+    {
+      "key": "org-context-action-loop",
+      "frame_index": 6,
+      "layout": "raw",
+      "variant": null,
+      "label": "P6 组织上下文与行动闭环",
+      "bytes": 4649,
+      "assets": []
+    },
+    {
+      "key": "management-deviation-demo",
+      "frame_index": 7,
+      "layout": "iframe-embed",
+      "variant": null,
+      "label": "P7 Demo ① 集团经营协同助手",
+      "bytes": 695,
+      "assets": [
+        "prototypes/a/management-deviation-demo/index.html"
+      ]
+    },
+    {
+      "key": "meeting-to-task-experience",
+      "frame_index": 8,
+      "layout": "iframe-embed",
+      "variant": null,
+      "label": "P8 会议到任务产品体验",
+      "bytes": 702,
+      "assets": [
+        "prototypes/a/meeting-to-task-experience/index.html"
+      ]
+    },
+    {
+      "key": "enterprise-scale-proof",
+      "frame_index": 9,
+      "layout": "raw",
+      "variant": null,
+      "label": "P9 企业规模证据",
+      "hidden": true,
+      "bytes": 2696,
+      "assets": []
+    },
+    {
+      "key": "financial-enterprise-evidence",
+      "frame_index": 10,
+      "layout": "raw",
+      "variant": null,
+      "label": "P10 金融行业客户认可",
+      "bytes": 595,
+      "assets": [
+        "input/p10-financial-clients.png"
+      ]
+    },
+    {
+      "key": "security-lifecycle",
+      "frame_index": 11,
+      "layout": "raw",
+      "variant": null,
+      "label": "P11 安全全生命周期",
+      "bytes": 3532,
+      "assets": []
+    },
+    {
+      "key": "ai-identity-data-boundary",
+      "frame_index": 12,
+      "layout": "raw",
+      "variant": null,
+      "label": "P12 AI 身份与数据边界",
+      "bytes": 4569,
+      "assets": []
+    },
+    {
+      "key": "new-org-work-model",
+      "frame_index": 13,
+      "layout": "raw",
+      "variant": null,
+      "label": "P13 新组织工作方式",
+      "bytes": 3310,
+      "assets": []
+    },
+    {
+      "key": "pingan-production-ai-proof",
+      "frame_index": 14,
+      "layout": "raw",
+      "variant": null,
+      "label": "P14 平安生产级 AI 证据",
+      "bytes": 4760,
+      "assets": []
+    },
+    {
+      "key": "not-the-twelfth-app",
+      "frame_index": 15,
+      "layout": "iframe-embed",
+      "variant": null,
+      "label": "P15 飞书不能成为第 12 个 APP",
+      "bytes": 689,
+      "assets": [
+        "prototypes/b/not-the-twelfth-app/index.html"
+      ]
+    },
+    {
+      "key": "business-ai-not-org-intelligence",
+      "frame_index": 16,
+      "layout": "raw",
+      "variant": null,
+      "label": "P16 业务 AI 不自然等于组织智能",
+      "bytes": 4447,
+      "assets": []
+    },
+    {
+      "key": "four-org-seams",
+      "frame_index": 17,
+      "layout": "raw",
+      "variant": null,
+      "label": "P17 四类组织接缝",
+      "bytes": 2833,
+      "assets": []
+    },
+    {
+      "key": "org-ai-collaboration-layer",
+      "frame_index": 18,
+      "layout": "raw",
+      "variant": null,
+      "label": "P18 组织 AI 协同层",
+      "bytes": 4394,
+      "assets": []
+    },
+    {
+      "key": "progressive-access-levels",
+      "frame_index": 19,
+      "layout": "raw",
+      "variant": null,
+      "label": "P19 渐进接入与放权",
+      "bytes": 4401,
+      "assets": []
+    },
+    {
+      "key": "three-value-loops",
+      "frame_index": 20,
+      "layout": "raw",
+      "variant": null,
+      "label": "P20 三个价值闭环",
+      "bytes": 3747,
+      "assets": []
+    },
+    {
+      "key": "management-responsibility-loop",
+      "frame_index": 21,
+      "layout": "raw",
+      "variant": null,
+      "label": "21 经营决策闭环",
+      "bytes": 5928,
+      "assets": []
+    },
+    {
+      "key": "insurance-product-demo",
+      "frame_index": 22,
+      "layout": "iframe-embed",
+      "variant": null,
+      "label": "22 Demo ② 保险新品共同交付",
+      "bytes": 701,
+      "assets": [
+        "prototypes/c/p22-insurance-product-demo/index.html"
+      ]
+    },
+    {
+      "key": "expert-judgement-path",
+      "frame_index": 23,
+      "layout": "raw",
+      "variant": null,
+      "label": "23 专家判断路径",
+      "bytes": 3668,
+      "assets": []
+    },
+    {
+      "key": "medical-claims-demo",
+      "frame_index": 24,
+      "layout": "iframe-embed",
+      "variant": null,
+      "label": "24 Demo ③ 复杂医疗险理赔",
+      "bytes": 690,
+      "assets": [
+        "prototypes/c/p24-medical-claims-demo/index.html"
+      ]
+    },
+    {
+      "key": "value-measurement-chain",
+      "frame_index": 25,
+      "layout": "raw",
+      "variant": null,
+      "label": "25 价值衡量链",
+      "bytes": 5226,
+      "assets": []
+    },
+    {
+      "key": "scenario-selection-principles",
+      "frame_index": 26,
+      "layout": "raw",
+      "variant": null,
+      "label": "26 场景筛选原则",
+      "bytes": 4066,
+      "assets": []
+    },
+    {
+      "key": "diagnostic-next-step",
+      "frame_index": 27,
+      "layout": "raw",
+      "variant": null,
+      "label": "27 联合场景诊断",
+      "bytes": 3550,
+      "assets": []
+    },
+    {
+      "key": "org-ai-collaboration-close",
+      "frame_index": 28,
+      "layout": "raw",
+      "variant": null,
+      "label": "28 组织 AI 协同收口",
+      "bytes": 3049,
+      "assets": []
+    },
+    {
+      "key": "minimum-validation-scope",
+      "frame_index": 29,
+      "layout": "raw",
+      "variant": null,
+      "label": "B1 最小验证范围",
+      "hidden": true,
+      "bytes": 3961,
+      "assets": []
+    },
+    {
+      "key": "eight-week-reference-framework",
+      "frame_index": 30,
+      "layout": "raw",
+      "variant": null,
+      "label": "B2 8 周参考框架",
+      "hidden": true,
+      "bytes": 4613,
+      "assets": []
+    }
+  ]
+}

@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>保险新品跨部门共同交付 · 模拟演示</title>
+  <style>
+    :root{--blue:#3370ff;--cyan:#14c8d4;--ink:#1f2329;--muted:#646a73;--line:#dee0e3;--wash:#f5f6f7;--nav:#171a21;--danger:#e84a4a;--green:#16a36a;font-family:Inter,"PingFang SC","Microsoft YaHei",sans-serif}
+    *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#0b1020}button{font:inherit}.app{width:1440px;height:810px;margin:0 auto;background:#fff;color:var(--ink);display:grid;grid-template-rows:58px 704px 48px;overflow:hidden}
+    .topbar{display:flex;align-items:center;padding:0 22px;background:#fff;border-bottom:1px solid var(--line);gap:18px}.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:16px}.brand-mark{width:26px;height:26px;border-radius:7px;background:linear-gradient(135deg,#3370ff,#14c8d4);position:relative}.brand-mark:after{content:"";position:absolute;inset:7px;border:2px solid #fff;border-radius:4px}.crumb{font-size:14px;color:var(--muted);padding-left:18px;border-left:1px solid var(--line)}.project{font-size:14px;font-weight:600}.spacer{flex:1}.sim-chip{font-size:12px;color:#8f3d3d;background:#fff1f0;border:1px solid #ffccc7;border-radius:999px;padding:6px 10px}.reset{border:1px solid var(--line);background:#fff;border-radius:8px;padding:7px 14px;cursor:pointer;color:var(--ink)}.reset:hover{border-color:var(--blue);color:var(--blue)}
+    .body{display:grid;grid-template-columns:188px 1fr;min-height:0}.sidebar{background:var(--nav);color:#fff;padding:18px 14px}.workspace{font-size:13px;color:#a8abb2;padding:0 10px 16px}.nav-item{height:42px;padding:0 12px;border-radius:8px;display:flex;align-items:center;gap:12px;font-size:14px;color:#d2d5da;margin-bottom:4px}.nav-item.active{background:#2b3242;color:#fff}.nav-dot{width:20px;height:20px;border:1px solid #727886;border-radius:6px;display:grid;place-items:center;font-size:11px}.nav-item.active .nav-dot{background:var(--blue);border-color:var(--blue)}.nav-note{margin:26px 10px 0;padding:14px 12px;border-top:1px solid #333844;color:#a8abb2;font-size:12px;line-height:1.6}
+    .main{background:var(--wash);padding:18px 22px 16px;min-width:0}.stage-head{height:92px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 18px;display:flex;align-items:center;gap:22px}.prompt{width:430px}.prompt-label{font-size:12px;color:var(--muted);margin-bottom:6px}.prompt-text{font-size:15px;line-height:1.4;font-weight:700}.steps{flex:1;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.step{height:60px;border:1px solid var(--line);border-radius:10px;background:#fff;text-align:left;padding:9px 12px;cursor:pointer}.step span{display:block;font-size:11px;color:var(--muted);margin-bottom:5px}.step strong{font-size:14px}.step.active{border-color:var(--blue);background:#f0f4ff;box-shadow:inset 0 0 0 1px var(--blue)}.step.done span,.step.done strong{color:var(--green)}
+    .screen{height:558px;margin-top:14px;display:grid;grid-template-columns:1.55fr .9fr;gap:14px}.panel{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}.panel-head{height:52px;display:flex;align-items:center;padding:0 18px;border-bottom:1px solid var(--line)}.panel-head strong{font-size:15px}.panel-head span{margin-left:auto;font-size:12px;color:var(--muted)}.panel-body{padding:16px 18px}.state{height:100%}.state[hidden]{display:none!important}.version-strip{display:flex;align-items:center;gap:12px;margin-bottom:14px}.version{padding:8px 12px;border-radius:8px;background:#eef3ff;color:#245bdb;font-size:13px;font-weight:700}.countdown{font-size:12px;color:var(--danger);margin-left:auto}.doc{border:1px solid var(--line);border-radius:10px;overflow:hidden}.doc-title{padding:14px 16px;border-bottom:1px solid var(--line);font-size:16px;font-weight:700}.doc-row{display:grid;grid-template-columns:150px 1fr 126px;min-height:58px;border-bottom:1px solid #eef0f2;align-items:center;padding:0 16px;font-size:13px}.doc-row:last-child{border-bottom:0}.doc-row b{font-weight:600}.changed{background:#fff8e8}.change-tag{justify-self:end;font-size:11px;color:#a96500;background:#fff1c2;border:1px solid #ffd666;border-radius:999px;padding:5px 8px}.callout{margin-top:14px;padding:13px 15px;border-left:3px solid var(--blue);background:#f2f6ff;font-size:13px;line-height:1.55}.callout strong{display:block;margin-bottom:4px}.hint{font-size:12px;color:var(--muted)}
+    .impact-map{display:grid;grid-template-columns:200px 1fr;gap:14px;height:100%}.change-card{border:1px solid #ffd666;background:#fff9e8;border-radius:10px;padding:16px}.change-card span{font-size:11px;color:#a96500}.change-card strong{display:block;font-size:16px;line-height:1.4;margin:12px 0}.change-card p{font-size:12px;line-height:1.55;color:var(--muted);margin:0}.dependencies{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.dep{border:1px solid var(--line);border-radius:10px;padding:13px;background:#fff;position:relative}.dep:before{content:"";position:absolute;left:-8px;top:23px;width:8px;height:1px;background:#b7bec8}.dep span{font-size:11px;color:var(--muted)}.dep strong{display:block;font-size:14px;margin:6px 0}.dep p{font-size:12px;color:var(--muted);line-height:1.45;margin:0}.risk{color:#b34d00!important}.decision-list{margin-top:12px;border-top:1px solid var(--line);padding-top:10px}.decision-list li{font-size:12px;line-height:1.6;margin-bottom:5px}
+    .review-pack{display:grid;grid-template-columns:1fr 1fr;gap:12px}.pack{border:1px solid var(--line);border-radius:10px;padding:14px}.pack span{font-size:11px;color:var(--muted)}.pack strong{display:block;font-size:15px;margin:8px 0}.pack ul{margin:0;padding-left:18px;font-size:12px;line-height:1.65}.publish{margin-top:14px;display:flex;align-items:center;padding:12px 14px;border:1px solid #b7ebc9;background:#f0fff6;border-radius:10px}.publish strong{font-size:14px;color:#14734d}.publish span{font-size:12px;color:var(--muted);margin-left:auto}.action-table{width:100%;border-collapse:collapse;font-size:12px}.action-table th{text-align:left;color:var(--muted);font-weight:500;padding:9px;border-bottom:1px solid var(--line)}.action-table td{padding:11px 9px;border-bottom:1px solid #eef0f2}.owner{display:inline-flex;padding:4px 7px;border-radius:6px;background:#eef3ff;color:#245bdb}.status{color:var(--green);font-weight:600}
+    .side-stack{display:grid;grid-template-rows:1fr 1fr;gap:14px}.summary{padding:16px 18px}.summary h3{font-size:15px;margin:0 0 12px}.summary-item{display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid #eef0f2;font-size:12px}.summary-item:last-child{border-bottom:0}.summary-item b{font-size:18px}.blue{color:var(--blue)}.orange{color:#b34d00}.green{color:var(--green)}.feed{padding:14px 18px}.feed-row{display:grid;grid-template-columns:72px 1fr;gap:10px;margin-bottom:12px;font-size:12px;line-height:1.45}.feed-row time{color:var(--muted)}.feed-row strong{display:block;margin-bottom:3px}.next{height:38px;width:100%;margin-top:4px;border:0;border-radius:8px;background:var(--blue);color:#fff;font-weight:700;cursor:pointer}.next:disabled{background:#aeb8cc;cursor:default}
+    .footer{display:flex;align-items:center;padding:0 22px;background:#171a21;color:#e5e6eb;font-size:12px}.footer strong{color:#ffb9b3;margin-right:12px}.footer span:last-child{margin-left:auto;color:#a8abb2}.focus-flash{animation:flash .45s ease}@keyframes flash{0%{opacity:.45;transform:translateY(4px)}100%{opacity:1;transform:none}}
+  </style>
+</head>
+<body>
+  <div class="app" data-step="1">
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark" aria-hidden="true"></span>飞书项目</div>
+      <div class="crumb">产品创新工作空间</div>
+      <div class="project">健康养老融合型新产品（模拟）</div>
+      <div class="spacer"></div>
+      <span class="sim-chip">模拟演示 · 不连接真实系统</span>
+      <button class="reset" id="reset" type="button">重置演示</button>
+    </header>
+    <div class="body">
+      <aside class="sidebar">
+        <div class="workspace">统一工作现场</div>
+        <div class="nav-item"><span class="nav-dot">会</span>会议</div>
+        <div class="nav-item active"><span class="nav-dot">文</span>统一版本</div>
+        <div class="nav-item"><span class="nav-dot">项</span>项目</div>
+        <div class="nav-item"><span class="nav-dot">任</span>任务</div>
+        <div class="nav-item"><span class="nav-dot">知</span>知识</div>
+        <div class="nav-note">一个预设问题<br>三个固定状态<br>无自由输入与项目切换</div>
+      </aside>
+      <main class="main">
+        <section class="stage-head">
+          <div class="prompt"><div class="prompt-label">预设问题</div><div class="prompt-text">距离评审还有两周，哪些变化最可能影响本次评审？</div></div>
+          <div class="steps" role="tablist" aria-label="演示步骤">
+            <button class="step active" type="button" data-go="1"><span>STEP 01</span><strong>打开统一版本</strong></button>
+            <button class="step" type="button" data-go="2"><span>STEP 02</span><strong>展开变更影响</strong></button>
+            <button class="step" type="button" data-go="3"><span>STEP 03</span><strong>生成评审包与行动</strong></button>
+          </div>
+        </section>
+        <section class="screen">
+          <div class="panel">
+            <div class="panel-head"><strong id="panel-title">统一版本 · V4</strong><span id="panel-meta">评审倒计时 14 天 · 所有内容均为模拟</span></div>
+            <div class="panel-body" style="height:calc(100% - 52px)">
+              <div class="state" data-panel="1">
+                <div class="version-strip"><span class="version">当前统一版本 V4</span><span class="hint">由会议结论同步更新</span><span class="countdown">1 项假设发生变化</span></div>
+                <div class="doc">
+                  <div class="doc-title">产品评审说明 · 模拟文档</div>
+                  <div class="doc-row"><b>目标客群</b><span>健康管理与养老服务协同场景</span><span></span></div>
+                  <div class="doc-row changed"><b>产品假设 A</b><span>医养服务权益触发条件已更新</span><span class="change-tag">V3 → V4</span></div>
+                  <div class="doc-row"><b>评审前置条件</b><span>测算、合规、科技、渠道、运营共同确认</span><span></span></div>
+                  <div class="doc-row"><b>决策边界</b><span>项目负责人确认版本与行动发布</span><span></span></div>
+                </div>
+                <div class="callout"><strong>AI 识别到：这不是一处文案改动</strong>该假设同时影响测算口径、合规说明、系统字段、渠道材料与运营准备。</div>
+              </div>
+              <div class="state" data-panel="2" hidden>
+                <div class="impact-map">
+                  <div class="change-card"><span>变更源</span><strong>产品假设 A 已更新</strong><p>来源：评审准备会纪要 · 模拟<br>版本：V4 · 责任人待确认</p><div class="decision-list"><strong>待决策</strong><ul><li>是否同步调整测算口径</li><li>评审材料采用哪个版本</li></ul></div></div>
+                  <div class="dependencies">
+                    <div class="dep"><span>精算测算</span><strong>需复核假设口径</strong><p>引用：测算说明 V3 · 模拟</p></div>
+                    <div class="dep"><span>合规审阅</span><strong>需更新权益描述</strong><p class="risk">评审前风险 · 待确认</p></div>
+                    <div class="dep"><span>科技接口</span><strong>需确认字段影响</strong><p>引用：接口清单 12 · 模拟</p></div>
+                    <div class="dep"><span>渠道材料</span><strong>需同步话术版本</strong><p>引用：培训材料 V2 · 模拟</p></div>
+                    <div class="dep"><span>运营准备</span><strong>需校正服务流程</strong><p>引用：运营清单 · 模拟</p></div>
+                    <div class="dep"><span>项目治理</span><strong>2 项待决策</strong><p>由项目负责人组织确认</p></div>
+                  </div>
+                </div>
+              </div>
+              <div class="state" data-panel="3" hidden>
+                <div class="review-pack">
+                  <div class="pack"><span>评审包 01</span><strong>统一版本与变更摘要</strong><ul><li>V4 产品说明</li><li>一项假设变更</li><li>五类依赖引用</li></ul></div>
+                  <div class="pack"><span>评审包 02</span><strong>风险与待决策清单</strong><ul><li>2 项待决策</li><li>1 项评审前风险</li><li>全部来源可回看</li></ul></div>
+                </div>
+                <div class="publish"><strong>AI 已整理评审包草稿</strong><span>项目负责人确认后发布</span></div>
+                <table class="action-table" aria-label="跨部门行动清单">
+                  <thead><tr><th>行动</th><th>责任角色</th><th>完成条件</th><th>状态</th></tr></thead>
+                  <tbody>
+                    <tr><td>复核测算假设口径</td><td><span class="owner">精算代表</span></td><td>回写统一版本引用</td><td class="status">待领取</td></tr>
+                    <tr><td>更新权益合规说明</td><td><span class="owner">合规代表</span></td><td>完成评审前审阅</td><td class="status">待领取</td></tr>
+                    <tr><td>确认接口字段影响</td><td><span class="owner">科技代表</span></td><td>输出影响结论</td><td class="status">待领取</td></tr>
+                    <tr><td>同步渠道与运营材料</td><td><span class="owner">渠道 / 运营</span></td><td>版本一致</td><td class="status">待领取</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+          <div class="side-stack">
+            <div class="panel summary"><h3>本次评审状态</h3><div class="summary-item"><span>统一版本</span><b class="blue" id="s-version">V4</b></div><div class="summary-item"><span>受影响依赖</span><b class="orange" id="s-deps">—</b></div><div class="summary-item"><span>待决策项</span><b id="s-decisions">—</b></div><div class="summary-item"><span>行动清单</span><b class="green" id="s-actions">—</b></div></div>
+            <div class="panel feed"><div class="feed-row"><time>10:02</time><div><strong>会议纪要</strong>产品假设 A 更新为 V4（模拟）</div></div><div class="feed-row"><time>10:05</time><div><strong>AI 项目协同</strong><span id="feed-text">已定位统一版本中的变更</span></div></div><button class="next" id="next" type="button">下一步：展开变更影响</button></div>
+          </div>
+        </section>
+      </main>
+    </div>
+    <footer class="footer"><strong>模拟演示</strong>所有项目、名称、数字与材料均为模拟，不代表平安真实产品研发状态。<span>AI 仅组织信息与行动；不替代项目负责人，不承诺提升 NBV。</span></footer>
+  </div>
+  <script>
+    (function(){
+      var step=1;
+      var app=document.querySelector('.app');
+      var panels=[].slice.call(document.querySelectorAll('[data-panel]'));
+      var buttons=[].slice.call(document.querySelectorAll('[data-go]'));
+      var title=document.getElementById('panel-title');
+      var meta=document.getElementById('panel-meta');
+      var next=document.getElementById('next');
+      var config={
+        1:{title:'统一版本 · V4',meta:'评审倒计时 14 天 · 所有内容均为模拟',deps:'—',decisions:'—',actions:'—',feed:'已定位统一版本中的变更',next:'下一步：展开变更影响'},
+        2:{title:'变更影响 · 依赖与待决策',meta:'5 类依赖 · 2 项待决策 · 全部为模拟',deps:'5',decisions:'2',actions:'—',feed:'已展开依赖、待决策项与引用',next:'下一步：生成评审包与行动'},
+        3:{title:'评审包与跨部门行动',meta:'草稿待项目负责人确认',deps:'5',decisions:'2',actions:'4',feed:'评审包草稿与行动清单已生成',next:'演示已完成'}
+      };
+      function render(n){
+        step=Math.max(1,Math.min(3,n));app.setAttribute('data-step',String(step));
+        panels.forEach(function(p){p.hidden=Number(p.getAttribute('data-panel'))!==step;if(!p.hidden){p.classList.remove('focus-flash');void p.offsetWidth;p.classList.add('focus-flash')}});
+        buttons.forEach(function(b){var n2=Number(b.getAttribute('data-go'));b.classList.toggle('active',n2===step);b.classList.toggle('done',n2<step)});
+        var c=config[step];title.textContent=c.title;meta.textContent=c.meta;document.getElementById('s-deps').textContent=c.deps;document.getElementById('s-decisions').textContent=c.decisions;document.getElementById('s-actions').textContent=c.actions;document.getElementById('feed-text').textContent=c.feed;next.textContent=c.next;next.disabled=step===3;
+      }
+      buttons.forEach(function(b){b.addEventListener('click',function(){render(Number(b.getAttribute('data-go')))})});
+      next.addEventListener('click',function(){if(step<3)render(step+1)});
+      document.getElementById('reset').addEventListener('click',function(){render(1)});
+      var q=new URLSearchParams(location.search).get('step');render(q?Number(q):1);
+    }());
+  </script>
+</body>
+</html>
