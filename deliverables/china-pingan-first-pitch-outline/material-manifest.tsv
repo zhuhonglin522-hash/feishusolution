@@ -1,0 +1,16 @@
+page	mode	source_id	asset_path	usage_rule
+P2	new	__MATCH_BY_PREVIEW__	assets/material-library/p02-system-to-workplace.png	只有候选母版保留70%以上结构时标记为微调；否则用P2线框截图并在大纲写明新作
+P3	micro	skechers-feishu-ai-platform-bytedance-origin	assets/material-library/p03-bytedance-origin.png	展示原图并说明删减品牌发展史
+P4	micro	shanghai-ai-closed-door-xuedong-20260623-slide-002	assets/material-library/p04-unified-work-platform.png	展示原图并说明强化同一身份权限上下文
+P5	reuse	ingest-20260622-fa8e5171b34223b4-bytedance-ai-portfolio	assets/material-library/p05-ai-portfolio.png	正文直接复用
+P6	reuse	lark-pcg-2026-06-17-ai-landscape	assets/material-library/p06-org-ai-gap.png	正文直接复用
+P9	reuse	lark-arr-history-202602	assets/material-library/p09-arr-history.png	正文直接复用
+P10	micro	lark-huzhou-bank-2026-06-24-feishu-financial-clients	assets/material-library/p10-financial-clients.png	只使用获准对客客户名称
+P11	micro	lark-mengniu-speaker-html-package-2026-06-22-feishu-aikang-data-security|lark-global-compliance-202604	assets/material-library/p11-data-security.png|assets/material-library/p11-global-compliance.png	两张原图共同支撑七层安全链路
+P16	micro	lark-pcg-2026-06-17-ai-landscape	assets/material-library/p06-org-ai-gap.png	同一原图再次引用并增加平安左右两层
+P18	micro	shanghai-ai-closed-door-xuedong-20260623-slide-002	assets/material-library/p04-unified-work-platform.png	沿用P4视觉语法重构三层架构
+P19	micro	lark-zheshang-securities-p45-2026-06-05-deploy-privatization	assets/material-library/p19-deployment.png	改为Level0至Level3分级接入
+P20	micro	lark-ai-2026-06-17-everbright-retail-collab-6scenes	assets/material-library/p20-three-loops-source.png	由六场景重构为三闭环
+P21	micro	ingest-20260615-901e12328794b5ec-management-clone-flywheel	assets/material-library/p21-management-flywheel.png	解释管理分身背后的行动闭环
+P22	micro	lark-funde-ai-lecture-2026-06-10-kangshifu-npd-0541-scene	assets/material-library/p22-product-innovation.png	替换为保险产品全生命周期
+P25	micro	lark-shengnong-aily-value-2026-07-04-shengnong-aily-value-onepage	assets/material-library/p25-value-onepage.png	重构为领先指标运营结果长期贡献
