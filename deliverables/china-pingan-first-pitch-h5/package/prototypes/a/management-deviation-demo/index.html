@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Demo ①：集团经营协同助手</title>
+  <script>document.documentElement.classList.add('js');</script>
+  <style>
+    :root{color-scheme:dark;font-family:Inter,"SF Pro Display","PingFang SC","Microsoft YaHei",sans-serif;background:#050a16;color:#eef4ff}
+    *{box-sizing:border-box}
+    html,body{width:100%;height:100%;margin:0;overflow:hidden}
+    body{display:grid;place-items:center;background:radial-gradient(circle at 72% -10%,rgba(64,116,255,.22),transparent 38%),#050a16}
+    button{font:inherit}
+    .demo-shell{position:relative;width:1440px;height:810px;overflow:hidden;background:linear-gradient(145deg,#081124,#050a16 58%,#071226);border:1px solid rgba(123,162,235,.16)}
+    .topbar{height:72px;display:flex;align-items:center;justify-content:space-between;padding:0 30px;border-bottom:1px solid rgba(129,166,234,.14);background:rgba(8,16,34,.92)}
+    .brand{display:flex;align-items:center;gap:14px;font-size:16px;font-weight:700;color:#f7faff}
+    .brand-mark{width:30px;height:30px;border:1px solid rgba(102,224,255,.5);border-radius:10px;display:grid;place-items:center;color:#73dcff;background:rgba(76,145,255,.12)}
+    .demo-label{padding:8px 13px;border:1px solid rgba(104,222,255,.28);border-radius:999px;color:#75dcff;background:rgba(72,148,255,.08);font-size:13px;letter-spacing:.06em}
+    .top-actions{display:flex;align-items:center;gap:12px}
+    .reset{height:36px;padding:0 16px;border:1px solid rgba(133,165,222,.22);border-radius:10px;background:rgba(255,255,255,.03);color:#cdd9ee;cursor:pointer}
+    .reset:hover{border-color:rgba(106,218,255,.5);color:#fff}
+    .body-grid{display:grid;grid-template-columns:242px 1fr;height:698px}
+    .sidebar{padding:26px 20px;border-right:1px solid rgba(129,166,234,.12);background:rgba(6,13,28,.72)}
+    .side-title{margin:0 0 18px;color:#75849f;font-size:12px;letter-spacing:.12em}
+    .project-card{padding:16px;border:1px solid rgba(130,167,230,.16);border-radius:14px;background:rgba(255,255,255,.025)}
+    .project-card strong{display:block;font-size:15px;line-height:1.4;color:#f0f5ff}
+    .project-card span{display:block;margin-top:8px;font-size:12px;color:#75849f}
+    .side-list{display:grid;gap:8px;margin-top:22px}
+    .side-item{display:flex;align-items:center;gap:10px;padding:12px;border-radius:10px;color:#8492aa;font-size:13px}
+    .side-item.active{color:#eaf5ff;background:linear-gradient(90deg,rgba(72,139,255,.18),rgba(77,216,255,.05))}
+    .side-dot{width:8px;height:8px;border-radius:50%;background:#526078}
+    .side-item.active .side-dot{background:#65dcff;box-shadow:0 0 14px rgba(101,220,255,.55)}
+    .workspace{position:relative;padding:24px 30px 48px;overflow:hidden}
+    .workspace-head{display:flex;align-items:flex-start;justify-content:space-between;gap:20px}
+    .workspace-head h1{margin:0;font-size:28px;line-height:1.22;letter-spacing:-.02em}
+    .workspace-head p{margin:8px 0 0;color:#8594ad;font-size:13px}
+    .stepper{display:flex;gap:8px}
+    .step-btn{min-width:150px;padding:10px 14px;border:1px solid rgba(132,166,224,.16);border-radius:12px;background:rgba(255,255,255,.025);color:#8492aa;text-align:left;cursor:pointer}
+    .step-btn span{display:block;font-size:11px;color:#66758e}
+    .step-btn strong{display:block;margin-top:4px;font-size:13px;font-weight:650}
+    .step-btn.active{border-color:rgba(101,220,255,.44);background:rgba(65,142,255,.12);color:#f1f8ff}
+    .step-btn.active span{color:#6edcff}
+    .view-wrap{position:relative;height:520px;margin-top:20px}
+    .view{position:absolute;inset:0;display:none}
+    .view.active{display:block}
+    .summary-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
+    .summary-card{min-height:180px;padding:20px;border:1px solid rgba(129,166,234,.16);border-radius:16px;background:linear-gradient(145deg,rgba(21,34,61,.9),rgba(9,17,34,.82))}
+    .summary-card.warn{border-color:rgba(255,185,92,.26)}
+    .summary-card.decision{border-color:rgba(159,125,255,.28)}
+    .card-top{display:flex;align-items:center;justify-content:space-between;color:#7c8ba3;font-size:11px}
+    .flag{padding:5px 9px;border-radius:999px;background:rgba(255,181,84,.1);color:#ffc06b}
+    .flag.violet{background:rgba(152,114,255,.12);color:#bca3ff}
+    .summary-card h2{margin:20px 0 8px;font-size:18px;line-height:1.35}
+    .summary-card p{margin:0;color:#8c9bb1;font-size:13px;line-height:1.55}
+    .summary-card footer{margin-top:20px;padding-top:14px;border-top:1px solid rgba(135,165,218,.11);color:#6fdcff;font-size:12px}
+    .brief{display:grid;grid-template-columns:1.35fr .65fr;gap:14px;margin-top:14px}
+    .brief-main,.brief-side{padding:18px 20px;border:1px solid rgba(129,166,234,.14);border-radius:16px;background:rgba(255,255,255,.025)}
+    .brief-title{display:flex;justify-content:space-between;color:#7bdfff;font-size:12px}
+    .brief-main p{margin:14px 0 0;color:#c9d4e7;font-size:14px;line-height:1.65}
+    .brief-side strong{display:block;font-size:18px;color:#f4f7ff}
+    .brief-side span{display:block;margin-top:12px;color:#8392aa;font-size:12px;line-height:1.55}
+    .source-layout{display:grid;grid-template-columns:300px 1fr;gap:16px;height:100%}
+    .source-list{display:grid;align-content:start;gap:10px}
+    .source-item{padding:16px;border:1px solid rgba(129,166,234,.14);border-radius:14px;background:rgba(255,255,255,.025)}
+    .source-item.active{border-color:rgba(101,220,255,.38);background:rgba(60,139,255,.1)}
+    .source-item span{display:block;color:#6fdcff;font-size:11px}
+    .source-item strong{display:block;margin-top:7px;color:#eaf0fb;font-size:13px;line-height:1.45}
+    .source-doc{padding:24px 28px;border:1px solid rgba(129,166,234,.15);border-radius:16px;background:#0b1529}
+    .source-doc h2{margin:0;font-size:20px}
+    .source-doc .meta{margin-top:8px;color:#697992;font-size:11px}
+    .quote{margin-top:22px;padding:18px 20px;border-left:3px solid #65dcff;background:rgba(91,180,255,.07);color:#cbd7e9;font-size:14px;line-height:1.65}
+    .evidence-list{display:grid;gap:10px;margin-top:18px}
+    .evidence-row{display:grid;grid-template-columns:120px 1fr 110px;gap:14px;padding:12px 0;border-bottom:1px solid rgba(129,166,234,.1);font-size:12px}
+    .evidence-row span{color:#7888a0}.evidence-row strong{color:#dce6f5;font-weight:500}.evidence-row em{color:#78dfff;font-style:normal;text-align:right}
+    .action-sheet{height:100%;padding:22px;border:1px solid rgba(129,166,234,.15);border-radius:16px;background:rgba(11,21,41,.92)}
+    .action-head{display:flex;align-items:center;justify-content:space-between}
+    .action-head h2{margin:0;font-size:20px}.approval{padding:7px 11px;border-radius:999px;background:rgba(255,182,84,.11);color:#ffc16d;font-size:11px}
+    table{width:100%;margin-top:18px;border-collapse:collapse;font-size:12px}
+    th{text-align:left;padding:12px;color:#72829b;border-bottom:1px solid rgba(129,166,234,.14);font-weight:500}
+    td{padding:16px 12px;color:#d6e0ef;border-bottom:1px solid rgba(129,166,234,.1);vertical-align:top;line-height:1.45}
+    td small{display:block;margin-top:5px;color:#6e7e96}.role{color:#76ddff}.status{color:#ffc16d}
+    .action-note{display:flex;align-items:center;justify-content:space-between;margin-top:18px;padding:14px 16px;border:1px solid rgba(104,222,255,.18);border-radius:12px;background:rgba(75,155,255,.07);color:#8fa0b8;font-size:12px}
+    .action-note strong{color:#e9f5ff;font-weight:600}
+    .footerbar{position:absolute;left:242px;right:0;bottom:0;height:40px;display:flex;align-items:center;justify-content:space-between;padding:0 30px;border-top:1px solid rgba(129,166,234,.11);background:rgba(7,14,29,.94);color:#708098;font-size:11px}
+    .next{padding:7px 14px;border:1px solid rgba(101,220,255,.3);border-radius:9px;background:rgba(72,150,255,.12);color:#cfefff;cursor:pointer}
+    .next:disabled{opacity:.38;cursor:default}
+    .static-fallback{position:absolute;inset:72px 0 0;z-index:20;padding:54px;background:#071125;color:#eef4ff}
+    .static-fallback h2{margin:0;font-size:28px}.static-fallback p{max-width:900px;color:#93a2b8;line-height:1.6}.static-fallback ul{margin-top:28px;padding:0;list-style:none;display:grid;gap:12px}.static-fallback li{padding:16px;border:1px solid rgba(117,178,255,.2);border-radius:12px;background:rgba(255,255,255,.03)}
+    .js .static-fallback{display:none}
+  </style>
+</head>
+<body>
+  <main class="demo-shell" aria-label="集团经营协同助手模拟演示">
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark">AI</span><span>集团经营协同工作台</span><span class="demo-label">Demo ① · 正式演示</span></div>
+      <div class="top-actions"><span class="demo-label">离线确定性路径</span><button class="reset" id="reset" type="button">重置演示</button></div>
+    </header>
+    <div class="body-grid">
+      <aside class="sidebar">
+        <p class="side-title">模拟工作空间</p>
+        <div class="project-card"><strong>集团重点项目群</strong><span>跨业务 · 跨角色 · 周度经营协同</span></div>
+        <div class="side-list">
+          <div class="side-item active"><i class="side-dot"></i>经营偏差</div>
+          <div class="side-item"><i class="side-dot"></i>项目周报</div>
+          <div class="side-item"><i class="side-dot"></i>会议纪要</div>
+          <div class="side-item"><i class="side-dot"></i>行动单</div>
+        </div>
+      </aside>
+      <section class="workspace">
+        <div class="workspace-head">
+          <div><h1>集团经营协同助手</h1><p>从偏差识别，到依据展开，再到授权人员确认行动</p></div>
+          <nav class="stepper" aria-label="演示步骤">
+            <button class="step-btn active" type="button" data-step="0"><span>STEP 01</span><strong>汇总偏差</strong></button>
+            <button class="step-btn" type="button" data-step="1"><span>STEP 02</span><strong>展开依据</strong></button>
+            <button class="step-btn" type="button" data-step="2"><span>STEP 03</span><strong>确认行动</strong></button>
+          </nav>
+        </div>
+        <div class="view-wrap">
+          <section class="view active" data-view="0" aria-label="步骤一 汇总偏差">
+            <div class="summary-grid">
+              <article class="summary-card warn"><div class="card-top"><span>重点项目 · 模拟</span><b class="flag">里程碑偏差</b></div><h2>健康养老中心一期</h2><p>联合验收的前置材料尚未齐备，影响本周里程碑确认。</p><footer>待展开：周报与项目状态记录</footer></article>
+              <article class="summary-card"><div class="card-top"><span>跨部门依赖 · 模拟</span><b class="flag">依赖待解除</b></div><h2>医养服务接入</h2><p>业务规则与技术接口的确认顺序尚未闭环。</p><footer>待展开：联合评审会议纪要</footer></article>
+              <article class="summary-card decision"><div class="card-top"><span>经营评审 · 模拟</span><b class="flag violet">待决策</b></div><h2>月度资源评审</h2><p>两个推进路径均已形成，需授权负责人确认优先级。</p><footer>待展开：项目决策记录</footer></article>
+            </div>
+            <div class="brief"><div class="brief-main"><div class="brief-title"><span>协同助手汇总</span><span>基于当前模拟工作空间</span></div><p>本周需要关注 1 项里程碑偏差、1 项跨部门依赖与 1 项待决策事项。助手只负责聚合事实、定位依据和生成待确认行动，不替代业务责任人判断。</p></div><div class="brief-side"><strong>下一步</strong><span>展开原始依据，区分“已记录事实”与“仍需核验事项”。</span></div></div>
+          </section>
+          <section class="view" data-view="1" aria-label="步骤二 展开依据">
+            <div class="source-layout">
+              <div class="source-list"><div class="source-item active"><span>项目周报 · 模拟</span><strong>《集团重点项目周报》</strong></div><div class="source-item"><span>会议纪要 · 模拟</span><strong>《医养接入联合评审会》</strong></div><div class="source-item"><span>项目状态 · 模拟</span><strong>里程碑与依赖记录</strong></div></div>
+              <article class="source-doc"><h2>《集团重点项目周报》</h2><p class="meta">模拟文档 · 当前展示内容不代表中国平安实际情况</p><div class="quote">“联合验收所需材料仍有两项待责任角色补齐；项目组建议先完成资料确认，再由授权负责人决定是否调整里程碑。”</div><div class="evidence-list"><div class="evidence-row"><span>已记录事实</span><strong>前置材料尚未齐备</strong><em>来自周报</em></div><div class="evidence-row"><span>协同依赖</span><strong>业务规则确认先于技术接口冻结</strong><em>来自纪要</em></div><div class="evidence-row"><span>待核验</span><strong>是否调整里程碑与资源优先级</strong><em>需授权确认</em></div></div></article>
+            </div>
+          </section>
+          <section class="view" data-view="2" aria-label="步骤三 确认行动">
+            <article class="action-sheet"><div class="action-head"><h2>待确认行动单</h2><span class="approval">授权人员确认后生效</span></div><table><thead><tr><th>行动项</th><th>责任角色</th><th>建议时限</th><th>状态</th></tr></thead><tbody><tr><td>补齐联合验收前置材料<small>依据：项目周报 · 模拟</small></td><td class="role">项目牵头人</td><td>本周五</td><td class="status">待确认</td></tr><tr><td>完成业务规则与接口顺序确认<small>依据：联合评审纪要 · 模拟</small></td><td class="role">业务评审人 / 科技接口人</td><td>下周一</td><td class="status">待确认</td></tr><tr><td>确认资源优先级与里程碑安排<small>依据：项目决策记录 · 模拟</small></td><td class="role">授权负责人</td><td>下次评审前</td><td class="status">待决策</td></tr></tbody></table><div class="action-note"><span>AI 生成建议不自动改变项目状态</span><strong>责任、时限与行动均由授权人员确认</strong></div></article>
+          </section>
+        </div>
+      </section>
+    </div>
+    <footer class="footerbar"><span>模拟演示声明：页面中的项目、人员角色、状态与时间均为虚构，不代表中国平安真实数据。</span><button class="next" id="next" type="button">下一步</button></footer>
+    <section class="static-fallback" data-static-fallback aria-label="静态降级视图"><h2>静态降级：待确认行动单</h2><p>交互脚本不可用时，直接呈现演示最终态。以下内容均为模拟数据，责任与行动仍需授权人员确认。</p><ul><li>补齐联合验收前置材料｜项目牵头人｜待确认</li><li>确认业务规则与接口顺序｜业务评审人 / 科技接口人｜待确认</li><li>确认资源优先级与里程碑安排｜授权负责人｜待决策</li></ul></section>
+  </main>
+  <script>
+    (()=>{
+      const buttons=[...document.querySelectorAll('[data-step]')];
+      const views=[...document.querySelectorAll('[data-view]')];
+      const next=document.getElementById('next');
+      const reset=document.getElementById('reset');
+      let current=0;
+      const show=(index)=>{
+        current=Math.max(0,Math.min(2,index));
+        buttons.forEach((button,i)=>{button.classList.toggle('active',i===current);button.setAttribute('aria-current',i===current?'step':'false')});
+        views.forEach((view,i)=>view.classList.toggle('active',i===current));
+        next.disabled=current===2;
+        next.textContent=current===2?'演示完成':'下一步';
+      };
+      buttons.forEach(button=>button.addEventListener('click',()=>show(Number(button.dataset.step))));
+      next.addEventListener('click',()=>show(current+1));
+      reset.addEventListener('click',()=>show(0));
+      show(0);
+    })();
+  </script>
+</body>
+</html>
